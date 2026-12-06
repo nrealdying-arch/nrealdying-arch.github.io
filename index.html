@@ -59,6 +59,12 @@
   .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
   .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:.92rem;color:var(--muted);margin-bottom:20px}
   .badge b{color:var(--ok)}
+  .org-badge{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:.35em;row-gap:2px;font-family:"Prompt";font-size:.88rem;font-weight:500;line-height:1.5;color:var(--primary-dark);background:var(--primary-soft);border:1px solid #b7e1db;padding:6px 14px;border-radius:12px;margin-bottom:12px}
+  .org-badge span{white-space:nowrap}
+  .org-badge .org-icon{margin-right:2px}
+  .hero-labels{display:flex;flex-direction:column;align-items:flex-start}
+  .hero-grid>*{min-width:0}
+  .badge b{white-space:nowrap}
   .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:18px}
   .hl{background:linear-gradient(120deg,var(--primary),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
   .lead{font-size:1.13rem;color:var(--muted);margin-bottom:28px;max-width:570px}
@@ -265,6 +271,13 @@
   .slip .score{text-align:center;margin:8px 0 14px}
   .slip .score small{font-size:1.1rem;color:var(--muted);font-weight:500}
   .slip .subj-bars{margin-bottom:0}
+  .sync{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding:8px 12px;border-radius:10px;font-size:.9rem;font-family:"Prompt"}
+  .sync.pending{background:var(--sky-soft);color:#075985}
+  .sync.ok{background:var(--ok-soft);color:#166534}
+  .sync.error{background:var(--bad-soft);color:#991b1b}
+  .sync .btn{padding:4px 12px}
+  .spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
 
   /* History */
   .history{max-width:1000px;margin:44px auto 0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -301,6 +314,10 @@
   .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
   footer .logo{color:#fff;font-size:1.1rem}
   footer p{max-width:620px}
+  .foot-brand{display:flex;flex-direction:column;gap:10px}
+  .foot-org{color:#e2e8f0;font-size:.92rem;line-height:1.6}
+  .foot-org small{display:block;color:#7dd3c7;font-family:"Prompt";font-weight:600;font-size:.78rem;letter-spacing:.3px}
+  .foot-org span{white-space:nowrap}
   .to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;border:0;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:40}
   .to-top.show{opacity:1;pointer-events:auto}
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
@@ -363,7 +380,12 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="reveal">
-        <div class="badge">🎓 <b>เรียนฟรี 100%</b> ไม่ต้องสมัคร ไม่มีค่าใช้จ่าย</div>
+        <div class="hero-labels">
+          <div class="org-badge" aria-label="กลุ่มงานคอมพิวเตอร์ โรงเรียนนวมินทราชินูทิศ สวนกุหลาบวิทยาลัย ปทุมธานี">
+            <span class="org-icon" aria-hidden="true">🏫</span><span>กลุ่มงานคอมพิวเตอร์</span><span>โรงเรียนนวมินทราชินูทิศ</span><span>สวนกุหลาบวิทยาลัย ปทุมธานี</span>
+          </div>
+          <div class="badge">🎓 <b>เรียนฟรี 100%</b> ไม่ต้องสมัคร ไม่มีค่าใช้จ่าย</div>
+        </div>
         <h1>ติว O-NET ม.3 ฟรี<br><span class="hl">วิทยาการคำนวณ<br>& การออกแบบและเทคโนโลยี</span></h1>
         <p class="lead">สรุปเนื้อหาครบทุกเรื่องตามตัวชี้วัด อ่านได้ทันทีบนหน้าเว็บ พร้อมชุดฝึกที่มีเฉลยละเอียดทุกตัวเลือก และแบบทดสอบจำลองสนามสอบจริงแบบจับเวลา</p>
         <div class="hero-cta">
@@ -507,7 +529,10 @@ total = <span class="n">0</span>
 
 <footer>
   <div class="container foot">
-    <div class="logo"><div class="logo-mark">&lt;/&gt;</div>OpenTech ม.ต้น</div>
+    <div class="foot-brand">
+      <div class="logo"><div class="logo-mark">&lt;/&gt;</div>OpenTech ม.ต้น</div>
+      <div class="foot-org"><small>จัดทำโดย</small><span>กลุ่มงานคอมพิวเตอร์</span> <span>โรงเรียนนวมินทราชินูทิศ</span> <span>สวนกุหลาบวิทยาลัย ปทุมธานี</span></div>
+    </div>
     <p>สื่อการเรียนรู้ฟรีเพื่อการศึกษา · เนื้อหาเรียบเรียงตามตัวชี้วัดสาระเทคโนโลยี หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน (ฉบับปรับปรุง พ.ศ. 2560) · ข้อสอบเขียนขึ้นตามแนว ไม่ใช่ข้อสอบต้นฉบับของ สทศ. · <span id="year"></span></p>
   </div>
 </footer>
@@ -1328,8 +1353,15 @@ function barsHTML(subj) {
    ข้อมูลผู้เรียน (เก็บใน localStorage)
    ===================================================================== */
 const LS_STUDENT = "opentech-student", LS_HISTORY = "opentech-history";
-/* ตัวเลือก: ใส่ URL ของ Google Apps Script (Web App) เพื่อส่งผลคะแนนให้ครูอัตโนมัติ เว้นว่าง = ไม่ส่งไปที่ใด */
-const RESULT_WEBHOOK = "";
+/* =====================================================================
+   ส่งผลคะแนนเข้า Google Sheet อัตโนมัติ (ไม่บังคับ)
+   ใส่ "URL ของเว็บแอป" จาก Google Apps Script (ไฟล์ google-apps-script.gs) ที่ลงท้ายด้วย /exec
+   เช่น "https://script.google.com/macros/s/AKfycb.../exec"   เว้นว่าง = ไม่ส่งไปที่ใด เก็บในเครื่องเท่านั้น
+   ===================================================================== */
+const RESULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbxvmhXgAvsehL0P5ObsA2WkITdbB3ZIQ-MMEySzRhFEsgcGgn1hepBSwk3UpwP-pUN8/exec";
+const WEBHOOK_URL = RESULT_WEBHOOK.trim();
+const WEBHOOK_ON = /^https:\/\/[^\s"'<>]+$/.test(WEBHOOK_URL);
+if (WEBHOOK_URL && !WEBHOOK_ON) console.warn("RESULT_WEBHOOK ต้องเป็น URL แบบ https:// (เช่น https://script.google.com/macros/s/.../exec) จึงจะส่งคะแนนได้");
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
@@ -1426,9 +1458,59 @@ function saveRecord(rec) {
   const h = lsGet(LS_HISTORY, []);
   h.unshift(rec); lsSet(LS_HISTORY, h.slice(0, 200));
   renderHistory();
-  if (RESULT_WEBHOOK) fetch(RESULT_WEBHOOK, { method: "POST", mode: "no-cors", body: JSON.stringify(rec) }).catch(() => {});
+  syncRecord(rec);
   return rec;
 }
+
+/* ส่งผลคะแนน 1 รายการไปยัง Google Apps Script (ส่งซ้ำได้ ฝั่งชีตกันแถวซ้ำด้วยรหัสรายการ) */
+const syncing = new Set();
+async function syncRecord(rec) {
+  if (!WEBHOOK_ON || syncing.has(rec.id)) return;
+  syncing.add(rec.id);
+  setSync(rec.id, "pending");
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },   // simple request → ไม่มี CORS preflight
+      redirect: "follow",                                        // Apps Script ตอบกลับผ่าน redirect
+      body: JSON.stringify({
+        id: String(rec.id), mode: rec.mode, title: rec.title, name: rec.name, no: rec.no, room: rec.room,
+        score: rec.score, total: rec.total, subj: rec.subj, secs: rec.secs, auto: rec.auto, at: rec.at
+      }),
+      signal: ctrl.signal
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || data.status !== "ok") throw new Error((data && data.message) || "HTTP " + res.status);
+    setSync(rec.id, "ok");
+  } catch (err) {
+    console.warn("ส่งผลคะแนนไม่สำเร็จ:", err);
+    setSync(rec.id, "error");
+  } finally {
+    clearTimeout(timer); syncing.delete(rec.id);
+  }
+}
+function setSync(id, state) {
+  const h = lsGet(LS_HISTORY, []), r = h.find(x => x.id === id);
+  if (r) { r.sync = state; lsSet(LS_HISTORY, h); }
+  document.querySelectorAll(`[data-sync-id="${id}"]`).forEach(el => { el.className = "sync no-print " + state; el.innerHTML = syncInner(state, id); });
+  renderHistory();
+}
+const syncState = id => syncing.has(id) ? "pending" : ((lsGet(LS_HISTORY, []).find(x => x.id === id) || {}).sync || "error");
+function syncInner(state, id) {
+  return state === "pending" ? `<span class="spin"></span> กำลังบันทึกคะแนน...`
+    : state === "ok" ? "✅ บันทึกคะแนนเข้าระบบเรียบร้อยแล้ว"
+    : `⚠️ บันทึกไม่สำเร็จ <button class="btn btn-sm btn-ghost" data-retry="${id}">🔁 ลองส่งอีกครั้ง</button>`;
+}
+/* ปุ่ม "ลองส่งอีกครั้ง" ทั้งบนใบสรุปผลและในตารางประวัติ */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-retry]");
+  if (!b) return;
+  const rec = lsGet(LS_HISTORY, []).find(x => String(x.id) === b.dataset.retry);
+  if (rec) syncRecord(rec); else toast("ไม่พบรายการนี้ในประวัติคะแนน (อาจถูกล้างไปแล้ว)");
+});
+/* รายการที่ค้างสถานะ "กำลังส่ง" จากการปิดหน้าเว็บกลางคัน → ถือว่ายังไม่สำเร็จ ให้กดส่งใหม่ได้ */
+(() => { const h = lsGet(LS_HISTORY, []); if (h.some(r => r.sync === "pending")) { h.forEach(r => { if (r.sync === "pending") r.sync = "error"; }); lsSet(LS_HISTORY, h); } })();
 const modeLabel = rec => rec.mode === "mock" ? "Mock Exam" : "ชุดฝึก";
 
 function slipHTML(rec) {
@@ -1445,6 +1527,7 @@ function slipHTML(rec) {
     </div>
     <div class="score">${rec.score} / ${rec.total} <small>(${Math.round(rec.score / rec.total * 100)}%)</small></div>
     <div class="subj-bars">${barsHTML(rec.subj)}</div>
+    ${WEBHOOK_ON ? (st => `<div class="sync no-print ${st}" data-sync-id="${rec.id}">${syncInner(st, rec.id)}</div>`)(syncState(rec.id)) : ""}
   </div>
   <div class="result-actions no-print" style="margin-bottom:18px">
     <button class="btn btn-ghost btn-sm" data-act="copy">📋 คัดลอกสรุปคะแนน</button>
@@ -1497,10 +1580,11 @@ function renderHistory() {
   $("hOnlyMe").disabled = !student;
   const cell = (r, s) => r.subj[s] ? `${r.subj[s][0]}/${r.subj[s][1]}` : "–";
   $("hTable").innerHTML = rows.length ? `<table class="htable">
-    <tr><th>วันที่ทำ</th><th>ชื่อ-นามสกุล</th><th>เลขที่</th><th>ห้อง</th><th>แบบทดสอบ</th><th>คะแนน</th><th>วิทยาการคำนวณ</th><th>ออกแบบฯ</th><th>เวลา</th><th class="no-print"></th></tr>
+    <tr><th>วันที่ทำ</th><th>ชื่อ-นามสกุล</th><th>เลขที่</th><th>ห้อง</th><th>แบบทดสอบ</th><th>คะแนน</th><th>วิทยาการคำนวณ</th><th>ออกแบบฯ</th><th>เวลา</th>${WEBHOOK_ON ? `<th class="no-print">ส่งเข้าระบบ</th>` : ""}<th class="no-print"></th></tr>
     ${rows.map(r => `<tr><td>${thaiDate(r.at)}</td><td>${esc(r.name)}</td><td class="num">${r.no}</td><td>${esc(r.room)}</td>
       <td>${modeLabel(r)} · ${esc(r.title.split(" · ")[0])}</td><td class="num"><b>${r.score}/${r.total}</b></td>
       <td class="num">${cell(r, "comp")}</td><td class="num">${cell(r, "design")}</td><td class="num">${fmt(r.secs)}</td>
+      ${WEBHOOK_ON ? `<td class="no-print">${r.sync === "ok" ? "✅ สำเร็จ" : r.sync === "pending" ? "⏳ กำลังส่ง" : `<button class="copy-row" data-retry="${r.id}" title="ส่งผลคะแนนนี้เข้าระบบอีกครั้ง">⚠️ ส่งใหม่</button>`}</td>` : ""}
       <td class="no-print"><button class="copy-row" data-id="${r.id}" title="คัดลอกสรุปคะแนนรายการนี้">📋</button></td></tr>`).join("")}
   </table>` : `<div class="h-empty">ยังไม่มีประวัติคะแนน${student && $("hOnlyMe").checked ? "ของผู้เรียนคนนี้" : ""} — ทำชุดฝึกหรือ Mock Exam ให้จบ แล้วผลจะถูกบันทึกที่นี่</div>`;
   $("hTable").querySelectorAll(".copy-row").forEach(b => b.onclick = () => {
@@ -1697,7 +1781,7 @@ function submitMock(auto) {
   $("mAgain").onclick = () => { M = null; startMock(); };
   $("mockArea").scrollIntoView({ behavior: "smooth" });
 }
-addEventListener("beforeunload", e => { if (M && !M.done) { e.preventDefault(); e.returnValue = ""; } });
+addEventListener("beforeunload", e => { if ((M && !M.done) || syncing.size) { e.preventDefault(); e.returnValue = ""; } });
 mockIntro();
 renderStudent();
 renderHistory();
