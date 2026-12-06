@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenTech ม.ปลาย | ติววิทยาการคำนวณ & การออกแบบและเทคโนโลยี ม.4–6 เรียนฟรี 100%</title>
+<meta name="description" content="สื่อการเรียนรู้ฟรีสาระเทคโนโลยี ม.ปลาย (ม.4–6) โดยกลุ่มงานคอมพิวเตอร์ โรงเรียนนวมินทราชินูทิศ สวนกุหลาบวิทยาลัย ปทุมธานี สรุปเนื้อหาวิทยาการคำนวณ การออกแบบและเทคโนโลยี ชุดฝึกพร้อมเฉลยละเอียด และแบบทดสอบจำลองจับเวลา">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f8fb; --surface:#fff; --ink:#132238; --muted:#566377; --line:#e1e7ef;
+    --primary:#0f766e; --primary-dark:#115e59; --primary-soft:#e6f4f2;
+    --accent:#f59e0b; --sky:#0284c7; --sky-soft:#e0f2fe;
+    --ok:#16a34a; --ok-soft:#ecfdf3; --bad:#dc2626; --bad-soft:#fef2f2;
+    --violet:#7c3aed; --violet-soft:#f3e8ff;
+    --radius:18px; --shadow:0 10px 30px rgba(19,34,56,.08); --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:"Sarabun",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px}
+  body.locked{overflow:hidden}
+  h1,h2,h3,h4,.btn,.logo,.tab,.mode-tab{font-family:"Prompt",sans-serif;line-height:1.35}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  .container{width:min(var(--max),92%);margin-inline:auto}
+  section{padding:88px 0}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 44px}
+  .eyebrow{display:inline-block;font-family:"Prompt";font-size:.85rem;font-weight:600;color:var(--primary);background:var(--primary-soft);padding:6px 14px;border-radius:99px;margin-bottom:14px}
+  .section-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:12px}
+  .section-head p{color:var(--muted)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;border:2px solid transparent;cursor:pointer;transition:.2s;font-size:1rem;background:none}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-ghost{border-color:var(--line);background:#fff}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn-sm{padding:9px 16px;font-size:.92rem;border-radius:10px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:60;background:rgba(246,248,251,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:.3s}
+  header.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(0,0,0,.04)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:10px}
+  .logo-mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--sky));display:grid;place-items:center;color:#fff;font-size:.95rem}
+  .logo small{display:block;font-family:"Sarabun";font-weight:500;font-size:.75rem;color:var(--muted);margin-top:-4px}
+  .nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+  .nav-links a{font-weight:500;color:var(--muted);transition:.2s}
+  .nav-links a:hover{color:var(--primary)}
+  .nav-links .btn{color:#fff;padding:9px 18px}
+  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+
+  /* Hero */
+  .hero{padding:64px 0 84px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:540px;height:540px;right:-150px;top:-140px;background:radial-gradient(circle,rgba(15,118,110,.16),transparent 70%);z-index:-1}
+  .hero::after{content:"";position:absolute;width:420px;height:420px;left:-160px;bottom:-170px;background:radial-gradient(circle,rgba(2,132,199,.14),transparent 70%);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:.92rem;color:var(--muted);margin-bottom:20px}
+  .badge b{color:var(--ok)}
+  .org-badge{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:.35em;row-gap:2px;font-family:"Prompt";font-size:.88rem;font-weight:500;line-height:1.5;color:var(--primary-dark);background:var(--primary-soft);border:1px solid #b7e1db;padding:6px 14px;border-radius:12px;margin-bottom:12px}
+  .org-badge span{white-space:nowrap}
+  .org-badge .org-icon{margin-right:2px}
+  .hero-labels{display:flex;flex-direction:column;align-items:flex-start}
+  .hero-grid>*{min-width:0}
+  .badge b{white-space:nowrap}
+  .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:18px}
+  .hl{background:linear-gradient(120deg,var(--primary),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.13rem;color:var(--muted);margin-bottom:28px;max-width:570px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+  .stats{display:flex;gap:34px;flex-wrap:wrap}
+  .stat strong{display:block;font-family:"Prompt";font-size:1.8rem;color:var(--primary)}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .code-card{background:#0f1f33;color:#dbeafe;border-radius:var(--radius);padding:22px 24px;box-shadow:0 25px 50px rgba(15,31,51,.32);font-family:Consolas,"Courier New",monospace;font-size:.95rem;transform:rotate(1.2deg)}
+  .code-card .dots{display:flex;gap:6px;margin-bottom:16px}
+  .code-card .dots i{width:11px;height:11px;border-radius:50%;background:#f87171}
+  .code-card .dots i:nth-child(2){background:#fbbf24}.code-card .dots i:nth-child(3){background:#34d399}
+  .code-card pre{white-space:pre-wrap;line-height:1.8}
+  .k{color:#c4b5fd}.s{color:#86efac}.n{color:#fcd34d}.c{color:#94a3b8}
+  .float-chip{position:absolute;background:#fff;color:var(--ink);font-family:"Prompt";font-size:.85rem;font-weight:600;padding:10px 14px;border-radius:12px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+  .chip-1{left:-26px;bottom:-22px}.chip-2{right:-16px;top:-20px;animation-delay:1.5s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* Countdown */
+  .countdown-bar{background:linear-gradient(120deg,var(--primary),#0e7490 60%,var(--sky));color:#fff;padding:28px 0}
+  .countdown-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .countdown-inner h3{font-size:1.2rem}
+  .countdown-inner p{opacity:.88;font-size:.94rem}
+  .timer{display:flex;gap:12px}
+  .timer div{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:12px;min-width:72px;text-align:center;padding:8px 10px}
+  .timer strong{display:block;font-family:"Prompt";font-size:1.6rem;line-height:1.25}
+  .timer span{font-size:.8rem;opacity:.88}
+
+  /* Tabs & topic cards */
+  .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:32px;flex-wrap:wrap}
+  .tab{padding:12px 22px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--muted);transition:.2s}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .topic-panel{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .topic-panel.active{display:grid;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s;text-align:left;cursor:pointer;display:flex;flex-direction:column;width:100%}
+  .card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--primary);outline:none}
+  .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px;background:var(--primary-soft)}
+  .card.design .icon{background:#fff4dc}
+  .card h3{font-size:1.12rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.96rem;flex:1}
+  .card .keys{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+  .card .keys span{font-size:.78rem;background:var(--bg);border:1px solid var(--line);padding:2px 10px;border-radius:99px;color:var(--muted)}
+  .card .more{font-family:"Prompt";font-weight:600;color:var(--primary);font-size:.95rem}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.55);animation:fadeIn .25s}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal-box{position:relative;background:#fff;border-radius:22px;width:min(880px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.25);animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+  .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 28px;border-bottom:1px solid var(--line)}
+  .m-cat{font-family:"Prompt";font-size:.8rem;font-weight:600;color:var(--primary)}
+  .modal-head h3{font-size:1.4rem}
+  .m-close{border:0;background:var(--bg);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;flex:0 0 40px}
+  .m-close:hover{background:var(--line)}
+  .modal-body{padding:24px 28px;overflow-y:auto}
+  .modal-foot{display:flex;justify-content:space-between;gap:10px;padding:16px 28px;border-top:1px solid var(--line);flex-wrap:wrap}
+
+  /* Document content */
+  .doc h4{font-size:1.12rem;margin:26px 0 10px;color:var(--primary-dark)}
+  .doc h4:first-child{margin-top:0}
+  .doc p{margin-bottom:10px}
+  .doc ul,.doc ol{padding-left:22px;margin-bottom:12px}
+  .doc li{margin-bottom:4px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:.95rem}
+  .doc th,.doc td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .doc th{background:var(--bg);font-family:"Prompt";font-weight:600}
+  .table-wrap{overflow-x:auto}
+  .codeblock{background:#0f1f33;color:#dbeafe;font-family:Consolas,"Courier New",monospace;padding:16px 18px;border-radius:12px;margin:8px 0 16px;white-space:pre;overflow-x:auto;font-size:.92rem;line-height:1.7}
+  code{font-family:Consolas,monospace;background:var(--bg);border:1px solid var(--line);padding:0 6px;border-radius:6px;font-size:.92em}
+  .tip{background:var(--sky-soft);border-left:4px solid var(--sky);padding:12px 16px;border-radius:10px;margin:14px 0}
+  .warn{background:#fff7e6;border-left:4px solid var(--accent);padding:12px 16px;border-radius:10px;margin:14px 0}
+  .diagram{display:block;width:100%;max-width:420px;margin:10px auto 18px}
+  .diagram text{font-family:"Sarabun",sans-serif;font-size:14px;fill:var(--ink)}
+  .sysflow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:10px 0 6px}
+  .sysflow div{flex:1;min-width:150px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-size:.93rem}
+  .sysflow b{display:block;font-family:"Prompt";color:var(--primary-dark)}
+  .sysflow .arr{flex:0 0 auto;min-width:0;border:0;background:none;align-self:center;font-size:1.4rem;padding:0}
+  .feedback-bar{border:2px dashed var(--accent);border-radius:12px;padding:8px 12px;text-align:center;font-size:.93rem;margin-bottom:14px}
+  .steps{list-style:none;padding:0!important;counter-reset:st;display:grid;gap:10px}
+  .steps li{counter-increment:st;display:flex;gap:14px;background:var(--bg);border-radius:12px;padding:12px 14px;margin:0}
+  .steps li::before{content:counter(st);flex:0 0 34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-family:"Prompt";font-weight:700}
+  .steps b{font-family:"Prompt";font-weight:600}
+
+  /* Exam section */
+  .exam{background:#fff}
+  .notice{max-width:860px;margin:-14px auto 30px;background:#fff7e6;border:1px solid #fde3b0;border-radius:12px;padding:12px 18px;font-size:.93rem;color:#7a4b00;text-align:center}
+  .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:0 auto 34px}
+  .mode-tab{border:2px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;cursor:pointer;text-align:left;transition:.2s}
+  .mode-tab small{display:block;font-family:"Sarabun";color:var(--muted);font-weight:400;font-size:.9rem;margin-top:4px}
+  .mode-tab .mt-title{font-weight:600;font-size:1.05rem}
+  .mode-tab.active{border-color:var(--primary);background:var(--primary-soft)}
+  .mode-panel{display:none}
+  .mode-panel.active{display:block;animation:fade .35s}
+  .set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .set-card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--bg);display:flex;flex-direction:column}
+  .set-card .tag{font-family:"Prompt";font-size:.8rem;font-weight:600;color:var(--sky)}
+  .set-card h3{font-size:1.25rem;margin:2px 0 6px}
+  .set-card p{color:var(--muted);font-size:.95rem;flex:1}
+  .set-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin:14px 0}
+  .set-meta span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+  .set-meta .best{color:var(--ok);border-color:#bbf7d0}
+
+  .runner{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .runner-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 24px;border-bottom:1px solid var(--line);font-family:"Prompt";font-size:.95rem;flex-wrap:wrap}
+  .runner-top .muted{color:var(--muted)}
+  .progress{height:6px;background:var(--line)}
+  .progress div{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--sky));transition:width .4s}
+  .q-body{padding:28px 24px}
+  .q-tag{display:inline-block;font-size:.8rem;font-family:"Prompt";font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:10px}
+  .q-tag.comp{background:var(--primary-soft);color:var(--primary-dark)}
+  .q-tag.design{background:#fff4dc;color:#92400e}
+  .q-text{font-family:"Prompt";font-size:1.12rem;font-weight:500;margin-bottom:16px}
+  .q-code{background:#0f1f33;color:#dbeafe;font-family:Consolas,monospace;padding:14px 18px;border-radius:12px;margin-bottom:16px;white-space:pre;overflow-x:auto;font-size:.95rem;line-height:1.7}
+  .options{display:grid;gap:10px}
+  .opt{text-align:left;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:.15s;display:flex;gap:12px;align-items:center}
+  .opt:hover:not(:disabled){border-color:var(--primary);background:#f7fcfb}
+  .opt .letter{flex:0 0 30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-family:"Prompt";font-weight:600}
+  .opt.selected{border-color:var(--sky);background:var(--sky-soft)}
+  .opt.selected .letter{background:var(--sky);color:#fff}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.correct .letter{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .letter{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:18px;padding:16px 18px;border-radius:14px;background:#f8fafc;border:1px solid var(--line);font-size:.96rem;animation:fade .3s}
+  .ex-verdict{font-family:"Prompt";font-weight:600;margin-bottom:6px}
+  .ex-verdict.ok{color:var(--ok)}.ex-verdict.bad{color:var(--bad)}
+  .ex-why{background:var(--ok-soft);border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin:8px 0 10px}
+  .ex-list{list-style:none;display:grid;gap:6px}
+  .ex-list li{background:#fff;border-left:4px solid #fca5a5;padding:8px 12px;border-radius:8px}
+  .ex-list b{font-family:"Prompt";font-weight:600}
+  .runner-foot{display:flex;justify-content:space-between;gap:10px;padding:0 24px 24px}
+  .result{text-align:center;padding:40px 24px}
+  .result .score{font-family:"Prompt";font-size:3rem;font-weight:700;color:var(--primary)}
+  .result .msg{color:var(--muted);margin:6px 0 22px}
+  .subj-bars{max-width:520px;margin:0 auto 26px;text-align:left;display:grid;gap:14px}
+  .bar-row .bar-label{display:flex;justify-content:space-between;font-family:"Prompt";font-size:.93rem;margin-bottom:4px}
+  .bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar div{height:100%;border-radius:99px;background:var(--primary);transition:width .8s}
+  .bar.design div{background:var(--accent)}
+  .result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* Mock */
+  .mock-intro{max-width:760px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:32px}
+  .mock-intro h3{font-size:1.35rem;margin-bottom:8px}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .rules div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+  .rules strong{display:block;font-family:"Prompt";font-size:1.5rem;color:var(--primary)}
+  .rules span{font-size:.88rem;color:var(--muted)}
+  .mock-intro ul{padding-left:20px;color:var(--muted);margin-bottom:22px}
+  .mock-bar{position:sticky;top:72px;z-index:30;background:#0f1f33;color:#fff;border-radius:16px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;box-shadow:var(--shadow)}
+  .mock-timer{font-family:"Prompt";font-size:1.5rem;font-weight:700;letter-spacing:1px}
+  .mock-timer.low{color:#fca5a5;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.55}}
+  .mock-bar .info{font-size:.92rem;opacity:.85}
+  .navigator{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+  .navigator button{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;font-family:"Prompt";font-weight:600;font-size:.9rem}
+  .navigator button.done{background:var(--sky);border-color:var(--sky);color:#fff}
+  .navigator button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+  .navigator button.miss{background:var(--bad);border-color:var(--bad);color:#fff}
+  .mock-list{display:grid;gap:18px}
+  .mock-q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .mock-q.flash{animation:flash 1.2s}
+  @keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px rgba(220,38,38,.35)}}
+  .mock-q .qn{font-family:"Prompt";font-weight:700;color:var(--muted);margin-right:6px}
+  .your{font-size:.92rem;margin-top:12px;font-family:"Prompt"}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:120;font-size:.95rem;max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* Student card */
+  .student-card{max-width:860px;margin:0 auto 22px;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .student-card.need{border-color:var(--accent);background:#fffbeb}
+  .sc-info{display:flex;align-items:center;gap:14px}
+  .sc-avatar{width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:1.3rem;flex:0 0 48px}
+  .sc-info small{display:block;color:var(--muted);font-size:.82rem}
+  .sc-info b{font-family:"Prompt";font-size:1.12rem;display:block;line-height:1.3}
+  .sc-info span{color:var(--muted);font-size:.93rem}
+  .sc-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .sc-form{width:100%}
+  .sc-title{margin-bottom:12px}
+  .sc-title b{font-family:"Prompt";font-size:1.08rem;margin-right:8px}
+  .sc-title small{color:var(--muted)}
+  .sc-fields{display:grid;grid-template-columns:2fr .8fr 1fr auto;gap:12px;align-items:start}
+  .field label{display:block;font-family:"Prompt";font-size:.88rem;font-weight:500;margin-bottom:4px}
+  .field input{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  .field input:focus{outline:none;border-color:var(--primary)}
+  .field.error input{border-color:var(--bad)}
+  .field .msg{display:none;color:var(--bad);font-size:.82rem;margin-top:3px;line-height:1.4}
+  .field.error .msg{display:block}
+  .sc-buttons{display:flex;gap:8px;margin-top:26px}
+
+  /* Score slip */
+  .slip{text-align:left;border:2px solid var(--line);border-radius:18px;padding:22px;margin:0 auto 20px;max-width:620px;background:#fff}
+  .slip-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
+  .slip-head b{font-family:"Prompt";font-size:1.15rem;display:block}
+  .slip-head span{color:var(--muted);font-size:.85rem}
+  .slip-mode{background:var(--primary-soft);color:var(--primary-dark)!important;font-family:"Prompt";font-weight:600;padding:3px 12px;border-radius:99px;white-space:nowrap}
+  .slip-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px 16px;margin-bottom:12px}
+  .slip-grid .wide{grid-column:1/-1}
+  .slip-grid span{display:block;font-size:.8rem;color:var(--muted)}
+  .slip-grid b{font-family:"Prompt";font-weight:600}
+  .slip .score{text-align:center;margin:8px 0 14px}
+  .slip .score small{font-size:1.1rem;color:var(--muted);font-weight:500}
+  .slip .subj-bars{margin-bottom:0}
+  .sync{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding:8px 12px;border-radius:10px;font-size:.9rem;font-family:"Prompt"}
+  .sync.pending{background:var(--sky-soft);color:#075985}
+  .sync.ok{background:var(--ok-soft);color:#166534}
+  .sync.error{background:var(--bad-soft);color:#991b1b}
+  .sync .btn{padding:4px 12px}
+  .spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* History */
+  .history{max-width:1000px;margin:44px auto 0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .history-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .history-head h3{font-size:1.2rem}
+  .history-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.92rem}
+  .history-actions label{display:flex;align-items:center;gap:6px;cursor:pointer;margin-right:6px}
+  .h-note{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+  .htable{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff}
+  .htable th,.htable td{border:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+  .htable th{background:#eef2f7;font-family:"Prompt";font-weight:600}
+  .htable td.num{text-align:center}
+  .htable .copy-row{border:0;background:none;cursor:pointer;font-size:1rem}
+  .h-empty{text-align:center;color:var(--muted);padding:20px;background:#fff;border-radius:12px;border:1px dashed var(--line)}
+  .print-title{display:none}
+
+  /* Plan / FAQ */
+  .timeline{max-width:820px;margin:0 auto;position:relative}
+  .timeline::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .tl-item{display:flex;gap:22px;margin-bottom:22px;position:relative}
+  .tl-dot{flex:0 0 48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--primary);display:grid;place-items:center;font-family:"Prompt";font-weight:700;color:var(--primary);z-index:1}
+  .tl-content{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;flex:1}
+  .tl-content small{color:var(--primary);font-family:"Prompt";font-weight:600}
+  .tl-content p{color:var(--muted);font-size:.95rem}
+  .faq-list{max-width:780px;margin:0 auto}
+  .faq{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .faq button{width:100%;text-align:left;background:none;border:0;font:600 1.02rem "Prompt";padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq .plus{transition:.3s;font-size:1.4rem;color:var(--primary)}
+  .faq.open .plus{transform:rotate(45deg)}
+  .faq .ans{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted)}
+  .faq .ans p{padding:0 22px 18px}
+
+  footer{background:#0f1f33;color:#a9b6c8;padding:40px 0;font-size:.92rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer .logo{color:#fff;font-size:1.1rem}
+  footer p{max-width:620px}
+  .foot-brand{display:flex;flex-direction:column;gap:10px}
+  .foot-org{color:#e2e8f0;font-size:.92rem;line-height:1.6}
+  .foot-org small{display:block;color:#7dd3c7;font-family:"Prompt";font-weight:600;font-size:.78rem;letter-spacing:.3px}
+  .foot-org span{white-space:nowrap}
+  .level-switch{display:inline-flex;align-items:center;gap:6px;font-family:"Prompt";font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:10px;border:2px solid var(--primary);color:var(--primary)!important;background:#fff;white-space:nowrap;transition:.2s}
+  .level-switch:hover{background:var(--primary);color:#fff!important}
+  .foot-switch{align-self:flex-start;background:transparent;border-color:#7dd3c7;color:#7dd3c7!important}
+  .foot-switch:hover{background:#7dd3c7;color:#0f1f33!important}
+  .to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;border:0;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+  .to-top.show{opacity:1;pointer-events:auto}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media print{
+    body.printing *{visibility:hidden!important}
+    body.printing .print-target,body.printing .print-target *{visibility:visible!important}
+    body.printing .print-target{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;border:0;box-shadow:none}
+    body.printing .print-target .no-print{display:none!important}
+    body.printing .print-title{display:block;font-family:"Prompt";font-size:1.2rem;margin-bottom:8px}
+    body.printing{background:#fff}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media (min-width:901px) and (max-width:1180px){.nav-links{gap:14px}.nav-links a{font-size:.93rem}.nav-links .btn,.level-switch{padding:8px 12px}.logo small{display:none}}
+  @media (max-width:900px){
+    .sc-fields{grid-template-columns:1fr 1fr}
+    .sc-fields .f-name{grid-column:1/-1}
+    .sc-buttons{grid-column:1/-1;margin-top:0}
+    .slip-grid{grid-template-columns:1fr 1fr}
+    .slip-grid div:first-child{grid-column:1/-1}
+    .hero-grid{grid-template-columns:1fr}
+    .code-card{transform:none;margin:20px 10px 0}
+    .menu-toggle{display:block}
+    .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#fff;padding:20px;gap:16px;border-bottom:1px solid var(--line);display:none}
+    .nav-links.open{display:flex}
+    section{padding:64px 0}
+    .mode-tabs{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .timer div{min-width:58px}.timer strong{font-size:1.3rem}
+    .chip-1{left:0}.chip-2{right:0}
+    .modal{padding:0}.modal-box{border-radius:0;max-height:100vh;height:100%}
+    .modal-head,.modal-body,.modal-foot{padding-left:18px;padding-right:18px}
+    .q-body{padding:22px 16px}.runner-foot{padding:0 16px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav class="container nav">
+    <a href="#top" class="logo"><div class="logo-mark">&lt;/&gt;</div><div>OpenTech ม.ปลาย<small>คลังติวสาระเทคโนโลยี ม.4–6 · เรียนฟรี</small></div></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#lessons">สรุปเนื้อหา</a></li>
+      <li><a href="#exam">คลังข้อสอบ</a></li>
+      <li><a href="#plan">แผนการอ่าน</a></li>
+      <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+      <li><a href="./index.html" class="level-switch" title="ไปหน้าติวระดับ ม.ต้น">🔁 ไปหน้า ม.ต้น</a></li>
+      <li><a href="#exam" class="btn btn-primary">ฝึกทำข้อสอบ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="hero-labels">
+          <div class="org-badge" aria-label="กลุ่มงานคอมพิวเตอร์ โรงเรียนนวมินทราชินูทิศ สวนกุหลาบวิทยาลัย ปทุมธานี">
+            <span class="org-icon" aria-hidden="true">🏫</span><span>กลุ่มงานคอมพิวเตอร์</span><span>โรงเรียนนวมินทราชินูทิศ</span><span>สวนกุหลาบวิทยาลัย ปทุมธานี</span>
+          </div>
+          <div class="badge">🎓 <b>เรียนฟรี 100%</b> ไม่ต้องสมัคร ไม่มีค่าใช้จ่าย</div>
+        </div>
+        <h1>ติวเทคโนโลยี ม.ปลาย ฟรี<br><span class="hl">วิทยาการคำนวณ<br>& การออกแบบและเทคโนโลยี</span></h1>
+        <p class="lead">สรุปเนื้อหา ม.4–6 ครบทุกเรื่อง ตั้งแต่ตรรกศาสตร์ อัลกอริทึม Python วิทยาการข้อมูล ความปลอดภัยไซเบอร์ ไปจนถึงไมโครคอนโทรลเลอร์และระบบทางวิศวกรรม พร้อมชุดฝึกเฉลยละเอียดและ Mock Exam จับเวลา</p>
+        <div class="hero-cta">
+          <a href="#lessons" class="btn btn-primary">📖 เริ่มอ่านเนื้อหา</a>
+          <a href="#exam" class="btn btn-ghost">✍️ ฝึกทำข้อสอบ</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>100%</strong><span>ฟรีทุกบท</span></div>
+          <div class="stat"><strong id="statTopics" data-count="0">0</strong><span>บทสรุปเนื้อหา</span></div>
+          <div class="stat"><strong id="statQs" data-count="0">0</strong><span>ข้อสอบพร้อมเฉลย</span></div>
+          <div class="stat"><strong id="statSets" data-count="0">0</strong><span>ชุดฝึก + Mock Exam</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="position:relative">
+        <div class="code-card">
+          <div class="dots"><i></i><i></i><i></i></div>
+<pre><span class="c"># หาค่าเฉลี่ยคะแนนแต่ละห้อง</span>
+data = {<span class="s">"ม.5/1"</span>: [<span class="n">72</span>, <span class="n">85</span>, <span class="n">90</span>],
+        <span class="s">"ม.5/2"</span>: [<span class="n">64</span>, <span class="n">78</span>, <span class="n">81</span>]}
+<span class="k">for</span> room, s <span class="k">in</span> data.items():
+    avg = sum(s) / len(s)
+    <span class="k">print</span>(room, round(avg, <span class="n">1</span>))
+<span class="c"># ม.5/1 82.3</span>
+<span class="c"># ม.5/2 74.3</span></pre>
+        </div>
+        <div class="float-chip chip-1">✅ เฉลยละเอียดทุกตัวเลือก</div>
+        <div class="float-chip chip-2">⏱️ Mock Exam จับเวลา</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-bar">
+    <div class="container countdown-inner">
+      <div>
+        <h3>⏰ นับถอยหลังสู่วันสอบ O-NET ม.6</h3>
+        <p id="examLabel"></p>
+      </div>
+      <div class="timer" id="timer">
+        <div><strong id="d">--</strong><span>วัน</span></div>
+        <div><strong id="h">--</strong><span>ชั่วโมง</span></div>
+        <div><strong id="m">--</strong><span>นาที</span></div>
+        <div><strong id="s">--</strong><span>วินาที</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSONS -->
+  <section id="lessons">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">อ่านฟรีบนหน้าเว็บ</span>
+        <h2>สรุปเนื้อหาครบทุกเรื่อง</h2>
+        <p>เลือกหมวด แล้วคลิกหัวข้อที่ต้องการเพื่อเปิดอ่านสรุป พร้อมตัวอย่างโค้ด ผังงาน แผนภาพ และเทคนิคทำข้อสอบ</p>
+      </div>
+      <div class="tabs reveal" role="tablist">
+        <button class="tab active" data-tab="panel-comp" role="tab">💻 วิทยาการคำนวณ</button>
+        <button class="tab" data-tab="panel-design" role="tab">🛠️ การออกแบบและเทคโนโลยี</button>
+      </div>
+      <div class="topic-panel active" id="panel-comp"></div>
+      <div class="topic-panel" id="panel-design"></div>
+    </div>
+  </section>
+
+  <!-- EXAM BANK -->
+  <section id="exam" class="exam">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">คลังข้อสอบ</span>
+        <h2>ฝึกทำข้อสอบเทคโนโลยี ม.ปลาย</h2>
+        <p>เลือกได้ 2 โหมด ฝึกทีละข้อพร้อมเฉลยทันที หรือจำลองสนามสอบจริงแบบจับเวลา</p>
+      </div>
+      <p class="notice reveal">📌 ข้อสอบทุกข้อในคลังนี้<b>เขียนขึ้นใหม่</b>ตามแนวข้อสอบ O-NET ม.6 ปี 2560–2568 และตัวชี้วัดสาระเทคโนโลยี ม.4–6 เพื่อใช้ฝึกฝน ไม่ใช่ข้อสอบต้นฉบับของ สทศ.</p>
+
+      <div class="student-card" id="studentCard"></div>
+
+      <div class="mode-tabs reveal">
+        <button class="mode-tab active" data-mode="practice"><span class="mt-title">📘 โหมดที่ 1: ชุดฝึกทำข้อสอบ (พร้อมเฉลยละเอียด)</span><small>ตอบแล้วเห็นเฉลยทันที อธิบายว่าทำไมข้อนี้ถูกและข้ออื่นผิด</small></button>
+        <button class="mode-tab" data-mode="mock"><span class="mt-title">⏱️ โหมดที่ 2: แบบทดสอบจำลองสนามสอบจริง (Mock Exam)</span><small>จับเวลาถอยหลัง ไม่เฉลยระหว่างทำ สรุปคะแนนรายวิชาหลังส่ง</small></button>
+      </div>
+
+      <div class="mode-panel active" id="mode-practice">
+        <div id="setList" class="set-grid"></div>
+        <div id="practiceRunner" hidden></div>
+      </div>
+
+      <div class="mode-panel" id="mode-mock">
+        <div id="mockArea"></div>
+      </div>
+
+      <div class="history" id="historyBox">
+        <div class="print-title">ประวัติคะแนน · OpenTech ม.ปลาย</div>
+        <div class="history-head">
+          <h3>🗂️ ประวัติคะแนนที่บันทึกในเครื่องนี้</h3>
+          <div class="history-actions no-print">
+            <label><input type="checkbox" id="hOnlyMe" checked> เฉพาะผู้เรียนปัจจุบัน</label>
+            <button class="btn btn-ghost btn-sm" id="hCopy">📋 คัดลอกตาราง</button>
+            <button class="btn btn-ghost btn-sm" id="hPrint">🖨️ พิมพ์</button>
+            <button class="btn btn-ghost btn-sm" id="hClear">🗑️ ล้างประวัติ</button>
+          </div>
+        </div>
+        <p class="h-note no-print" id="privacyNote"></p>
+        <div class="table-wrap" id="hTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">แผนการอ่านด้วยตัวเอง</span>
+        <h2>อ่านจบใน 4 สัปดาห์ วันละ 45–60 นาที</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal"><div class="tl-dot">1</div><div class="tl-content"><small>สัปดาห์ที่ 1</small><h4>ตรรกศาสตร์ · อัลกอริทึมค้นหา–เรียงลำดับ · Python ขั้นกลาง</h4><p>ทำตารางค่าความจริงด้วยตัวเอง ไล่ Binary Search และ Bubble Sort บนกระดาษ แล้วลองรันโค้ดตัวอย่าง</p></div></div>
+        <div class="tl-item reveal"><div class="tl-dot">2</div><div class="tl-content"><small>สัปดาห์ที่ 2</small><h4>การแทนข้อมูล · วิทยาการข้อมูล · ความปลอดภัยไซเบอร์</h4><p>ฝึกแปลงเลขฐาน คำนวณขนาดไฟล์ภาพ เลือกแผนภูมิให้เหมาะกับข้อมูล แล้วทำชุดฝึกที่ 1</p></div></div>
+        <div class="tl-item reveal"><div class="tl-dot">3</div><div class="tl-content"><small>สัปดาห์ที่ 3</small><h4>ระบบควบคุม · การออกแบบเชิงวิศวกรรม · ไมโครคอนโทรลเลอร์ · ไฟฟ้า กลไก ทรัพย์สินทางปัญญา</h4><p>ฝึกคำนวณ P = VI ค่าไฟ ตัวต้านทาน LED อัตราทดเฟือง และตารางตัดสินใจถ่วงน้ำหนัก แล้วทำชุดฝึกที่ 2</p></div></div>
+        <div class="tl-item reveal"><div class="tl-dot">4</div><div class="tl-content"><small>สัปดาห์ที่ 4</small><h4>ตะลุยโจทย์ + Mock Exam</h4><p>ทำชุดฝึกที่ 3 แล้วทำ Mock Exam อย่างน้อย 2 รอบ ทบทวนบทที่ได้คะแนนต่ำ</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>คำถามที่พบบ่อย</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq reveal"><button>เรียนฟรีจริงไหม ต้องสมัครสมาชิกหรือเปล่า?<span class="plus">+</span></button><div class="ans"><p>ฟรีจริงทั้งหมด ไม่ต้องสมัคร ไม่ต้องล็อกอิน แค่กรอกชื่อ-นามสกุล เลขที่ และห้องก่อนทำแบบทดสอบ <span class="privacy-faq"></span></p></div></div>
+        <div class="faq reveal"><button>เนื้อหาในหน้านี้ครอบคลุมอะไรบ้าง?<span class="plus">+</span></button><div class="ans"><p>ครอบคลุมสาระที่ 4 เทคโนโลยี ระดับ ม.4–6 ทั้งวิทยาการคำนวณและการออกแบบและเทคโนโลยี ตามหลักสูตรแกนกลางฯ (ฉบับปรับปรุง พ.ศ. 2560) ใช้ทบทวนเพื่อสอบในโรงเรียนและเตรียมสอบระดับชาติ ควรตรวจสอบโครงสร้างข้อสอบล่าสุดจากประกาศของหน่วยงานจัดสอบในปีที่สอบ</p></div></div>
+        <div class="faq reveal"><button>ข้อสอบในเว็บเป็นข้อสอบจริงหรือไม่?<span class="plus">+</span></button><div class="ans"><p>ไม่ใช่ ข้อสอบทุกข้อเขียนขึ้นใหม่ตามแนวข้อสอบ O-NET ม.6 ปี 2560–2568 และตัวชี้วัด ม.4–6 เพื่อให้ฝึกรูปแบบโจทย์ ทั้งการไล่โค้ด การคำนวณ และการวิเคราะห์สถานการณ์ หากต้องการข้อสอบต้นฉบับ ให้ดูจากเว็บไซต์ทางการของหน่วยงานจัดสอบ</p></div></div>
+        <div class="faq reveal"><button>ต้องการทบทวนพื้นฐาน ม.ต้น ก่อน ทำได้ไหม?<span class="plus">+</span></button><div class="ans"><p>ได้ กดปุ่ม <a href="./index.html" style="color:var(--primary);font-weight:600">🔁 ไปหน้า ม.ต้น</a> ที่แถบเมนูหรือท้ายหน้า เพื่อทบทวนแนวคิดเชิงคำนวณ ผังงาน Python พื้นฐาน คาน และวงจรไฟฟ้าเบื้องต้น ประวัติคะแนนของแต่ละระดับแยกกัน</p></div></div>
+        <div class="faq reveal"><button>Mock Exam สุ่มข้อสอบอย่างไร?<span class="plus">+</span></button><div class="ans"><p>ระบบสุ่มข้อสอบจากคลังทั้งหมด โดยแบ่งเป็นวิทยาการคำนวณ 12 ข้อ และการออกแบบและเทคโนโลยี 8 ข้อ ทุกครั้งที่เริ่มทำจะได้ชุดข้อสอบใหม่</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <div class="foot-brand">
+      <div class="logo"><div class="logo-mark">&lt;/&gt;</div>OpenTech ม.ปลาย</div>
+      <div class="foot-org"><small>จัดทำโดย</small><span>กลุ่มงานคอมพิวเตอร์</span> <span>โรงเรียนนวมินทราชินูทิศ</span> <span>สวนกุหลาบวิทยาลัย ปทุมธานี</span></div>
+      <a href="./index.html" class="level-switch foot-switch">🔁 ไปหน้าติว ม.ต้น</a>
+    </div>
+    <p>สื่อการเรียนรู้ฟรีเพื่อการศึกษา · เนื้อหาเรียบเรียงตามตัวชี้วัดสาระเทคโนโลยี ม.4–6 หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน (ฉบับปรับปรุง พ.ศ. 2560) · ข้อสอบเขียนขึ้นใหม่ ไม่ใช่ข้อสอบต้นฉบับของหน่วยงานจัดสอบ · <span id="year"></span></p>
+  </div>
+</footer>
+
+<!-- Lesson modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-head">
+      <div><span class="m-cat" id="mCat"></span><h3 id="mTitle"></h3></div>
+      <button class="m-close" data-close aria-label="ปิด">✕</button>
+    </div>
+    <div class="modal-body doc" id="mBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-sm" id="mPrev">← เรื่องก่อนหน้า</button>
+      <a href="#exam" class="btn btn-primary btn-sm" id="mPractice">✍️ ไปฝึกทำข้อสอบ</a>
+      <button class="btn btn-ghost btn-sm" id="mNext">เรื่องถัดไป →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="to-top" id="toTop" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<script>
+/* ===== ตั้งค่า: วันสอบ O-NET ม.6 โดยประมาณ (โปรดตรวจสอบกับประกาศ สทศ. แล้วแก้ไขที่นี่) ===== */
+const LEVEL = "ม.ปลาย";
+const EXAM_DATE = new Date("2027-02-27T09:00:00+07:00");
+const MOCK_COMP = 12, MOCK_DESIGN = 8, MOCK_MINUTES = 30;
+
+const SUBJ = { comp: "วิทยาการคำนวณ", design: "การออกแบบและเทคโนโลยี" };
+const L = "กขคง";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* =====================================================================
+   สรุปเนื้อหา (TOPICS)
+   ===================================================================== */
+const TOPICS = [
+{ cat: "comp", icon: "🧠", title: "ตรรกศาสตร์และการแก้ปัญหา",
+  desc: "ตัวดำเนินการตรรกะ ตารางค่าความจริง เกตตรรกะ และกฎของเดอมอร์แกน",
+  keys: ["AND/OR/NOT/XOR", "ตารางค่าความจริง", "เดอมอร์แกน"],
+  html: `
+<h4>ตัวดำเนินการตรรกะและเกตตรรกะ</h4>
+<p>คอมพิวเตอร์ตัดสินใจด้วยค่าความจริง จริง (True/1) และเท็จ (False/0) ผ่านตัวดำเนินการตรรกะ ซึ่งในวงจรดิจิทัลเรียกว่า <b>เกตตรรกะ (Logic Gate)</b></p>
+<div class="table-wrap"><table>
+<tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>A XOR B</th><th>NOT A</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+</table></div>
+<ul>
+<li><b>AND</b> — เป็นจริงเมื่อ<b>ทุก</b>อินพุตเป็นจริง</li>
+<li><b>OR</b> — เป็นจริงเมื่อมีอินพุต<b>อย่างน้อยหนึ่ง</b>เป็นจริง</li>
+<li><b>XOR</b> — เป็นจริงเมื่ออินพุต<b>ต่างกัน</b></li>
+<li><b>NOT</b> — กลับค่า</li>
+</ul>
+<h4>ลำดับการทำงานใน Python</h4>
+<p><code>not</code> → <code>and</code> → <code>or</code> (ทำ not ก่อน แล้ว and แล้วจึง or) ใช้วงเล็บเพื่อความชัดเจน</p>
+<div class="codeblock">A = True
+B = False
+print((A and not B) or B)    # not B = True → A and True = True → True or False = True
+print(A != B)                # True  (!= ของค่าความจริงทำงานเหมือน XOR)</div>
+<h4>กฎของเดอมอร์แกน (De Morgan's Laws)</h4>
+<div class="tip">💡 <b>not (P and Q)</b> = (not P) <b>or</b> (not Q)<br>
+💡 <b>not (P or Q)</b> = (not P) <b>and</b> (not Q)<br>
+จำง่าย: กระจาย not เข้าไปในวงเล็บ แล้ว <b>สลับ and ↔ or</b></div>
+<p>ตัวอย่าง: <code>not (x &gt; 5 and y &lt; 3)</code> เท่ากับ <code>x &lt;= 5 or y &gt;= 3</code> (นิเสธของ &gt; คือ &lt;= และนิเสธของ &lt; คือ &gt;=)</p>
+<h4>การแก้ปัญหาอย่างเป็นขั้นตอน</h4>
+<ol><li>วิเคราะห์และกำหนดรายละเอียดของปัญหา (ข้อมูลเข้า ข้อมูลออก เงื่อนไข)</li><li>วางแผนแก้ปัญหา (อัลกอริทึม/ผังงาน)</li><li>ดำเนินการแก้ปัญหา (เขียนโปรแกรม)</li><li>ตรวจสอบและปรับปรุง</li></ol>` },
+
+{ cat: "comp", icon: "🔍", title: "อัลกอริทึมการค้นหาและการเรียงลำดับ",
+  desc: "ค้นหาแบบลำดับ ค้นหาแบบทวิภาค Bubble/Selection Sort และประสิทธิภาพของอัลกอริทึม",
+  keys: ["Linear Search", "Binary Search", "Bubble Sort", "ประสิทธิภาพ"],
+  html: `
+<h4>การค้นหาแบบลำดับ (Linear Search)</h4>
+<p>ตรวจทีละตัวตั้งแต่ตัวแรกจนเจอ ใช้ได้กับข้อมูลที่<b>ไม่เรียงลำดับ</b> กรณีแย่ที่สุดต้องเปรียบเทียบ <b>n ครั้ง</b> (n = จำนวนข้อมูล)</p>
+<div class="codeblock">def linear_search(data, target):
+    for i in range(len(data)):
+        if data[i] == target:
+            return i          # เจอ → คืนตำแหน่ง
+    return -1                 # ไม่เจอ</div>
+<h4>การค้นหาแบบทวิภาค (Binary Search)</h4>
+<p>ใช้กับข้อมูลที่<b>เรียงลำดับแล้วเท่านั้น</b> เทียบกับตัวตรงกลาง แล้วตัดข้อมูลทิ้งครึ่งหนึ่งทุกรอบ กรณีแย่ที่สุดเปรียบเทียบประมาณ <b>log₂ n ครั้ง</b> เช่น ข้อมูล 1,000 ตัว ใช้ไม่เกิน 10 ครั้ง (2¹⁰ = 1,024)</p>
+<p>ตัวอย่าง: ค้นหา 23 ใน [3, 8, 12, 17, 23, 31, 40]</p>
+<div class="table-wrap"><table>
+<tr><th>รอบ</th><th>ช่วงที่ค้น (ตำแหน่ง)</th><th>ตัวกลาง</th><th>ผล</th></tr>
+<tr><td>1</td><td>0–6</td><td>ตำแหน่ง 3 = 17</td><td>23 &gt; 17 → ค้นครึ่งขวา</td></tr>
+<tr><td>2</td><td>4–6</td><td>ตำแหน่ง 5 = 31</td><td>23 &lt; 31 → ค้นครึ่งซ้าย</td></tr>
+<tr><td>3</td><td>4–4</td><td>ตำแหน่ง 4 = 23</td><td>เจอแล้ว ✅</td></tr>
+</table></div>
+<h4>การเรียงลำดับแบบฟอง (Bubble Sort)</h4>
+<p>เปรียบเทียบข้อมูล<b>คู่ที่อยู่ติดกัน</b> ถ้าลำดับผิดให้สลับ ทำซ้ำหลายรอบ ค่ามากสุดจะ "ลอย" ไปท้ายสุดในแต่ละรอบ</p>
+<div class="table-wrap"><table>
+<tr><th>รอบที่ 1 ของ [5, 2, 8, 1]</th><th>ผล</th></tr>
+<tr><td>เทียบ 5, 2 → สลับ</td><td>[2, 5, 8, 1]</td></tr>
+<tr><td>เทียบ 5, 8 → ไม่สลับ</td><td>[2, 5, 8, 1]</td></tr>
+<tr><td>เทียบ 8, 1 → สลับ</td><td>[2, 5, 1, <b>8</b>]</td></tr>
+</table></div>
+<h4>การเรียงลำดับแบบเลือก (Selection Sort)</h4>
+<p>หาค่าน้อยที่สุดในส่วนที่ยังไม่เรียง แล้วสลับมาไว้หน้าสุด ทำซ้ำไปเรื่อย ๆ</p>
+<div class="tip">💡 <b>เปรียบเทียบประสิทธิภาพ:</b> ยิ่งข้อมูลมาก Binary Search ยิ่งได้เปรียบ แต่ต้องเรียงข้อมูลก่อน · Bubble Sort และ Selection Sort เข้าใจง่าย แต่ช้าเมื่อข้อมูลมาก (เปรียบเทียบประมาณ n² ครั้ง)</div>` },
+
+{ cat: "comp", icon: "🐍", title: "Python: ฟังก์ชัน ลิสต์ สตริง และดิกชันนารี",
+  desc: "การสร้างฟังก์ชัน การตัดสตริง เมธอดที่ใช้บ่อย ลิสต์ซ้อน List Comprehension และ dict",
+  keys: ["def / return", "slicing", "dict", "list comprehension"],
+  html: `
+<h4>ฟังก์ชัน (Function)</h4>
+<div class="codeblock">def power(x, y=2):          # y มีค่าเริ่มต้นเป็น 2
+    return x ** y
+
+print(power(3))             # 9
+print(power(2, 3))          # 8</div>
+<h4>การตัดสตริงและลิสต์ (Slicing)</h4>
+<p><code>s[เริ่ม:หยุด]</code> — ตำแหน่งเริ่มที่ 0 และ<b>ไม่รวมตำแหน่งหยุด</b> · ดัชนีติดลบนับจากท้าย</p>
+<div class="table-wrap"><table>
+<tr><th>s = "COMPUTER"</th><th>ผลลัพธ์</th></tr>
+<tr><td><code>s[0]</code></td><td>"C"</td></tr>
+<tr><td><code>s[2:5]</code></td><td>"MPU" (ตำแหน่ง 2, 3, 4)</td></tr>
+<tr><td><code>s[-1]</code></td><td>"R"</td></tr>
+<tr><td><code>s[::-1]</code></td><td>"RETUPMOC" (กลับด้าน)</td></tr>
+<tr><td><code>len(s)</code></td><td>8</td></tr>
+</table></div>
+<h4>เมธอดที่ใช้บ่อย</h4>
+<div class="table-wrap"><table>
+<tr><th>เมธอด</th><th>ตัวอย่าง</th><th>ผลลัพธ์</th></tr>
+<tr><td><code>.lower() / .upper()</code></td><td><code>"Data".lower()</code></td><td>"data"</td></tr>
+<tr><td><code>.split()</code></td><td><code>"Data Science".split()</code></td><td>['Data', 'Science']</td></tr>
+<tr><td><code>.append()</code></td><td><code>a = [1, 2]; a.append(3)</code></td><td>[1, 2, 3]</td></tr>
+<tr><td><code>sum() / max() / min()</code></td><td><code>sum([4, 5, 6])</code></td><td>15</td></tr>
+</table></div>
+<h4>ดิกชันนารี (Dictionary) — เก็บข้อมูลแบบ คีย์ : ค่า</h4>
+<div class="codeblock">scores = {"A": 80, "B": 65}
+scores["C"] = 90            # เพิ่มคีย์ใหม่
+scores["A"] += 5            # แก้ค่า → 85
+print(len(scores))          # 3
+for name, s in scores.items():
+    print(name, s)</div>
+<h4>List Comprehension — สร้างลิสต์ในบรรทัดเดียว</h4>
+<div class="codeblock">odd_sq = [x * x for x in range(1, 6) if x % 2 == 1]
+print(odd_sq)               # [1, 9, 25]</div>
+<h4>ลูปซ้อนและคำสั่ง break</h4>
+<div class="codeblock">count = 0
+for i in range(3):
+    for j in range(i, 3):
+        count += 1
+print(count)                # 3 + 2 + 1 = 6
+
+n = 0
+while True:
+    n += 3
+    if n &gt; 10:
+        break               # ออกจากลูปทันที
+print(n)                    # 12</div>
+<div class="tip">💡 <code>ord("A")</code> = 65 (รหัสอักขระ) และ <code>chr(67)</code> = "C" — ใช้แปลงระหว่างตัวอักษรกับรหัสตัวเลข</div>` },
+
+{ cat: "comp", icon: "🔢", title: "การแทนข้อมูลในคอมพิวเตอร์",
+  desc: "เลขฐานสอง แปด สิบหก รหัสอักขระ ASCII/Unicode ภาพดิจิทัลและการคำนวณขนาดไฟล์",
+  keys: ["ฐาน 2/8/16", "ASCII/Unicode", "RGB", "ขนาดไฟล์"],
+  html: `
+<h4>ระบบเลขฐาน</h4>
+<div class="table-wrap"><table>
+<tr><th>ฐาน</th><th>สัญลักษณ์ที่ใช้</th><th>ตัวอย่าง (ค่า 47)</th></tr>
+<tr><td>ฐานสอง</td><td>0, 1</td><td>101111₂</td></tr>
+<tr><td>ฐานแปด</td><td>0–7</td><td>57₈</td></tr>
+<tr><td>ฐานสิบหก</td><td>0–9, A(10) B(11) C(12) D(13) E(14) F(15)</td><td>2F₁₆</td></tr>
+</table></div>
+<p><b>ฐานสิบหก → ฐานสิบ:</b> 2F₁₆ = 2×16 + 15 = <b>47</b><br>
+<b>ฐานสอง ↔ ฐานสิบหก:</b> แบ่งเลขฐานสองทีละ 4 บิต เช่น 0010 1111₂ = 2 F = 2F₁₆</p>
+<h4>รหัสแทนอักขระ</h4>
+<ul>
+<li><b>ASCII</b> — ใช้ 7–8 บิต แทนอักษรอังกฤษ ตัวเลข สัญลักษณ์ เช่น 'A' = 65, 'a' = 97, '0' = 48</li>
+<li><b>Unicode (UTF-8)</b> — มาตรฐานสากล รองรับทุกภาษารวมถึงภาษาไทย อักขระหนึ่งตัวใช้ 1–4 ไบต์</li>
+</ul>
+<h4>ภาพดิจิทัล</h4>
+<p>ภาพประกอบด้วย<b>พิกเซล</b> แต่ละพิกเซลในระบบสี <b>RGB</b> เก็บค่าแดง เขียว น้ำเงิน สีละ 8 บิต (0–255) รวม <b>24 บิต = 3 ไบต์ต่อพิกเซล</b> แสดงสีได้ 2²⁴ ≈ 16.7 ล้านสี</p>
+<div class="tip">💡 <b>ขนาดไฟล์ภาพ (ไม่บีบอัด)</b> = กว้าง × สูง × ไบต์ต่อพิกเซล<br>
+ภาพ 800 × 600 พิกเซล สี 24 บิต → 800 × 600 × 3 = <b>1,440,000 ไบต์</b> (≈ 1.44 ล้านไบต์)</div>
+<h4>การบีบอัดข้อมูล</h4>
+<ul>
+<li><b>แบบไม่สูญเสียข้อมูล (Lossless)</b> — คืนค่าได้ครบ เช่น ZIP, PNG</li>
+<li><b>แบบสูญเสียข้อมูล (Lossy)</b> — ตัดรายละเอียดที่ตามองไม่เห็นเพื่อให้ไฟล์เล็ก เช่น JPEG, MP3, MP4</li>
+</ul>` },
+
+{ cat: "comp", icon: "📈", title: "วิทยาการข้อมูล (Data Science)",
+  desc: "กระบวนการวิทยาการข้อมูล การทำความสะอาดข้อมูล สถิติพื้นฐาน และการเลือกแผนภูมิ",
+  keys: ["กระบวนการ 5 ขั้น", "Data Cleaning", "ค่ากลาง", "แผนภูมิ"],
+  html: `
+<h4>กระบวนการวิทยาการข้อมูล</h4>
+<ol class="steps">
+<li><div><b>ตั้งคำถาม / กำหนดปัญหา</b><br>อยากรู้อะไร เช่น "ช่วงเวลาใดที่โรงอาหารแน่นที่สุด"</div></li>
+<li><div><b>เก็บรวบรวมข้อมูล</b><br>แบบสอบถาม เซนเซอร์ ฐานข้อมูล ข้อมูลเปิดภาครัฐ</div></li>
+<li><div><b>เตรียมและทำความสะอาดข้อมูล (Data Cleaning)</b><br>ลบข้อมูลซ้ำ จัดการค่าที่หายไป แก้รูปแบบให้ตรงกัน ตรวจค่าผิดปกติ</div></li>
+<li><div><b>สำรวจและวิเคราะห์ข้อมูล</b><br>หาค่าสถิติ หาความสัมพันธ์ แนวโน้ม สร้างแบบจำลอง</div></li>
+<li><div><b>สื่อสารและนำเสนอผล</b><br>แผนภูมิ อินโฟกราฟิก แดชบอร์ด พร้อมข้อสรุปที่ตอบคำถาม</div></li>
+</ol>
+<h4>ค่ากลางของข้อมูล</h4>
+<div class="table-wrap"><table>
+<tr><th>ค่า</th><th>วิธีหา</th><th>ข้อมูล 2, 3, 3, 5, 100</th></tr>
+<tr><td>ค่าเฉลี่ย (Mean)</td><td>ผลรวม ÷ จำนวน</td><td>113 ÷ 5 = 22.6</td></tr>
+<tr><td>มัธยฐาน (Median)</td><td>ค่าตรงกลางเมื่อเรียงแล้ว</td><td>3</td></tr>
+<tr><td>ฐานนิยม (Mode)</td><td>ค่าที่ซ้ำมากที่สุด</td><td>3</td></tr>
+</table></div>
+<div class="warn">⚠️ เมื่อข้อมูลมี<b>ค่าผิดปกติ (Outlier)</b> เช่น 100 ข้างบน ค่าเฉลี่ยจะเพี้ยน ควรใช้<b>มัธยฐาน</b>เป็นตัวแทนข้อมูล</div>
+<h4>เลือกแผนภูมิให้เหมาะกับข้อมูล</h4>
+<div class="table-wrap"><table>
+<tr><th>วัตถุประสงค์</th><th>แผนภูมิที่เหมาะ</th></tr>
+<tr><td>แนวโน้มตามเวลา</td><td>กราฟเส้น (Line chart)</td></tr>
+<tr><td>เปรียบเทียบปริมาณระหว่างกลุ่ม</td><td>แผนภูมิแท่ง (Bar chart)</td></tr>
+<tr><td>สัดส่วนของส่วนย่อยในภาพรวม</td><td>แผนภูมิวงกลม (Pie chart)</td></tr>
+<tr><td>ความสัมพันธ์ระหว่าง 2 ตัวแปร</td><td>แผนภาพการกระจาย (Scatter plot)</td></tr>
+<tr><td>การกระจายตัวของข้อมูล</td><td>ฮิสโทแกรม (Histogram)</td></tr>
+</table></div>
+<div class="tip">💡 <b>สหสัมพันธ์ ≠ เหตุและผล</b> ยอดขายไอศกรีมกับจำนวนคนจมน้ำเพิ่มขึ้นพร้อมกัน ไม่ได้แปลว่าไอศกรีมทำให้จมน้ำ แต่มี<b>ตัวแปรแฝง</b>คือฤดูร้อน</div>
+<p><b>ข้อมูลขนาดใหญ่ (Big Data)</b> มีลักษณะ 3V คือ Volume (ปริมาณมาก) Velocity (เกิดขึ้นเร็ว) Variety (หลากหลายรูปแบบ)</p>` },
+
+{ cat: "comp", icon: "🛡️", title: "ความปลอดภัยไซเบอร์และกฎหมายดิจิทัล",
+  desc: "หลัก CIA มัลแวร์ วิศวกรรมสังคม การเข้ารหัส HTTPS พ.ร.บ.คอมพิวเตอร์ และ PDPA",
+  keys: ["CIA", "มัลแวร์", "การเข้ารหัส", "กฎหมาย"],
+  html: `
+<h4>หลักความมั่นคงปลอดภัยสารสนเทศ (CIA Triad)</h4>
+<div class="table-wrap"><table>
+<tr><th>หลัก</th><th>ความหมาย</th><th>ตัวอย่างวิธีรักษา</th></tr>
+<tr><td><b>C</b>onfidentiality<br>การรักษาความลับ</td><td>เฉพาะผู้มีสิทธิ์เท่านั้นที่เข้าถึงได้</td><td>รหัสผ่าน การเข้ารหัส การกำหนดสิทธิ์</td></tr>
+<tr><td><b>I</b>ntegrity<br>ความถูกต้องครบถ้วน</td><td>ข้อมูลไม่ถูกแก้ไขโดยไม่ได้รับอนุญาต</td><td>ลายมือชื่อดิจิทัล ค่าแฮช บันทึกการแก้ไข</td></tr>
+<tr><td><b>A</b>vailability<br>สภาพพร้อมใช้งาน</td><td>ใช้งานได้เมื่อต้องการ</td><td>สำรองข้อมูล ไฟสำรอง เซิร์ฟเวอร์สำรอง</td></tr>
+</table></div>
+<h4>ภัยคุกคามที่พบบ่อย</h4>
+<div class="table-wrap"><table>
+<tr><th>ประเภท</th><th>ลักษณะ</th></tr>
+<tr><td>ไวรัส (Virus)</td><td>แฝงในไฟล์/โปรแกรม แพร่เมื่อผู้ใช้เปิดไฟล์นั้น</td></tr>
+<tr><td>เวิร์ม (Worm)</td><td>แพร่กระจายผ่านเครือข่ายได้เอง ไม่ต้องอาศัยไฟล์อื่น</td></tr>
+<tr><td>ม้าโทรจัน (Trojan)</td><td>ปลอมเป็นโปรแกรมที่ดูมีประโยชน์ แต่แอบทำสิ่งอันตราย</td></tr>
+<tr><td>แรนซัมแวร์ (Ransomware)</td><td>เข้ารหัสไฟล์ของเหยื่อ แล้วเรียกค่าไถ่</td></tr>
+<tr><td>สปายแวร์ (Spyware)</td><td>แอบเก็บข้อมูลการใช้งานหรือรหัสผ่าน</td></tr>
+<tr><td>วิศวกรรมสังคม / ฟิชชิง</td><td>หลอกลวงด้านจิตวิทยาให้เหยื่อเปิดเผยข้อมูลเอง</td></tr>
+</table></div>
+<h4>การเข้ารหัสข้อมูล (Encryption)</h4>
+<ul>
+<li><b>แบบสมมาตร</b> — ใช้กุญแจดอกเดียวกันทั้งเข้ารหัสและถอดรหัส</li>
+<li><b>แบบอสมมาตร</b> — ใช้คู่กุญแจ กุญแจสาธารณะ (Public Key) เข้ารหัส และกุญแจส่วนตัว (Private Key) ถอดรหัส</li>
+<li><b>HTTPS / รูปแม่กุญแจ</b> — ข้อมูลระหว่างเบราว์เซอร์กับเว็บไซต์<b>ถูกเข้ารหัส</b> แต่<b>ไม่ได้รับประกัน</b>ว่าเว็บไซต์นั้นไม่ใช่เว็บหลอก</li>
+</ul>
+<h4>กฎหมายที่เกี่ยวข้อง</h4>
+<ul>
+<li><b>พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 และฉบับแก้ไข พ.ศ. 2560</b> — เช่น เข้าถึงระบบของผู้อื่นโดยมิชอบ เผยแพร่ข้อมูลเท็จ ตัดต่อภาพผู้อื่นให้เสียหาย</li>
+<li><b>พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</b> — การเก็บ ใช้ เปิดเผยข้อมูลส่วนบุคคลต้องมีฐานทางกฎหมาย เช่น ความยินยอมของเจ้าของข้อมูล</li>
+<li><b>พ.ร.บ.ลิขสิทธิ์</b> — คุ้มครองงานสร้างสรรค์ รวมถึงโปรแกรมคอมพิวเตอร์</li>
+</ul>
+<div class="tip">💡 ใช้รหัสผ่านต่างกันในแต่ละบัญชี เปิดการยืนยันตัวตนสองชั้น (2FA) อัปเดตระบบสม่ำเสมอ และสำรองข้อมูลตามหลัก <b>3-2-1</b> (3 สำเนา 2 สื่อ 1 ชุดเก็บนอกสถานที่)</div>` },
+
+{ cat: "design", icon: "🔄", title: "ระบบทางเทคโนโลยีที่ซับซ้อนและระบบควบคุม",
+  desc: "ระบบย่อย ระบบควบคุมแบบวงเปิด–วงปิด องค์ประกอบ เซนเซอร์ ตัวควบคุม ตัวขับเคลื่อน",
+  keys: ["ระบบย่อย", "วงเปิด/วงปิด", "Sensor-Controller-Actuator"],
+  html: `
+<h4>ระบบทางเทคโนโลยีที่ซับซ้อน</h4>
+<p>ประกอบด้วย<b>ระบบย่อยหลายระบบ</b>ที่ทำงานสัมพันธ์กัน ผลผลิตของระบบหนึ่งอาจเป็นตัวป้อนเข้าของอีกระบบ หากระบบย่อยหนึ่งผิดพลาด อาจกระทบระบบอื่นและระบบโดยรวม</p>
+<p>ตัวอย่าง <b>รถยนต์</b>: ระบบเครื่องยนต์ → ระบบส่งกำลัง → ระบบขับเคลื่อนล้อ ทำงานร่วมกับระบบเบรก ระบบบังคับเลี้ยว ระบบไฟฟ้า</p>
+<h4>ระบบควบคุม 2 แบบ</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>ระบบควบคุมแบบวงเปิด (Open-loop)</th><th>ระบบควบคุมแบบวงปิด (Closed-loop)</th></tr>
+<tr><th>ข้อมูลย้อนกลับ</th><td>ไม่มี — ทำงานตามที่ตั้งไว้</td><td>มี — วัดผลแล้วปรับการทำงาน</td></tr>
+<tr><th>ตัวอย่าง</th><td>เครื่องปิ้งขนมปังตั้งเวลา ไฟถนนตั้งเวลา พัดลมปรับระดับด้วยมือ</td><td>เครื่องปรับอากาศมีเทอร์โมสตัท ตู้เย็น ระบบเบรก ABS ระบบรดน้ำที่วัดความชื้นดิน</td></tr>
+<tr><th>ข้อดี/ข้อจำกัด</th><td>ง่าย ราคาถูก แต่ไม่ปรับตามสภาพจริง</td><td>แม่นยำ ปรับตัวได้ แต่ซับซ้อนและราคาสูงกว่า</td></tr>
+</table></div>
+<h4>องค์ประกอบของระบบควบคุมอัตโนมัติ</h4>
+<div class="sysflow">
+<div><b>เซนเซอร์</b>Sensor<br>วัดค่าจากสิ่งแวดล้อม</div><div class="arr">→</div>
+<div><b>ตัวควบคุม</b>Controller<br>ประมวลผล/ตัดสินใจ</div><div class="arr">→</div>
+<div><b>ตัวขับเคลื่อน</b>Actuator<br>ลงมือทำงาน</div>
+</div>
+<div class="feedback-bar">↺ ผลของการทำงานถูกเซนเซอร์วัดซ้ำ = <b>ข้อมูลย้อนกลับ</b> (มีเฉพาะในระบบวงปิด)</div>
+<p>ตัวอย่าง: เซนเซอร์อุณหภูมิ → บอร์ดไมโครคอนโทรลเลอร์ → พัดลม/คอมเพรสเซอร์</p>` },
+
+{ cat: "design", icon: "📐", title: "การออกแบบเชิงวิศวกรรม: เกณฑ์ ข้อจำกัด และการตัดสินใจ",
+  desc: "เกณฑ์และข้อจำกัด การแลกเปลี่ยนข้อดีข้อเสีย ตารางตัดสินใจถ่วงน้ำหนัก และการทดสอบต้นแบบ",
+  keys: ["Criteria/Constraints", "Trade-off", "Decision Matrix", "ต้นแบบ"],
+  html: `
+<h4>ทบทวน 6 ขั้นตอน</h4>
+<p>ระบุปัญหา → รวบรวมข้อมูลและแนวคิด → ออกแบบวิธีการแก้ปัญหา → วางแผนและดำเนินการ → ทดสอบ ประเมินผล และปรับปรุง → นำเสนอ (ย้อนกลับขั้นก่อนหน้าได้เสมอ)</p>
+<h4>เกณฑ์ (Criteria) และ ข้อจำกัด (Constraints)</h4>
+<ul>
+<li><b>เกณฑ์</b> — คุณลักษณะที่ต้องการให้ชิ้นงานมี ใช้วัดความสำเร็จ เช่น รดน้ำได้ทั่วแปลง ใช้งานง่าย</li>
+<li><b>ข้อจำกัด</b> — เงื่อนไขที่บังคับและห้ามเกิน เช่น งบประมาณไม่เกิน 500 บาท เสร็จภายใน 2 สัปดาห์ ใช้วัสดุที่มีในโรงเรียน</li>
+</ul>
+<h4>การแลกเปลี่ยนข้อดีข้อเสีย (Trade-off)</h4>
+<p>การออกแบบจริงมักต้องยอมเสียบางอย่างเพื่อให้ได้อีกอย่าง เช่น โครงโดรนคาร์บอนไฟเบอร์ <b>เบาและแข็งแรง แต่แพง</b> ส่วนอะลูมิเนียม <b>ถูกกว่า แต่หนักกว่า</b></p>
+<h4>ตารางตัดสินใจแบบถ่วงน้ำหนัก (Weighted Decision Matrix)</h4>
+<p>คะแนนรวม = Σ (คะแนนของเกณฑ์ × น้ำหนักของเกณฑ์)</p>
+<div class="table-wrap"><table>
+<tr><th>เกณฑ์ (น้ำหนัก)</th><th>แบบ A</th><th>แบบ B</th></tr>
+<tr><td>ราคาประหยัด (×3)</td><td>4 → 12</td><td>3 → 9</td></tr>
+<tr><td>ความทนทาน (×2)</td><td>3 → 6</td><td>5 → 10</td></tr>
+<tr><td>สร้างง่าย (×1)</td><td>5 → 5</td><td>3 → 3</td></tr>
+<tr><th>รวม</th><th>23 ✅</th><th>22</th></tr>
+</table></div>
+<div class="tip">💡 แบบที่ได้คะแนนสูงสุดในเกณฑ์ใดเกณฑ์หนึ่ง ไม่จำเป็นต้องชนะ ต้องดูคะแนน<b>หลังคูณน้ำหนัก</b>รวมกัน</div>
+<h4>ต้นแบบและการทดสอบ</h4>
+<ul>
+<li><b>ต้นแบบ (Prototype)</b> — ชิ้นงานทดลองเพื่อทดสอบแนวคิดก่อนสร้างจริง</li>
+<li>ทดสอบตาม<b>เกณฑ์ที่ตั้งไว้</b> บันทึกผลเป็นตัวเลข ทดสอบซ้ำหลายครั้ง แล้วนำผลไปปรับปรุง</li>
+</ul>` },
+
+{ cat: "design", icon: "🤖", title: "ไมโครคอนโทรลเลอร์ เซนเซอร์ และ IoT",
+  desc: "บอร์ดสมองกล อินพุต–ประมวลผล–เอาต์พุต สัญญาณแอนะล็อก/ดิจิทัล และตัวอย่างโปรแกรมควบคุม",
+  keys: ["Input-Process-Output", "Analog/Digital", "เซนเซอร์", "IoT"],
+  html: `
+<h4>ไมโครคอนโทรลเลอร์คืออะไร</h4>
+<p>คอมพิวเตอร์ขนาดเล็กบนชิปเดียว มีหน่วยประมวลผล หน่วยความจำ และขาเชื่อมต่ออินพุต/เอาต์พุต ใช้ควบคุมอุปกรณ์ เช่น บอร์ด Arduino, KidBright, micro:bit, ESP32</p>
+<div class="table-wrap"><table>
+<tr><th>ส่วน</th><th>ตัวอย่างอุปกรณ์</th></tr>
+<tr><td><b>อินพุต (เซนเซอร์)</b></td><td>สวิตช์ LDR (แสง) เซนเซอร์อุณหภูมิ/ความชื้น อัลตราโซนิก (วัดระยะ) PIR (ตรวจจับการเคลื่อนไหว) ความชื้นในดิน</td></tr>
+<tr><td><b>ประมวลผล</b></td><td>ไมโครคอนโทรลเลอร์ทำงานตามโปรแกรม</td></tr>
+<tr><td><b>เอาต์พุต (ตัวขับเคลื่อน/แสดงผล)</b></td><td>LED, Buzzer, มอเตอร์, เซอร์โวมอเตอร์, รีเลย์ควบคุมปั๊มน้ำ, จอแสดงผล</td></tr>
+</table></div>
+<h4>สัญญาณดิจิทัล vs แอนะล็อก</h4>
+<ul>
+<li><b>ดิจิทัล</b> — มี 2 สถานะ 0/1 (เปิด/ปิด) เช่น สวิตช์ กดหรือไม่กด</li>
+<li><b>แอนะล็อก</b> — ค่าต่อเนื่อง เช่น ความเข้มแสง อุณหภูมิ บอร์ดแปลงเป็นตัวเลขด้วย <b>ADC</b> เช่น ADC 10 บิต ให้ค่า 0–1023 (2¹⁰ = 1,024 ระดับ)</li>
+</ul>
+<h4>ตัวอย่างโปรแกรม: เปิดไฟอัตโนมัติเมื่อมืด</h4>
+<div class="codeblock">while True:
+    light = read_light_sensor()     # อ่านค่าแสง 0–1023 (ยิ่งมาก ยิ่งสว่าง)
+    if light &lt; 300:                 # มืด
+        led.on()
+    else:
+        led.off()
+    sleep(0.5)                      # รอ 0.5 วินาที แล้ววัดใหม่</div>
+<p>โปรแกรมนี้เป็น<b>ระบบควบคุมแบบวงปิด</b> เพราะวัดค่าแสงซ้ำตลอดเวลาแล้วปรับการทำงาน</p>
+<h4>อินเทอร์เน็ตของสรรพสิ่ง (IoT)</h4>
+<p>อุปกรณ์เชื่อมต่ออินเทอร์เน็ตเพื่อส่งข้อมูลและสั่งงานระยะไกล เช่น สมาร์ตฟาร์มที่ส่งค่าความชื้นขึ้นคลาวด์ และสั่งเปิดปั๊มผ่านแอปมือถือ</p>
+<div class="warn">⚠️ อุปกรณ์ IoT ต้องเปลี่ยนรหัสผ่านเริ่มต้น และอัปเดตเฟิร์มแวร์ เพื่อป้องกันการถูกเจาะระบบ</div>` },
+
+{ cat: "design", icon: "⚡", title: "ไฟฟ้า อิเล็กทรอนิกส์ และพลังงาน",
+  desc: "กำลังไฟฟ้า การคำนวณค่าไฟ ตัวต้านทานสำหรับ LED และประสิทธิภาพของเครื่องกล",
+  keys: ["P = VI", "kWh/ค่าไฟ", "R ของ LED", "ประสิทธิภาพ"],
+  html: `
+<h4>สูตรที่ต้องรู้</h4>
+<div class="table-wrap"><table>
+<tr><th>สูตร</th><th>ความหมาย</th></tr>
+<tr><td><b>V = I × R</b></td><td>กฎของโอห์ม (โวลต์ = แอมแปร์ × โอห์ม)</td></tr>
+<tr><td><b>P = V × I</b></td><td>กำลังไฟฟ้า (วัตต์)</td></tr>
+<tr><td><b>W = P × t</b></td><td>พลังงานไฟฟ้า หน่วยที่การไฟฟ้าใช้คือ <b>kWh (1 หน่วย)</b> = 1,000 W × 1 ชั่วโมง</td></tr>
+<tr><td><b>ประสิทธิภาพ</b></td><td>(พลังงานที่ได้ ÷ พลังงานที่ใส่) × 100%</td></tr>
+</table></div>
+<h4>ตัวอย่าง: คำนวณค่าไฟ</h4>
+<p>หลอดไฟ 20 W เปิดวันละ 10 ชั่วโมง 30 วัน ค่าไฟหน่วยละ 4 บาท<br>
+พลังงาน = 20 × 10 × 30 = 6,000 Wh = <b>6 kWh (6 หน่วย)</b> → ค่าไฟ = 6 × 4 = <b>24 บาท</b></p>
+<h4>ตัวอย่าง: กระแสของเครื่องใช้ไฟฟ้า</h4>
+<p>เครื่องทำน้ำอุ่น 3,500 W ใช้ไฟบ้าน 220 V → I = P ÷ V = 3,500 ÷ 220 ≈ <b>16 A</b> จึงต้องใช้สายไฟและเบรกเกอร์ที่รองรับกระแสได้เพียงพอ</p>
+<h4>ตัวอย่าง: ตัวต้านทานจำกัดกระแส LED</h4>
+<p>แหล่งจ่าย 5 V, LED แรงดันตกคร่อม (Vf) 2 V, ต้องการกระแส 20 mA (0.02 A)<br>
+R = (V<sub>แหล่งจ่าย</sub> − V<sub>f</sub>) ÷ I = (5 − 2) ÷ 0.02 = <b>150 Ω</b></p>
+<h4>ประสิทธิภาพและการอนุรักษ์พลังงาน</h4>
+<p>มอเตอร์รับพลังงานไฟฟ้า 200 J ให้งานกล 150 J → ประสิทธิภาพ = 150 ÷ 200 × 100 = <b>75%</b> ส่วนที่เหลือสูญเสียเป็นความร้อนและเสียง (ไม่มีเครื่องใดมีประสิทธิภาพเกิน 100%)</p>
+<div class="tip">💡 เลือกเครื่องใช้ไฟฟ้าที่มี<b>ฉลากประหยัดไฟเบอร์ 5</b> ใช้หลอด LED และพิจารณาพลังงานหมุนเวียน เช่น เซลล์แสงอาทิตย์</div>` },
+
+{ cat: "design", icon: "⚙️", title: "กลไกและการส่งกำลัง",
+  desc: "อัตราทดเฟือง แรงบิด รอกพวง การได้เปรียบเชิงกล และระบบส่งกำลังด้วยสายพาน/โซ่",
+  keys: ["อัตราทด", "แรงบิด", "รอกพวง", "การได้เปรียบเชิงกล"],
+  html: `
+<h4>การได้เปรียบเชิงกล (Mechanical Advantage)</h4>
+<p><b>MA = น้ำหนักที่ยกได้ (Load) ÷ แรงที่ใช้ (Effort)</b> ถ้า MA &gt; 1 แสดงว่าผ่อนแรง แต่ต้องออกแรงเป็น<b>ระยะทางมากขึ้น</b> (งานไม่ได้ลดลง)</p>
+<h4>รอกพวง</h4>
+<p>กรณีอุดมคติ (ไม่คิดแรงเสียดทานและน้ำหนักรอก) แรงที่ใช้ = น้ำหนัก ÷ <b>จำนวนเส้นเชือกที่รับน้ำหนัก</b><br>
+เช่น เชือกรับน้ำหนัก 4 เส้น ยกของ 400 N → ใช้แรง 400 ÷ 4 = <b>100 N</b> แต่ต้องดึงเชือกยาวเป็น 4 เท่าของระยะที่ของเคลื่อนที่</p>
+<h4>เฟืองและอัตราทด (Gear Ratio)</h4>
+<p><b>อัตราทด = จำนวนฟันเฟืองตาม ÷ จำนวนฟันเฟืองขับ</b></p>
+<div class="table-wrap"><table>
+<tr><th>กรณี</th><th>ความเร็วรอบของเฟืองตาม</th><th>แรงบิดของเฟืองตาม</th><th>ตัวอย่าง</th></tr>
+<tr><td>เฟืองเล็กขับเฟืองใหญ่ (ทดรอบลง)</td><td>ช้าลง</td><td>มากขึ้น</td><td>เกียร์ 1 ของรถ ออกตัว/ขึ้นเนิน</td></tr>
+<tr><td>เฟืองใหญ่ขับเฟืองเล็ก (ทดรอบขึ้น)</td><td>เร็วขึ้น</td><td>น้อยลง</td><td>เกียร์สูง ใช้ทำความเร็ว</td></tr>
+</table></div>
+<p>ตัวอย่าง: เฟืองขับ 12 ฟัน ขับเฟืองตาม 36 ฟัน → อัตราทด 36 ÷ 12 = <b>3 : 1</b> เฟืองตามหมุนช้าลง 3 เท่า แต่แรงบิดเพิ่มขึ้นประมาณ 3 เท่า (กรณีอุดมคติ)</p>
+<h4>ระบบส่งกำลังรูปแบบอื่น</h4>
+<ul>
+<li><b>สายพานและพูลเลย์</b> — ส่งกำลังระยะห่าง เงียบ อาจลื่นไถลได้ (เช่น เครื่องซักผ้า)</li>
+<li><b>โซ่และเฟืองโซ่</b> — ไม่ลื่นไถล ส่งกำลังได้มาก (เช่น จักรยาน รถจักรยานยนต์)</li>
+<li><b>ลูกเบี้ยว (Cam)</b> — เปลี่ยนการหมุนเป็นการเคลื่อนที่ขึ้นลง</li>
+<li><b>ข้อเหวี่ยง (Crank)</b> — เปลี่ยนการเคลื่อนที่ไป–กลับเป็นการหมุน หรือกลับกัน</li>
+</ul>` },
+
+{ cat: "design", icon: "🌏", title: "ทรัพย์สินทางปัญญาและเทคโนโลยีเพื่อความยั่งยืน",
+  desc: "ลิขสิทธิ์ สิทธิบัตร อนุสิทธิบัตร เครื่องหมายการค้า การประเมินวัฏจักรชีวิต และเศรษฐกิจหมุนเวียน",
+  keys: ["ลิขสิทธิ์", "สิทธิบัตร", "LCA", "Circular Economy"],
+  html: `
+<h4>ทรัพย์สินทางปัญญา</h4>
+<div class="table-wrap"><table>
+<tr><th>ประเภท</th><th>คุ้มครองอะไร</th><th>หมายเหตุ</th></tr>
+<tr><td><b>ลิขสิทธิ์</b></td><td>งานสร้างสรรค์ เช่น หนังสือ เพลง ภาพ <b>โปรแกรมคอมพิวเตอร์</b></td><td>ได้รับความคุ้มครอง<b>ทันทีที่สร้างสรรค์</b> ไม่ต้องจดทะเบียน (โดยทั่วไปตลอดอายุผู้สร้างสรรค์ + 50 ปี)</td></tr>
+<tr><td><b>สิทธิบัตรการประดิษฐ์</b></td><td>การประดิษฐ์ใหม่ที่มี<b>ขั้นการประดิษฐ์สูงขึ้น</b> และประยุกต์ในอุตสาหกรรมได้</td><td>ต้องยื่นจดทะเบียน คุ้มครอง 20 ปี</td></tr>
+<tr><td><b>อนุสิทธิบัตร</b></td><td>การประดิษฐ์ใหม่ที่ปรับปรุงเล็กน้อย ขั้นการประดิษฐ์ไม่สูงมาก</td><td>ต้องยื่นจดทะเบียน ได้รับรวดเร็วกว่า</td></tr>
+<tr><td><b>สิทธิบัตรการออกแบบผลิตภัณฑ์</b></td><td>รูปร่าง ลวดลาย สีของผลิตภัณฑ์</td><td>ต้องยื่นจดทะเบียน</td></tr>
+<tr><td><b>เครื่องหมายการค้า</b></td><td>ชื่อ โลโก้ สัญลักษณ์ของสินค้า/บริการ</td><td>ต่ออายุได้</td></tr>
+</table></div>
+<h4>เทคโนโลยีกับความยั่งยืน</h4>
+<ul>
+<li><b>การประเมินวัฏจักรชีวิตผลิตภัณฑ์ (Life Cycle Assessment: LCA)</b> — ประเมินผลกระทบต่อสิ่งแวดล้อม<b>ตลอดวงจรชีวิต</b> ตั้งแต่ได้มาซึ่งวัตถุดิบ ผลิต ขนส่ง ใช้งาน จนถึงกำจัดหรือนำกลับมาใช้</li>
+<li><b>เศรษฐกิจหมุนเวียน (Circular Economy)</b> — ออกแบบให้ผลิตภัณฑ์ใช้ได้นาน ซ่อมได้ และนำวัสดุกลับมาใช้ใหม่ แทนแนวคิด ผลิต–ใช้–ทิ้ง</li>
+<li><b>การออกแบบเพื่อสิ่งแวดล้อม (Eco-design)</b> — ลดวัสดุ ใช้วัสดุรีไซเคิลได้ ประหยัดพลังงาน ถอดแยกชิ้นส่วนง่าย</li>
+<li><b>ขยะอิเล็กทรอนิกส์</b> — มีโลหะหนัก เช่น ตะกั่ว ปรอท แคดเมียม ต้องกำจัดอย่างถูกวิธี</li>
+</ul>
+<div class="warn">⚠️ การนำผลงานผู้อื่นมาใช้ ต้องตรวจสอบสัญญาอนุญาต (เช่น Creative Commons) และอ้างอิงแหล่งที่มาทุกครั้ง</div>` }
+];
+
+/* =====================================================================
+   คลังข้อสอบ ม.ปลาย  (s = หมวด, a = index คำตอบ, ex = เหตุผลข้อถูก, w = เหตุผลที่ตัวเลือกอื่นผิด)
+   ===================================================================== */
+const SETS = [
+{ id: "hs1-v2", name: "ชุดที่ 1", tag: "แนวข้อสอบ O-NET ม.6 ปี 2560–2564",
+  desc: "แนวคิดเชิงคำนวณ ไล่ผังงานและโค้ด Python (ลิสต์ สตริง ฟังก์ชัน ลิสต์สองมิติ) การดีบัก โครงสร้างข้อมูล ระบบทางเทคโนโลยี กระบวนการออกแบบฯ วัสดุ เครื่องมือ และกลไก",
+  qs: [
+{ s: "comp", t: "แนวคิดเชิงคำนวณ",
+  q: "นักเรียนพัฒนาโปรแกรมแนะนำเส้นทางเดินทางมาโรงเรียน โดยสร้างแผนที่ที่แสดงเฉพาะ<b>จุดตัดถนนและระยะทางระหว่างจุด</b> ตัดรายละเอียดอาคาร ต้นไม้ และสีถนนออกทั้งหมด การกระทำนี้เป็นแนวคิดเชิงคำนวณข้อใด",
+  o: ["การแยกย่อยปัญหา (Decomposition)", "การหารูปแบบ (Pattern Recognition)", "การคิดเชิงนามธรรม (Abstraction)", "การออกแบบอัลกอริทึม (Algorithm Design)"], a: 2,
+  ex: "การ<b>เลือกเก็บเฉพาะข้อมูลที่จำเป็นต่อการแก้ปัญหา</b> (จุดตัดและระยะทาง) และตัดรายละเอียดที่ไม่เกี่ยวข้องออก คือการคิดเชิงนามธรรม",
+  w: ["การแยกย่อยปัญหาคือการแบ่งปัญหาใหญ่เป็นปัญหาย่อย เช่น แยกเป็นส่วนรับต้นทาง–ปลายทาง ส่วนคำนวณ ส่วนแสดงผล ซึ่งโจทย์ไม่ได้กล่าวถึง", "การหารูปแบบคือการหาความเหมือนหรือสิ่งที่เกิดซ้ำ เช่น สังเกตว่าทุกเช้าถนนสายหนึ่งรถติด โจทย์ไม่ได้กล่าวถึง", null, "การออกแบบอัลกอริทึมคือการเขียนขั้นตอนหาเส้นทาง ส่วนโจทย์นี้เป็นขั้นเตรียมข้อมูลด้วยการตัดรายละเอียด"] },
+{ s: "comp", t: "อัลกอริทึมและผังงาน",
+  q: "พิจารณาผังงานต่อไปนี้ เมื่อทำงานจบ ค่าที่แสดงคือเท่าใด",
+  code: "[เริ่ม] → [ x = 1 , s = 0 ]\n   ↓\n ◇ x <= 10 ? ── ไม่ใช่ ──→ /แสดง s/ → [จบ]\n   │ ใช่\n   ↓\n ◇ x % 3 == 0 ? ── ไม่ใช่ ──┐\n   │ ใช่                    │\n   ↓                        │\n [ s = s + x ]              │\n   ↓ ←──────────────────────┘\n [ x = x + 1 ] → กลับไปที่ ◇ x <= 10 ?",
+  o: ["18", "11", "30", "55"], a: 0,
+  ex: "ผังงานวนซ้ำ x = 1 ถึง 10 และบวกเฉพาะค่าที่หารด้วย 3 ลงตัว คือ 3, 6, 9 → s = 3 + 6 + 9 = <b>18</b> เมื่อ x = 11 เงื่อนไข x &lt;= 10 เป็นเท็จ จึงแสดง s",
+  w: [null, "11 คือค่า x เมื่อออกจากลูป แต่ผังงานแสดงค่า s", "30 คือ 3 + 6 + 9 + 12 ซึ่งรวม 12 เข้ามาด้วย แต่ลูปหยุดเมื่อ x มากกว่า 10", "55 คือผลรวม 1 ถึง 10 ทุกจำนวน ลืมเงื่อนไข x % 3 == 0"] },
+{ s: "comp", t: "Python: ลิสต์",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด",
+  code: "nums = [4, 7, 1, 9, 3]\nm = nums[0]\nfor n in nums:\n    if n > m:\n        m = n\nprint(m, nums.index(m))",
+  o: ["9 3", "9 4", "4 0", "3 4"], a: 0,
+  ex: "โปรแกรมหาค่ามากที่สุด เริ่ม m = 4 → เจอ 7 (m = 7) → เจอ 9 (m = 9) ได้ m = <b>9</b> และ nums.index(9) คือตำแหน่งของ 9 ในลิสต์ ซึ่งนับจาก 0 ได้ <b>3</b>",
+  w: [null, "นับตำแหน่งเริ่มจาก 1 ซึ่งผิด ลิสต์ใน Python เริ่มที่ตำแหน่ง 0", "4 คือค่าเริ่มต้นของ m แต่ m ถูกเปลี่ยนเมื่อเจอค่าที่มากกว่า", "3 คือค่าสุดท้ายในลิสต์ ไม่ใช่ค่ามากที่สุด"] },
+{ s: "comp", t: "Python: สตริงและลูป",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด",
+  code: "word = \"PATHUM\"\nresult = \"\"\nfor ch in word:\n    if ch in \"AEIOU\":\n        result = result + ch\nprint(result, len(word) - len(result))",
+  o: ["AU 4", "AU 2", "PTHM 4", "AU 6"], a: 0,
+  ex: "วนทีละตัวอักษร เก็บเฉพาะสระ A, E, I, O, U → ได้ A และ U → result = <b>\"AU\"</b> ส่วน len(word) − len(result) = 6 − 2 = <b>4</b> (จำนวนพยัญชนะ)",
+  w: [null, "2 คือจำนวนสระ แต่โปรแกรมพิมพ์ความยาวคำลบจำนวนสระ", "PTHM คือพยัญชนะ แต่เงื่อนไขเก็บตัวอักษรที่<b>อยู่ใน</b> \"AEIOU\"", "6 คือความยาวของคำทั้งหมด ยังไม่ได้ลบจำนวนสระ"] },
+{ s: "comp", t: "Python: ฟังก์ชัน",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด",
+  code: "def grade(x):\n    if x >= 80:\n        return \"A\"\n    elif x >= 70:\n        return \"B\"\n    return \"C\"\n\nmarks = [85, 70, 69]\nprint([grade(m) for m in marks])",
+  o: ["['A', 'B', 'C']", "['A', 'C', 'C']", "['A', 'B', 'B']", "['B', 'B', 'C']"], a: 0,
+  ex: "85 ≥ 80 → \"A\" · 70 ≥ 70 เป็นจริง → \"B\" · 69 ไม่ผ่านทั้งสองเงื่อนไข → \"C\" ได้ <b>['A', 'B', 'C']</b> (คำสั่ง return ทำให้ออกจากฟังก์ชันทันที)",
+  w: [null, "70 >= 70 เป็นจริง (มีเครื่องหมายเท่ากับ) จึงได้ \"B\" ไม่ใช่ \"C\"", "69 ไม่ถึง 70 จึงได้ \"C\" ไม่ใช่ \"B\"", "85 มากกว่าหรือเท่ากับ 80 จึงได้ \"A\""] },
+{ s: "comp", t: "Python: ลิสต์สองมิติ",
+  q: "ตารางที่นั่งในห้องสอบเก็บเป็นลิสต์สองมิติ (1 = มีคนนั่ง, 0 = ว่าง) ผลลัพธ์ของโปรแกรมคือข้อใด",
+  code: "seats = [[1, 0, 1],\n         [0, 0, 1],\n         [1, 1, 1]]\nempty = 0\nfor row in seats:\n    empty += row.count(0)\nprint(empty, seats[2][0])",
+  o: ["3 1", "6 1", "3 0", "2 1"], a: 0,
+  ex: "นับเลข 0 ในแต่ละแถว: แถว 0 มี 1 ที่ · แถว 1 มี 2 ที่ · แถว 2 ไม่มี → empty = <b>3</b> · seats[2][0] คือแถวที่ 2 คอลัมน์ที่ 0 (นับจาก 0) = <b>1</b>",
+  w: [null, "6 คือจำนวนที่มีคนนั่ง (นับเลข 1) ไม่ใช่ที่ว่าง", "seats[2][0] คือแถวสุดท้าย ตัวแรก ซึ่งมีค่า 1 (อาจสลับเป็น seats[0][1] = 0)", "ลืมนับที่ว่างในแถวใดแถวหนึ่ง"] },
+{ s: "comp", t: "ประสิทธิภาพของอัลกอริทึม",
+  q: "ห้องสมุดมีหนังสือ 4,000 เล่ม <b>เรียงตามรหัสหนังสือแล้ว</b> ถ้าใช้การค้นหาแบบทวิภาค กรณีแย่ที่สุดต้องเปรียบเทียบประมาณกี่ครั้ง",
+  o: ["12 ครั้ง", "64 ครั้ง", "2,000 ครั้ง", "4,000 ครั้ง"], a: 0,
+  ex: "การค้นหาแบบทวิภาคตัดข้อมูลทิ้งครึ่งหนึ่งทุกรอบ ใช้ประมาณ log₂ 4,000 ครั้ง เนื่องจาก 2¹² = 4,096 ≥ 4,000 จึงใช้ไม่เกิน <b>12 ครั้ง</b>",
+  w: [null, "64 ใกล้เคียง √4,000 ซึ่งไม่เกี่ยวกับการแบ่งครึ่ง", "2,000 ครั้งคือจำนวนเฉลี่ยของการค้นหาแบบลำดับ", "4,000 ครั้งคือกรณีแย่ที่สุดของการค้นหาแบบลำดับ ซึ่งไม่ใช้ประโยชน์จากการที่ข้อมูลเรียงแล้ว"] },
+{ s: "comp", t: "โครงสร้างข้อมูล",
+  q: "ปุ่ม Undo (ย้อนกลับ) ในโปรแกรมพิมพ์เอกสาร ยกเลิกการกระทำ<b>ล่าสุดก่อน</b> แล้วจึงย้อนไปการกระทำก่อนหน้าตามลำดับ ควรเก็บประวัติการกระทำด้วยโครงสร้างข้อมูลแบบใด",
+  o: ["คิว (Queue) — เข้าก่อนออกก่อน", "สแตก (Stack) — เข้าทีหลังออกก่อน", "ลิสต์ที่เรียงตามตัวอักษร", "ตารางสองมิติ"], a: 1,
+  ex: "การกระทำล่าสุดถูกนำออกก่อน ตรงกับหลัก <b>LIFO (Last In, First Out)</b> ของสแตก",
+  w: ["คิวเป็นแบบ FIFO จะยกเลิกการกระทำ<b>แรกสุด</b>ก่อน เหมาะกับการต่อคิวรับบริการ ไม่ใช่ Undo", null, "การเรียงตามตัวอักษรทำให้ลำดับเวลาของการกระทำหายไป", "ตารางสองมิติเหมาะกับข้อมูลแบบแถวและคอลัมน์ ไม่ได้กำหนดลำดับการนำข้อมูลออก"] },
+{ s: "comp", t: "การดีบักโปรแกรม",
+  q: "โปรแกรมนี้ต้องการหาค่าเฉลี่ยของ<b>จำนวนบวก</b>ในลิสต์ ผลลัพธ์ที่ได้จริงคือเท่าใด และควรแก้อย่างไร",
+  code: "nums = [5, -2, 8, -1, 3]\ntotal = 0\ncount = 0\nfor n in nums:\n    if n > 0:\n        total += n\n    count += 1\nprint(total / count)",
+  o: ["ได้ 3.2 — ต้องย่อหน้า count += 1 ให้อยู่ในบล็อก if", "ได้ 5.33 — โปรแกรมถูกต้องแล้ว", "ได้ 2.6 — ต้องเปลี่ยน n > 0 เป็น n >= 0", "ได้ 3.2 — ต้องเปลี่ยน total / count เป็น total // count"], a: 0,
+  ex: "total รวมเฉพาะจำนวนบวก = 5 + 8 + 3 = 16 แต่ count += 1 อยู่<b>นอก</b> if จึงนับทุกตัว = 5 → 16 ÷ 5 = <b>3.2</b> ต้องย่อหน้า count += 1 เข้าไปใน if เพื่อนับเฉพาะจำนวนบวก จะได้ 16 ÷ 3 ≈ 5.33",
+  w: [null, "5.33 คือคำตอบที่ต้องการ แต่โปรแกรมเดิมยังให้ 3.2 จึงยังไม่ถูกต้อง", "2.6 คือค่าเฉลี่ยของทุกจำนวน (13 ÷ 5) และการเปลี่ยนเป็น n >= 0 ไม่ได้แก้ปัญหาการนับ", "ผลลัพธ์ 3.2 ถูก แต่การใช้ // (หารปัดเศษทิ้ง) ทำให้ได้ 3 และไม่ได้แก้สาเหตุที่นับจำนวนผิด"] },
+{ s: "design", t: "ระบบทางเทคโนโลยี",
+  q: "ตู้น้ำดื่มหยอดเหรียญประกอบด้วยระบบย่อย ได้แก่ ระบบรับเหรียญ ระบบกรองน้ำ และระบบจ่ายน้ำ ข้อใดแสดงความสัมพันธ์ของระบบย่อยได้ถูกต้อง",
+  o: ["ระบบย่อยทั้งหมดทำงานอิสระ ถ้าระบบกรองน้ำเสีย ระบบจ่ายน้ำยังจ่ายน้ำสะอาดได้ตามปกติ", "ผลผลิตของระบบกรองน้ำ (น้ำสะอาด) เป็นตัวป้อนเข้าของระบบจ่ายน้ำ", "เหรียญเป็นผลผลิตของระบบจ่ายน้ำ", "ระบบรับเหรียญเป็นข้อมูลย้อนกลับของระบบกรองน้ำ"], a: 1,
+  ex: "ในระบบที่ซับซ้อน <b>ผลผลิตของระบบย่อยหนึ่งเป็นตัวป้อนเข้าของอีกระบบย่อย</b> น้ำที่ผ่านการกรองแล้วจึงถูกส่งไปยังระบบจ่ายน้ำ",
+  w: ["ระบบย่อยเชื่อมโยงกัน ถ้าระบบกรองเสีย น้ำที่จ่ายออกจะไม่สะอาดหรือจ่ายไม่ได้", null, "เหรียญเป็นตัวป้อนเข้าของระบบรับเหรียญ ไม่ใช่ผลผลิต", "ระบบรับเหรียญส่งสัญญาณสั่งให้จ่ายน้ำ (เป็นตัวป้อนเข้าเชิงควบคุม) ไม่ได้วัดผลของการกรองน้ำ จึงไม่ใช่ข้อมูลย้อนกลับ"] },
+{ s: "design", t: "กระบวนการออกแบบเชิงวิศวกรรม",
+  q: "นักเรียนสร้างตู้อบแห้งพลังงานแสงอาทิตย์ เมื่อทดสอบพบว่าอุณหภูมิภายในถึงเป้าหมาย แต่<b>ความชื้นในตู้ยังสูง</b> ทำให้กล้วยแห้งช้า ข้อใดเป็นการดำเนินการที่เหมาะสมที่สุดตามกระบวนการออกแบบเชิงวิศวกรรม",
+  o: ["นำเสนอผลงานทันที เพราะอุณหภูมิผ่านเกณฑ์แล้ว", "ย้อนกลับไปปรับปรุงแบบ เช่น เพิ่มช่องระบายอากาศ แล้วทดสอบซ้ำ", "เปลี่ยนหัวข้อโครงงานใหม่ทั้งหมด", "สรุปว่าการทดสอบผิดพลาด และไม่บันทึกผลความชื้น"], a: 1,
+  ex: "กระบวนการออกแบบเชิงวิศวกรรม<b>ย้อนกลับได้</b> เมื่อผลทดสอบไม่ผ่านเกณฑ์บางข้อ ควรวิเคราะห์สาเหตุ (ความชื้นระบายไม่ออก) ปรับปรุงแบบ แล้ว<b>ทดสอบซ้ำ</b>",
+  w: ["ชิ้นงานยังไม่ผ่านเกณฑ์ด้านความชื้น ซึ่งเป็นเป้าหมายหลักของการอบแห้ง", null, "ปัญหาแก้ไขได้ด้วยการปรับปรุงแบบ ไม่จำเป็นต้องทิ้งงานทั้งหมด", "การละเลยข้อมูลผลทดสอบขัดกับหลักการทดสอบและประเมินผล"] },
+{ s: "design", t: "วัสดุ",
+  q: "ต้องการสร้างโครงหลังคาที่จอดจักรยานกลางแจ้ง ซึ่งโดนแดดและฝนตลอดปี ต้องการให้น้ำหนักเบาและไม่เป็นสนิม วัสดุใดเหมาะสมที่สุด",
+  o: ["ไม้อัด", "เหล็กกล้าคาร์บอนที่ไม่ทาสีกันสนิม", "อะลูมิเนียม", "กระดาษลูกฟูกเคลือบพลาสติก"], a: 2,
+  ex: "อะลูมิเนียม<b>น้ำหนักเบา แข็งแรงพอ และไม่เป็นสนิม</b> เพราะผิวสร้างชั้นออกไซด์ป้องกันตัวเอง จึงเหมาะกับงานกลางแจ้ง",
+  w: ["ไม้อัดเสื่อมสภาพ บวม และหลุดลอกเมื่อโดนความชื้นต่อเนื่อง", "เหล็กแข็งแรงแต่หนัก และเป็นสนิมเมื่อโดนฝนถ้าไม่มีการป้องกัน", null, "กระดาษลูกฟูกไม่แข็งแรงพอ และไม่ทนแดดฝนในระยะยาว"] },
+{ s: "design", t: "เครื่องมือ",
+  q: "ต้องการตัดแผ่นอะคริลิกบางให้เป็นรูปโค้งตามแบบที่ร่างไว้ ควรเลือกใช้เครื่องมือใด",
+  o: ["เลื่อยลันดา", "เลื่อยฉลุ", "สว่านไฟฟ้า", "ตะไบ"], a: 1,
+  ex: "<b>เลื่อยฉลุ</b>มีใบเลื่อยเล็กและบาง เลี้ยวตามแนวโค้งได้ เหมาะกับการตัดชิ้นงานบางเป็นรูปทรงต่าง ๆ",
+  w: ["เลื่อยลันดามีใบกว้าง ใช้ตัดไม้ในแนวตรง เลี้ยวโค้งไม่ได้", null, "สว่านใช้เจาะรู ไม่ได้ใช้ตัดตามแนวเส้น", "ตะไบใช้ขัดตกแต่งขอบหลังตัด ไม่ใช่เครื่องมือตัด"] },
+{ s: "design", t: "กลไก: คาน",
+  q: "ใช้ชะแลงยาว 1.2 เมตร งัดก้อนหินหนัก 500 นิวตัน โดยวางจุดหมุนห่างจากปลายที่งัดหิน 0.2 เมตร และออกแรงที่ปลายอีกด้าน ต้องออกแรงอย่างน้อยเท่าใด",
+  o: ["100 N", "83.3 N", "600 N", "2,500 N"], a: 0,
+  ex: "ระยะแรงพยายาม = 1.2 − 0.2 = 1.0 m → แรง × 1.0 = 500 × 0.2 → แรง = <b>100 N</b>",
+  w: [null, "ใช้ความยาวทั้งหมด 1.2 m เป็นระยะแรงพยายาม แต่ต้องวัดจากจุดหมุนถึงจุดออกแรง (1.0 m)", "ได้จากการบวก 500 + 100 ซึ่งไม่ใช่หลักการของคาน", "ได้จาก 500 ÷ 0.2 คือลืมคูณด้วยระยะแรงพยายาม และคาน (จุดหมุนอยู่กลาง ระยะแรงยาวกว่า) ต้องผ่อนแรง"] },
+{ s: "design", t: "กลไก",
+  q: "กลไกใดใช้<b>เปลี่ยนการเคลื่อนที่แบบหมุนเป็นการเคลื่อนที่ขึ้น–ลงเป็นจังหวะ</b> เช่น การเปิด–ปิดวาล์วในเครื่องยนต์ หรือของเล่นที่มีตุ๊กตาขยับขึ้นลง",
+  o: ["เฟืองตรงสองตัวขบกัน", "ลูกเบี้ยว (Cam)", "รอกเดี่ยวตายตัว", "สายพานและพูลเลย์"], a: 1,
+  ex: "<b>ลูกเบี้ยว</b>มีรูปทรงไม่กลม เมื่อหมุนจะดันตัวตาม (Follower) ให้ขยับขึ้น–ลงเป็นจังหวะ",
+  w: ["เฟืองตรงส่งการหมุนไปเป็นการหมุน (เปลี่ยนความเร็วหรือทิศทางการหมุน)", null, "รอกเดี่ยวตายตัวเปลี่ยนทิศทางของแรงดึง ไม่ได้รับการหมุนจากเพลา", "สายพานส่งการหมุนจากเพลาหนึ่งไปอีกเพลาหนึ่ง ยังคงเป็นการหมุน"] }
+]},
+
+{ id: "hs2-v2", name: "ชุดที่ 2", tag: "แนวข้อสอบ O-NET ม.6 ปี 2565–2568",
+  desc: "วิทยาการข้อมูล วิเคราะห์ตารางและแผนภูมิ ทำความสะอาดข้อมูลด้วย Python ความปลอดภัยไซเบอร์ พ.ร.บ.คอมพิวเตอร์ PDPA IoT ระบบควบคุมอัตโนมัติ คำนวณไฟฟ้าและพลังงาน ทรัพย์สินทางปัญญา และเทคโนโลยีที่ยั่งยืน",
+  qs: [
+{ s: "comp", t: "วิทยาการข้อมูล: สถิติ",
+  q: "สำรวจเวลาใช้โทรศัพท์ต่อวัน (ชั่วโมง) ของนักเรียน 7 คน ได้ข้อมูล 2, 3, 3, 4, 5, 6, 12 ข้อใดสรุปได้ถูกต้อง",
+  o: ["ค่าเฉลี่ย 5 ชั่วโมง มากกว่ามัธยฐาน 4 ชั่วโมง เพราะมีค่าผิดปกติ 12 ดึงค่าเฉลี่ยขึ้น", "ค่าเฉลี่ยเท่ากับมัธยฐาน คือ 4 ชั่วโมง", "ฐานนิยมคือ 12 ชั่วโมง เพราะเป็นค่าที่มากที่สุด", "มัธยฐานคือ 5 ชั่วโมง เพราะเป็นค่าตรงกลางของช่วง 2–12"], a: 0,
+  ex: "ผลรวม = 35 → ค่าเฉลี่ย = 35 ÷ 7 = <b>5</b> · ข้อมูลเรียงแล้ว ค่าตรงกลาง (ตัวที่ 4) = <b>4</b> · ค่า 12 เป็นค่าผิดปกติที่ดึงค่าเฉลี่ยให้สูงกว่ามัธยฐาน",
+  w: [null, "ค่าเฉลี่ยคือ 5 ไม่ใช่ 4", "ฐานนิยมคือค่าที่ซ้ำมากที่สุด = 3 ไม่ใช่ค่าสูงสุด", "มัธยฐานคือค่าตรงกลางเมื่อเรียงข้อมูล (ตัวที่ 4 = 4) ไม่ใช่จุดกึ่งกลางของช่วงค่า"] },
+{ s: "comp", t: "การทำข้อมูลให้เป็นภาพ",
+  q: "สำรวจวิธีเดินทางมาโรงเรียนของนักเรียนทั้งหมด พบว่า รถตู้ 40% จักรยานยนต์ 35% รถยนต์ส่วนตัว 15% เดิน/จักรยาน 10% ต้องการแสดง<b>สัดส่วนของแต่ละวิธีเทียบกับทั้งหมด</b> ควรใช้แผนภูมิแบบใด",
+  o: ["กราฟเส้น", "แผนภูมิวงกลม", "แผนภาพการกระจาย", "ฮิสโทแกรม"], a: 1,
+  ex: "ข้อมูลเป็นส่วนย่อยที่รวมกันได้ 100% และต้องการเทียบกับภาพรวม <b>แผนภูมิวงกลม</b>จึงเหมาะที่สุด",
+  w: ["กราฟเส้นใช้แสดงแนวโน้มตามเวลา ข้อมูลนี้ไม่ได้เป็นลำดับเวลา", null, "แผนภาพการกระจายใช้ดูความสัมพันธ์ระหว่างตัวแปรเชิงปริมาณ 2 ตัว", "ฮิสโทแกรมใช้แสดงการกระจายของข้อมูลเชิงปริมาณที่แบ่งเป็นช่วง ไม่ใช่หมวดหมู่"] },
+{ s: "comp", t: "การวิเคราะห์ข้อมูล",
+  q: "แผนภาพการกระจายระหว่าง \"ชั่วโมงอ่านหนังสือต่อสัปดาห์\" กับ \"คะแนนสอบ\" ของนักเรียน 60 คน มีจุดเรียงตัวจากซ้ายล่างขึ้นไปขวาบนอย่างชัดเจน ข้อสรุปใดเหมาะสมที่สุด",
+  o: ["สองตัวแปรมีความสัมพันธ์เชิงบวก นักเรียนที่อ่านมากมีแนวโน้มได้คะแนนสูง", "พิสูจน์ได้แน่นอนว่าการอ่านหนังสือเป็นสาเหตุเดียวที่ทำให้คะแนนสูง", "สองตัวแปรมีความสัมพันธ์เชิงลบ", "สองตัวแปรไม่มีความสัมพันธ์กัน"], a: 0,
+  ex: "จุดเรียงจากซ้ายล่างไปขวาบน แสดง<b>สหสัมพันธ์เชิงบวก</b> (ตัวหนึ่งเพิ่ม อีกตัวมีแนวโน้มเพิ่ม) แต่สหสัมพันธ์ยังไม่ใช่การพิสูจน์เหตุและผล",
+  w: [null, "สหสัมพันธ์ไม่ได้พิสูจน์เหตุและผล และอาจมีปัจจัยอื่น เช่น พื้นฐานเดิม การเรียนพิเศษ", "ความสัมพันธ์เชิงลบจะมีจุดเรียงจากซ้ายบนลงขวาล่าง", "ถ้าไม่มีความสัมพันธ์ จุดจะกระจายไม่มีทิศทาง ไม่เรียงเป็นแนวชัดเจน"] },
+{ s: "comp", t: "การทำความสะอาดข้อมูล",
+  q: "ข้อมูลอายุนักเรียนจากแบบฟอร์มออนไลน์มีค่าที่กรอกผิด โปรแกรมต่อไปนี้แสดงผลอย่างไร",
+  code: "ages = [15, 16, -1, 17, 16, 250, 15]\nclean = [a for a in ages if 12 <= a <= 20]\nprint(len(clean), sum(clean) / len(clean))",
+  o: ["5 15.8", "7 15.8", "5 79.0", "7 46.86"], a: 0,
+  ex: "เงื่อนไข 12 ≤ a ≤ 20 กรองค่าผิดปกติ −1 และ 250 ออก เหลือ [15, 16, 17, 16, 15] → จำนวน <b>5</b> ผลรวม 79 → ค่าเฉลี่ย 79 ÷ 5 = <b>15.8</b>",
+  w: [null, "จำนวนข้อมูลหลังกรองเหลือ 5 ไม่ใช่ 7", "79 คือผลรวม ยังไม่ได้หารด้วยจำนวนข้อมูล", "เป็นค่าเฉลี่ยของข้อมูลเดิมทั้ง 7 ค่า (328 ÷ 7) ที่ยังไม่ได้ทำความสะอาด"] },
+{ s: "comp", t: "Python: ดิกชันนารี",
+  q: "โปรแกรมนับผลโหวตประธานนักเรียน แสดงผลอย่างไร",
+  code: "votes = [\"A\", \"B\", \"A\", \"C\", \"A\", \"B\"]\ncount = {}\nfor v in votes:\n    count[v] = count.get(v, 0) + 1\nprint(count)",
+  o: ["{'A': 3, 'B': 2, 'C': 1}", "{'A': 1, 'B': 1, 'C': 1}", "[3, 2, 1]", "{'A': 3, 'B': 2}"], a: 0,
+  ex: "count.get(v, 0) คืนค่าเดิมถ้ามีคีย์อยู่แล้ว หรือ 0 ถ้ายังไม่มี แล้วบวก 1 ทุกครั้งที่เจอ → A = 3, B = 2, C = 1 ได้ <b>{'A': 3, 'B': 2, 'C': 1}</b>",
+  w: [null, "แต่ละรอบบวกเพิ่มจากค่าเดิม ไม่ได้กำหนดเป็น 1 ใหม่ทุกครั้ง", "print(count) แสดงดิกชันนารีพร้อมคีย์ ไม่ใช่ลิสต์ของค่า", "\"C\" ปรากฏ 1 ครั้ง จึงถูกเพิ่มเป็นคีย์ด้วย"] },
+{ s: "comp", t: "กฎหมายดิจิทัล: PDPA",
+  q: "ร้านค้าออนไลน์นำชื่อและเบอร์โทรศัพท์ของลูกค้าไปขายให้บริษัทอื่นใช้โฆษณา <b>โดยไม่ได้รับความยินยอม</b>จากลูกค้า ข้อใดถูกต้อง",
+  o: ["ไม่ผิด เพราะเบอร์โทรศัพท์เป็นข้อมูลที่ใครก็รู้ได้", "อาจผิด พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 เพราะนำข้อมูลส่วนบุคคลไปใช้และเปิดเผยนอกวัตถุประสงค์โดยไม่ได้รับความยินยอม", "ผิดเฉพาะ พ.ร.บ.ลิขสิทธิ์ เพราะรายชื่อลูกค้าเป็นงานสร้างสรรค์", "ไม่ผิด ถ้าร้านค้าแจ้งลูกค้าหลังจากขายข้อมูลไปแล้ว"], a: 1,
+  ex: "ชื่อและเบอร์โทรศัพท์เป็น<b>ข้อมูลส่วนบุคคล</b> การเก็บ ใช้ หรือเปิดเผยต้องมีฐานทางกฎหมาย เช่น ความยินยอม และต้องใช้ตามวัตถุประสงค์ที่แจ้งไว้ตาม PDPA",
+  w: ["ข้อมูลที่ระบุตัวบุคคลได้ยังได้รับความคุ้มครอง แม้บางคนจะรู้", null, "ประเด็นหลักคือการคุ้มครองข้อมูลส่วนบุคคล ไม่ใช่ลิขสิทธิ์", "ความยินยอมต้องได้รับ<b>ก่อน</b>นำข้อมูลไปใช้หรือเปิดเผย การแจ้งภายหลังไม่ทำให้ถูกต้อง"] },
+{ s: "comp", t: "กฎหมายดิจิทัล: พ.ร.บ.คอมพิวเตอร์",
+  q: "นักเรียนแอบจำรหัสผ่านของเพื่อน แล้วนำไปเข้าสู่บัญชีโซเชียลมีเดียของเพื่อนโดยไม่ได้รับอนุญาต แม้จะเพียงเข้าไปอ่านข้อความ ข้อใดถูกต้อง",
+  o: ["ไม่ผิด เพราะไม่ได้โพสต์หรือแก้ไขข้อมูลใด", "เป็นการเข้าถึงระบบหรือข้อมูลคอมพิวเตอร์ที่มีมาตรการป้องกันโดยมิชอบ ซึ่งผิด พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์", "ผิดก็ต่อเมื่อเพื่อนเปลี่ยนรหัสผ่านไม่ทัน", "ผิด พ.ร.บ.สิทธิบัตร"], a: 1,
+  ex: "รหัสผ่านคือ<b>มาตรการป้องกันการเข้าถึง</b> การนำรหัสผ่านของผู้อื่นไปเข้าระบบโดยไม่ได้รับอนุญาตถือเป็นการเข้าถึงโดยมิชอบ แม้ไม่ได้แก้ไขข้อมูล",
+  w: ["การเข้าถึงโดยมิชอบเป็นความผิดในตัวเอง ไม่จำเป็นต้องโพสต์หรือแก้ไข", null, "ความผิดเกิดจากการเข้าถึงโดยไม่ได้รับอนุญาต ไม่ขึ้นกับการกระทำของเจ้าของบัญชี", "สิทธิบัตรคุ้มครองการประดิษฐ์ ไม่เกี่ยวกับการเข้าถึงบัญชีผู้อื่น"] },
+{ s: "comp", t: "ความปลอดภัยไซเบอร์",
+  q: "นักเรียนได้รับ SMS ว่า \"บัญชีธนาคารของท่านถูกระงับ ยืนยันตัวตนภายใน 30 นาที ที่ http://bank-verify-th.top/login\" ข้อใดเป็นสัญญาณของ<b>ฟิชชิง</b>ที่ชัดเจนที่สุด",
+  o: ["ข้อความใช้ภาษาไทยที่สุภาพ", "เร่งให้ทำภายในเวลาสั้น และลิงก์ไม่ใช่โดเมนทางการของธนาคาร", "ข้อความถูกส่งเข้าโทรศัพท์มือถือ", "ลิงก์มีคำว่า login"], a: 1,
+  ex: "ฟิชชิงมักใช้<b>ความเร่งรีบหรือการข่มขู่</b> และพาไปยัง<b>โดเมนปลอม</b>ที่เลียนแบบชื่อหน่วยงาน ควรติดต่อธนาคารผ่านแอปหรือเบอร์โทรทางการเท่านั้น",
+  w: ["ข้อความหลอกลวงจำนวนมากใช้ภาษาสุภาพเพื่อให้ดูน่าเชื่อถือ จึงไม่ใช่สัญญาณที่ชัดเจน", null, "หน่วยงานจริงก็ส่ง SMS ได้ ช่องทางการส่งจึงไม่ใช่จุดชี้ขาด", "หน้าเข้าสู่ระบบจริงก็มีคำว่า login ได้ ต้องดูที่ชื่อโดเมน"] },
+{ s: "design", t: "IoT และระบบควบคุมอัตโนมัติ",
+  q: "สมาร์ตฟาร์มควบคุมปั๊มน้ำด้วยโปรแกรมต่อไปนี้ กรณีใดที่<b>ปั๊มน้ำทำงาน</b>",
+  code: "moist = read_soil()    # ความชื้นในดิน 0–100 (%)\ntemp = read_temp()     # อุณหภูมิ (°C)\nif moist < 30 or temp > 35:\n    pump.on()\nelse:\n    pump.off()",
+  o: ["moist = 40, temp = 30", "moist = 40, temp = 36", "moist = 30, temp = 35", "moist = 50, temp = 35"], a: 1,
+  ex: "เงื่อนไขใช้ <b>or</b> จริงข้อใดข้อหนึ่งก็พอ: moist = 40 ไม่น้อยกว่า 30 แต่ temp = 36 &gt; 35 เป็นจริง → <b>ปั๊มทำงาน</b>",
+  w: ["40 < 30 เท็จ และ 30 > 35 เท็จ → ปั๊มหยุด", null, "30 < 30 เป็นเท็จ (ไม่รวมเท่ากับ) และ 35 > 35 ก็เป็นเท็จ → ปั๊มหยุด", "50 < 30 เท็จ และ 35 > 35 เท็จ → ปั๊มหยุด"] },
+{ s: "design", t: "ระบบควบคุมอัตโนมัติ",
+  q: "ระบบรดน้ำสนามของโรงเรียนตั้งเวลาเปิด 06.00 น. นาน 20 นาทีทุกวัน แม้ฝนจะตกหนักในคืนก่อนหน้า วิธีใดทำให้ระบบนี้เป็น<b>ระบบควบคุมแบบวงปิด</b>",
+  o: ["เพิ่มเวลารดน้ำเป็น 30 นาที", "ติดตั้งเซนเซอร์วัดความชื้นในดิน แล้วให้ระบบรดน้ำเฉพาะเมื่อดินแห้ง", "เปลี่ยนเวลาเปิดเป็น 18.00 น.", "เปลี่ยนเป็นปั๊มน้ำที่มีกำลังสูงขึ้น"], a: 1,
+  ex: "ระบบวงปิดต้องมี<b>ข้อมูลย้อนกลับ</b> คือวัดผลจริง (ความชื้นในดิน) แล้วนำมาปรับการทำงาน",
+  w: ["ยังทำงานตามเวลาที่ตั้งไว้โดยไม่วัดผล จึงยังเป็นวงเปิด", null, "เปลี่ยนแค่เวลา ยังไม่มีการวัดผลย้อนกลับ", "เปลี่ยนอุปกรณ์ขับเคลื่อน แต่ยังไม่มีเซนเซอร์และข้อมูลย้อนกลับ"] },
+{ s: "design", t: "การคำนวณพลังงานไฟฟ้า",
+  q: "เครื่องปรับอากาศขนาด 1,200 วัตต์ เปิดวันละ 8 ชั่วโมง เป็นเวลา 30 วัน ถ้าค่าไฟหน่วยละ 4.50 บาท จะเสียค่าไฟประมาณเท่าใด",
+  o: ["43.20 บาท", "288 บาท", "1,296 บาท", "12,960 บาท"], a: 2,
+  ex: "พลังงาน = 1.2 kW × 8 h × 30 วัน = <b>288 kWh (หน่วย)</b> → ค่าไฟ = 288 × 4.50 = <b>1,296 บาท</b>",
+  w: ["คิดเพียง 1 วัน (1.2 × 8 × 4.5) ลืมคูณ 30 วัน", "288 คือจำนวนหน่วย (kWh) ยังไม่ได้คูณค่าไฟต่อหน่วย", null, "ตำแหน่งทศนิยมผิดไป 10 เท่า"] },
+{ s: "design", t: "วงจรไฟฟ้า",
+  q: "หลอดไฟ 100 W และ 60 W (ใช้กับไฟ 220 V) ต่อแบบขนานกับไฟบ้าน 220 V และเปิดพร้อมกัน กระแสไฟฟ้ารวมที่ไหลจากแหล่งจ่ายมีค่าประมาณเท่าใด",
+  o: ["0.45 A", "0.73 A", "1.38 A", "35,200 A"], a: 1,
+  ex: "วงจรขนาน ทุกหลอดได้แรงดัน 220 V กำลังรวม = 100 + 60 = 160 W → I = P ÷ V = 160 ÷ 220 ≈ <b>0.73 A</b>",
+  w: ["0.45 A คือกระแสของหลอด 100 W เพียงหลอดเดียว", null, "ได้จาก 220 ÷ 160 คือสลับตัวตั้ง", "ได้จาก 160 × 220 คือคูณแทนการหาร"] },
+{ s: "design", t: "พลังงานทดแทน",
+  q: "แผงเซลล์แสงอาทิตย์ขนาด 300 วัตต์ ได้รับแดดเทียบเท่าแดดเต็มที่วันละ 5 ชั่วโมง ถ้าระบบมีประสิทธิภาพรวม 80% จะได้พลังงานไฟฟ้าที่ใช้ได้จริงวันละประมาณเท่าใด",
+  o: ["0.3 kWh", "1.2 kWh", "1.5 kWh", "1,500 kWh"], a: 1,
+  ex: "พลังงานที่ผลิตได้ = 300 W × 5 h = 1,500 Wh = 1.5 kWh → ใช้ได้จริง 1.5 × 0.80 = <b>1.2 kWh</b>",
+  w: ["0.3 คือส่วนที่สูญเสีย (20% ของ 1.5 kWh)", null, "1.5 kWh ยังไม่ได้คิดประสิทธิภาพ 80%", "ลืมแปลง Wh เป็น kWh (1,500 Wh = 1.5 kWh)"] },
+{ s: "design", t: "ทรัพย์สินทางปัญญา",
+  q: "นักเรียนพัฒนาแอปพลิเคชันจองห้องสมุด และต้องการปกป้อง<b>ชื่อแอปและโลโก้</b>ไม่ให้ผู้อื่นนำไปใช้กับแอปของตน ควรยื่นขอความคุ้มครองแบบใด",
+  o: ["ลิขสิทธิ์", "สิทธิบัตรการประดิษฐ์", "เครื่องหมายการค้า", "อนุสิทธิบัตร"], a: 2,
+  ex: "<b>เครื่องหมายการค้า</b>คุ้มครองชื่อ โลโก้ หรือสัญลักษณ์ที่ใช้แยกแยะสินค้าหรือบริการของตนจากผู้อื่น",
+  w: ["ลิขสิทธิ์คุ้มครองตัวโปรแกรม (ซอร์สโค้ด) และงานออกแบบ แต่ชื่อแอปซึ่งเป็นชื่อสั้น ๆ ไม่ใช่สิ่งที่ลิขสิทธิ์คุ้มครอง", "สิทธิบัตรการประดิษฐ์คุ้มครองการประดิษฐ์ที่มีขั้นการประดิษฐ์สูงขึ้น ไม่ใช่ชื่อหรือโลโก้", null, "อนุสิทธิบัตรคุ้มครองการประดิษฐ์ที่ปรับปรุงเล็กน้อย ไม่ใช่ชื่อหรือโลโก้"] },
+{ s: "design", t: "เทคโนโลยีที่ยั่งยืน",
+  q: "ข้อใดสอดคล้องกับแนวคิด<b>เศรษฐกิจหมุนเวียน (Circular Economy)</b> มากที่สุด",
+  o: ["ออกสมาร์ตโฟนรุ่นใหม่ทุก 6 เดือน และหยุดอัปเดตรุ่นเก่า", "ออกแบบสมาร์ตโฟนให้เปลี่ยนแบตเตอรี่และชิ้นส่วนได้ง่าย และรับคืนเครื่องเก่าเพื่อนำวัสดุกลับมาใช้", "ใช้กาวยึดทุกชิ้นส่วนเพื่อให้ตัวเครื่องบางที่สุด", "ผลิตอุปกรณ์แบบใช้ครั้งเดียวทิ้งเพื่อลดต้นทุน"], a: 1,
+  ex: "เศรษฐกิจหมุนเวียนเน้น<b>ยืดอายุการใช้งาน ซ่อมได้ และนำวัสดุกลับเข้าสู่การผลิต</b> แทนแนวคิด ผลิต–ใช้–ทิ้ง",
+  w: ["เร่งให้ผลิตภัณฑ์ล้าสมัยเร็ว เพิ่มขยะอิเล็กทรอนิกส์", null, "ทำให้ซ่อมและถอดแยกเพื่อรีไซเคิลได้ยาก", "การใช้ครั้งเดียวทิ้งเพิ่มขยะ ขัดกับหลักการหมุนเวียนทรัพยากร"] }
+]},
+
+{ id: "hs3", name: "ชุดที่ 3", tag: "แนวข้อสอบผสม (ฝึกเพิ่มเติม)",
+  desc: "โจทย์ผสม การค้นหาแบบลำดับ ord/chr ลูป while-break HTTPS หลัก CIA ระบบย่อย Trade-off กำลังไฟฟ้า โปรแกรมบอร์ด และลิขสิทธิ์ซอฟต์แวร์",
+  qs: [
+{ s: "comp", t: "อัลกอริทึมการค้นหา",
+  q: "ค้นหาข้อมูลในลิสต์ที่<b>ไม่ได้เรียงลำดับ</b>จำนวน 50 ตัว ด้วยการค้นหาแบบลำดับ (Linear Search) กรณีแย่ที่สุดต้องเปรียบเทียบกี่ครั้ง",
+  o: ["1 ครั้ง", "6 ครั้ง", "25 ครั้ง", "50 ครั้ง"], a: 3,
+  ex: "กรณีแย่ที่สุดคือข้อมูลอยู่ตัวสุดท้ายหรือไม่มีในลิสต์ ต้องเปรียบเทียบครบทั้ง <b>50 ครั้ง</b>",
+  w: ["1 ครั้งคือกรณีดีที่สุด (เจอที่ตัวแรก)", "ประมาณ log₂ 50 ≈ 6 เป็นของ Binary Search ซึ่งใช้กับข้อมูลไม่เรียงลำดับไม่ได้", "25 ครั้งคือค่าเฉลี่ยโดยประมาณ ไม่ใช่กรณีแย่ที่สุด", null] },
+{ s: "comp", t: "Python: รหัสอักขระ",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด (กำหนด ord(\"A\") = 65)", code: "print(chr(ord(\"A\") + 2))",
+  o: ["67", "C", "A2", "B"], a: 1,
+  ex: "ord(\"A\") = 65 → 65 + 2 = 67 → chr(67) แปลงรหัสกลับเป็นอักขระ = <b>\"C\"</b>",
+  w: ["67 คือรหัสตัวเลข แต่ chr() แปลงกลับเป็นตัวอักษรแล้ว", null, "ไม่ได้ต่อข้อความ แต่เป็นการบวกรหัสตัวเลข", "B คือรหัส 66 (บวก 1 เท่านั้น)"] },
+{ s: "comp", t: "Python: ลูปและ break",
+  q: "เมื่อรันโปรแกรมนี้ จะแสดงค่าใด", code: "n = 0\nwhile True:\n    n += 3\n    if n > 10:\n        break\nprint(n)",
+  o: ["9", "10", "12", "ลูปไม่รู้จบ"], a: 2,
+  ex: "n = 3 → 6 → 9 → 12 เมื่อ n = 12 ซึ่งมากกว่า 10 คำสั่ง break ทำให้ออกจากลูป แสดง <b>12</b>",
+  w: ["9 ยังไม่มากกว่า 10 ลูปจึงทำต่ออีกรอบ", "n เพิ่มทีละ 3 จาก 0 จึงไม่มีทางเท่ากับ 10", null, "มีคำสั่ง break เมื่อ n > 10 ลูปจึงหยุดได้"] },
+{ s: "comp", t: "ความปลอดภัยไซเบอร์",
+  q: "เว็บไซต์ที่ขึ้นต้นด้วย https:// และมีรูปแม่กุญแจในเบราว์เซอร์ หมายความว่าอย่างไร",
+  o: ["เว็บไซต์นี้ปลอดภัย 100% ไม่ใช่เว็บหลอกลวงแน่นอน", "ข้อมูลที่รับส่งระหว่างเบราว์เซอร์กับเว็บไซต์ถูกเข้ารหัส", "เว็บไซต์นี้เป็นของหน่วยงานรัฐ", "เครื่องของผู้ใช้ไม่มีไวรัส"], a: 1,
+  ex: "HTTPS ใช้การเข้ารหัส (TLS) ปกป้อง<b>ข้อมูลระหว่างทาง</b>ไม่ให้ถูกดักอ่าน แต่ไม่ได้ยืนยันว่าเจ้าของเว็บไซต์น่าเชื่อถือ",
+  w: ["เว็บฟิชชิงก็ใช้ HTTPS ได้ ต้องตรวจสอบชื่อโดเมนด้วย", null, "เว็บไซต์ทั่วไปใช้ HTTPS ได้ ไม่เกี่ยวกับการเป็นหน่วยงานรัฐ", "HTTPS ป้องกันข้อมูลระหว่างทาง ไม่เกี่ยวกับไวรัสในเครื่องผู้ใช้"] },
+{ s: "comp", t: "ความปลอดภัยไซเบอร์",
+  q: "การสำรองข้อมูลไว้หลายแห่งและติดตั้งเครื่องสำรองไฟ (UPS) ให้เซิร์ฟเวอร์ของโรงเรียน ช่วยรักษาหลักความมั่นคงปลอดภัยข้อใดเป็นหลัก",
+  o: ["การรักษาความลับ (Confidentiality)", "ความถูกต้องครบถ้วน (Integrity)", "สภาพพร้อมใช้งาน (Availability)", "การพิสูจน์ตัวตน (Authentication)"], a: 2,
+  ex: "การสำรองข้อมูลและไฟสำรองทำให้ระบบ<b>ใช้งานได้ต่อเนื่องเมื่อต้องการ</b> แม้เกิดเหตุขัดข้อง จึงเป็นหลัก Availability",
+  w: ["การรักษาความลับเน้นป้องกันผู้ไม่มีสิทธิ์เข้าถึง เช่น การเข้ารหัส การกำหนดสิทธิ์", "ความถูกต้องครบถ้วนเน้นป้องกันข้อมูลถูกแก้ไขโดยมิชอบ", null, "การพิสูจน์ตัวตนคือการยืนยันว่าผู้ใช้เป็นใคร เช่น รหัสผ่าน 2FA"] },
+{ s: "design", t: "ระบบทางเทคโนโลยี",
+  q: "ข้อใดอธิบายระบบทางเทคโนโลยีที่ซับซ้อน เช่น รถยนต์ ได้ถูกต้อง",
+  o: ["ระบบย่อยแต่ละระบบทำงานแยกกันโดยสมบูรณ์ ไม่ส่งผลต่อกัน", "ผลผลิตของระบบย่อยหนึ่งอาจเป็นตัวป้อนเข้าของอีกระบบย่อย และความผิดพลาดอาจส่งผลต่อระบบโดยรวม", "ระบบที่ซับซ้อนไม่มีข้อมูลย้อนกลับ", "ระบบที่ซับซ้อนมีระบบย่อยได้เพียงระบบเดียว"], a: 1,
+  ex: "ระบบที่ซับซ้อนประกอบด้วย<b>หลายระบบย่อยที่ทำงานสัมพันธ์กัน</b> เช่น เครื่องยนต์ส่งกำลังให้ระบบส่งกำลังและล้อ หากระบบหนึ่งเสียย่อมกระทบระบบอื่น",
+  w: ["ระบบย่อยเชื่อมโยงกัน เช่น ระบบไฟฟ้าเสีย รถก็สตาร์ตไม่ได้", null, "ระบบที่ซับซ้อนมักมีระบบควบคุมแบบวงปิดหลายจุด เช่น ระบบเบรก ABS", "ระบบที่ซับซ้อนประกอบด้วยระบบย่อยหลายระบบ"] },
+{ s: "design", t: "การออกแบบเชิงวิศวกรรม",
+  q: "ทีมออกแบบโดรนเลือกใช้โครงคาร์บอนไฟเบอร์ที่เบาและแข็งแรงแต่ราคาสูง แทนอะลูมิเนียมที่ราคาถูกแต่หนักกว่า การตัดสินใจนี้สะท้อนแนวคิดใด",
+  o: ["การแลกเปลี่ยนข้อดีข้อเสีย (Trade-off)", "การระบุปัญหา", "การออกแบบให้ล้าสมัยตามแผน", "การทำงานแบบวงเปิด"], a: 0,
+  ex: "การยอมเสียงบประมาณมากขึ้น<b>เพื่อแลกกับน้ำหนักที่เบาลง</b> คือการแลกเปลี่ยนข้อดีข้อเสีย (Trade-off) ซึ่งพบได้เสมอในงานออกแบบ",
+  w: [null, "การระบุปัญหาคือขั้นแรกที่ทำความเข้าใจปัญหา ยังไม่ได้เลือกวัสดุ", "เป็นแนวคิดทำให้สินค้าหมดอายุเร็ว ไม่เกี่ยวกับการเลือกวัสดุ", "วงเปิดเป็นรูปแบบระบบควบคุม ไม่ใช่การตัดสินใจออกแบบ"] },
+{ s: "design", t: "ไฟฟ้าและพลังงาน",
+  q: "เครื่องทำน้ำอุ่นขนาด 3,500 วัตต์ ใช้กับไฟบ้าน 220 โวลต์ จะมีกระแสไฟฟ้าไหลผ่านประมาณเท่าใด",
+  o: ["0.06 A", "16 A", "35 A", "770 A"], a: 1,
+  ex: "P = V × I → I = P ÷ V = 3,500 ÷ 220 ≈ <b>16 A</b> จึงต้องเลือกสายไฟและเบรกเกอร์ที่รองรับกระแสได้เพียงพอ",
+  w: ["ได้จาก 220 ÷ 3,500 คือสลับตัวตั้ง", null, "ได้จาก 3,500 ÷ 100 ซึ่งไม่ใช่สูตร", "ได้จาก 3,500 × 220 ÷ 1,000 คือคูณแทนการหาร"] },
+{ s: "design", t: "ไมโครคอนโทรลเลอร์",
+  q: "จากโปรแกรมควบคุมบอร์ดด้านล่าง ถ้าเซนเซอร์อ่านค่าแสงได้ 450 จะเกิดอะไรขึ้น", code: "light = read_light_sensor()   # 0–1023 ยิ่งมากยิ่งสว่าง\nif light < 300:\n    led.on()\nelse:\n    led.off()",
+  o: ["LED ติด เพราะค่าแสงมากกว่า 300", "LED ดับ เพราะเงื่อนไข light < 300 เป็นเท็จ", "LED กะพริบ", "โปรแกรมเกิดข้อผิดพลาด"], a: 1,
+  ex: "450 &lt; 300 เป็น<b>เท็จ</b> จึงทำงานในส่วน else คือ led.off() → <b>LED ดับ</b> (สว่างพอ ไม่ต้องเปิดไฟ)",
+  w: ["LED จะติดเมื่อค่าแสงน้อยกว่า 300 (มืด) เท่านั้น", null, "ไม่มีคำสั่งให้กะพริบในโปรแกรม", "ไวยากรณ์ถูกต้อง โปรแกรมทำงานได้ปกติ"] },
+{ s: "design", t: "ทรัพย์สินทางปัญญา",
+  q: "โปรแกรมคอมพิวเตอร์ที่นักเรียนเขียนขึ้นเอง ได้รับความคุ้มครองทางกฎหมายในรูปแบบใด",
+  o: ["ลิขสิทธิ์ โดยได้รับความคุ้มครองทันทีที่สร้างสรรค์ ไม่ต้องจดทะเบียน", "สิทธิบัตรการออกแบบผลิตภัณฑ์ ต้องจดทะเบียนก่อน", "เครื่องหมายการค้า", "ไม่ได้รับความคุ้มครองใด ๆ เพราะเป็นนักเรียน"], a: 0,
+  ex: "โปรแกรมคอมพิวเตอร์จัดเป็นงานวรรณกรรมตาม<b>กฎหมายลิขสิทธิ์</b> ได้รับความคุ้มครองทันทีเมื่อสร้างสรรค์ โดยไม่ต้องจดทะเบียน",
+  w: [null, "สิทธิบัตรการออกแบบผลิตภัณฑ์คุ้มครองรูปร่าง ลวดลายของผลิตภัณฑ์ ไม่ใช่ซอฟต์แวร์", "เครื่องหมายการค้าคุ้มครองชื่อหรือโลโก้ ไม่ใช่ตัวโปรแกรม", "ทุกคนเป็นเจ้าของลิขสิทธิ์ในผลงานที่ตนสร้างสรรค์ได้ ไม่จำกัดอายุ"] }
+]}
+];
+
+const ALL_QS = SETS.flatMap(set => set.qs.map((q, i) => ({ ...q, src: `${set.name} ข้อ ${i + 1}` })));
+
+/* =====================================================================
+   UI ทั่วไป
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const header = $("header"), toTop = $("toTop");
+addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", scrollY > 10);
+  toTop.classList.toggle("show", scrollY > 600);
+});
+toTop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+const navLinks = $("navLinks");
+$("menuToggle").onclick = () => navLinks.classList.toggle("open");
+navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+let toastTimer;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+/* Reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+}), { threshold: 0.1 });
+const observeReveal = root => root.querySelectorAll(".reveal:not(.visible)").forEach(el => io.observe(el));
+
+/* Stats counters */
+$("statTopics").dataset.count = TOPICS.length;
+$("statQs").dataset.count = ALL_QS.length;
+$("statSets").dataset.count = SETS.length + 1;
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, target = +el.dataset.count, t0 = performance.now();
+  const step = now => {
+    const p = Math.min((now - t0) / 1200, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step); cio.unobserve(el);
+}));
+document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
+
+/* Countdown */
+const pad = n => String(n).padStart(2, "0");
+$("examLabel").textContent = "วันสอบโดยประมาณ: " + EXAM_DATE.toLocaleDateString("th-TH", { dateStyle: "long" }) + " (โปรดตรวจสอบประกาศ สทศ.)";
+function tick() {
+  const diff = EXAM_DATE - new Date();
+  if (diff <= 0) { $("timer").innerHTML = "<div><strong>สู้ ๆ!</strong><span>ถึงวันสอบแล้ว</span></div>"; clearInterval(cdId); return; }
+  $("d").textContent = Math.floor(diff / 864e5);
+  $("h").textContent = pad(Math.floor(diff / 36e5) % 24);
+  $("m").textContent = pad(Math.floor(diff / 6e4) % 60);
+  $("s").textContent = pad(Math.floor(diff / 1e3) % 60);
+}
+const cdId = setInterval(tick, 1000); tick();
+
+/* FAQ */
+document.querySelectorAll(".faq button").forEach(btn => btn.onclick = () => {
+  const item = btn.parentElement, ans = item.querySelector(".ans");
+  ans.style.maxHeight = item.classList.toggle("open") ? ans.scrollHeight + "px" : 0;
+});
+
+/* =====================================================================
+   สรุปเนื้อหา: การ์ด + Modal
+   ===================================================================== */
+TOPICS.forEach((t, i) => {
+  const card = document.createElement("button");
+  card.className = "card " + t.cat;
+  card.innerHTML = `<div class="icon">${t.icon}</div><h3>${t.title}</h3><p>${t.desc}</p>
+    <div class="keys">${t.keys.map(k => `<span>${k}</span>`).join("")}</div><span class="more">อ่านสรุป →</span>`;
+  card.onclick = () => openTopic(i);
+  $("panel-" + t.cat).appendChild(card);
+});
+document.querySelectorAll(".tab").forEach(tab => tab.onclick = () => {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".topic-panel").forEach(p => p.classList.remove("active"));
+  tab.classList.add("active"); $(tab.dataset.tab).classList.add("active");
+});
+
+const modal = $("modal");
+let curTopic = 0, lastFocus = null;
+function openTopic(i) {
+  curTopic = i;
+  const t = TOPICS[i];
+  $("mCat").textContent = (t.cat === "comp" ? "💻 " : "🛠️ ") + SUBJ[t.cat] + ` · บทที่ ${i + 1}/${TOPICS.length}`;
+  $("mTitle").textContent = t.title;
+  $("mBody").innerHTML = t.html;
+  $("mBody").scrollTop = 0;
+  $("mPrev").disabled = i === 0;
+  $("mNext").disabled = i === TOPICS.length - 1;
+  if (!modal.classList.contains("open")) {
+    lastFocus = document.activeElement;
+    modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    modal.querySelector(".m-close").focus();
+  }
+}
+function closeModal() {
+  modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("locked");
+  if (lastFocus) lastFocus.focus();
+}
+modal.querySelectorAll("[data-close]").forEach(el => el.onclick = closeModal);
+$("mPrev").onclick = () => openTopic(curTopic - 1);
+$("mNext").onclick = () => openTopic(curTopic + 1);
+$("mPractice").onclick = closeModal;
+document.addEventListener("keydown", e => {
+  if (!modal.classList.contains("open")) return;
+  if (e.key === "Escape") closeModal();
+  if (e.key === "ArrowRight" && curTopic < TOPICS.length - 1) openTopic(curTopic + 1);
+  if (e.key === "ArrowLeft" && curTopic > 0) openTopic(curTopic - 1);
+});
+
+/* =====================================================================
+   คลังข้อสอบ: ส่วนที่ใช้ร่วมกัน
+   ===================================================================== */
+document.querySelectorAll(".mode-tab").forEach(tab => tab.onclick = () => {
+  if (M && !M.done && tab.dataset.mode !== "mock") { toast("กำลังทำ Mock Exam อยู่ กรุณาส่งกระดาษคำตอบก่อนเปลี่ยนโหมด"); return; }
+  document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".mode-panel").forEach(p => p.classList.remove("active"));
+  tab.classList.add("active"); $("mode-" + tab.dataset.mode).classList.add("active");
+});
+
+function questionHead(q, num) {
+  return `<span class="q-tag ${q.s}">${SUBJ[q.s]} · ${q.t}</span>
+    <div class="q-text">${num ? `<span class="qn">${num}.</span>` : ""}${q.q}</div>
+    ${q.code ? `<div class="q-code">${esc(q.code)}</div>` : ""}`;
+}
+function explainHTML(q, chosen) {
+  const ok = chosen === q.a;
+  const verdict = chosen == null ? `<div class="ex-verdict bad">⚠️ ไม่ได้ตอบข้อนี้</div>`
+    : `<div class="ex-verdict ${ok ? "ok" : "bad"}">${ok ? "✅ ถูกต้อง!" : `❌ ยังไม่ถูก — คุณตอบ ${L[chosen]}`}</div>`;
+  return `<div class="explain">${verdict}
+    <div class="ex-why"><b>เฉลย ${L[q.a]}. ${esc(q.o[q.a])}</b><br>${q.ex}</div>
+    <b style="font-family:Prompt">ทำไมตัวเลือกอื่นผิด</b>
+    <ul class="ex-list">${q.o.map((o, i) => i === q.a ? "" : `<li><b>${L[i]}. ${esc(o)}</b> — ${q.w[i]}</li>`).join("")}</ul></div>`;
+}
+/* คะแนนแยกรายวิชา: { comp: [ถูก, ทั้งหมด], design: [ถูก, ทั้งหมด] } */
+function subjStats(qs, answers) {
+  const r = {};
+  qs.forEach((q, i) => { r[q.s] = r[q.s] || [0, 0]; r[q.s][1]++; if (answers[i] === q.a) r[q.s][0]++; });
+  return r;
+}
+function barsHTML(subj) {
+  return ["comp", "design"].filter(s => subj[s]).map(s => {
+    const [right, n] = subj[s], pct = Math.round(right / n * 100);
+    return `<div class="bar-row"><div class="bar-label"><span>${SUBJ[s]}</span><span>${right}/${n} ข้อ (${pct}%)</span></div>
+      <div class="bar ${s}"><div style="width:0" data-w="${pct}%"></div></div></div>`;
+  }).join("");
+}
+
+/* =====================================================================
+   ข้อมูลผู้เรียน (เก็บใน localStorage)
+   ===================================================================== */
+/* แยกข้อมูลผู้เรียน/ประวัติคะแนน ม.ปลาย ออกจากหน้า ม.ต้น */
+const LS_STUDENT = "opentech-hs-student", LS_HISTORY = "opentech-hs-history";
+/* =====================================================================
+   ส่งผลคะแนนเข้า Google Sheet อัตโนมัติ (ไม่บังคับ)
+   ใส่ "URL ของเว็บแอป" จาก Google Apps Script (ไฟล์ google-apps-script.gs) ที่ลงท้ายด้วย /exec
+   เช่น "https://script.google.com/macros/s/AKfycb.../exec"   เว้นว่าง = ไม่ส่งไปที่ใด เก็บในเครื่องเท่านั้น
+   ===================================================================== */
+const RESULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbye9m0SFJrw68KUpkKv0e0i0EujW1rmOiWhd5rLFkmQAEON5kRugNq-SL0EVZahUmmM/exec";
+const WEBHOOK_URL = RESULT_WEBHOOK.trim();
+const WEBHOOK_ON = /^https:\/\/[^\s"'<>]+$/.test(WEBHOOK_URL);
+if (WEBHOOK_URL && !WEBHOOK_ON) console.warn("RESULT_WEBHOOK ต้องเป็น URL แบบ https:// (เช่น https://script.google.com/macros/s/.../exec) จึงจะส่งคะแนนได้");
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let student = lsGet(LS_STUDENT, null), editingStudent = !student;
+const isBusy = () => (P && !P.rec) || (M && !M.done);
+const normRoom = r => {
+  r = r.trim().replace(/\s+/g, " ");
+  const m = r.match(/^(?:ม\.?\s*)?([1-6])\s*\/\s*(\d{1,2})$/);
+  return m ? `ม.${m[1]}/${+m[2]}` : r;
+};
+const roomOptions = () => [4, 5, 6].flatMap(g => Array.from({ length: 12 }, (_, i) => `<option value="ม.${g}/${i + 1}">`)).join("");
+
+function renderStudent() {
+  const card = $("studentCard");
+  card.classList.toggle("need", editingStudent);
+  if (student && !editingStudent) {
+    card.innerHTML = `<div class="sc-info"><div class="sc-avatar">👤</div><div><small>ผู้เรียนที่กำลังทำแบบทดสอบ</small>
+      <b>${esc(student.name)}</b><span>เลขที่ ${student.no} · ห้อง ${esc(student.room)}</span></div></div>
+      <div class="sc-actions"><button class="btn btn-ghost btn-sm" id="scEdit">✏️ แก้ไขข้อมูล</button>
+      <button class="btn btn-ghost btn-sm" id="scClear">🔄 เปลี่ยนผู้เรียน / ล้างข้อมูล</button></div>`;
+    $("scEdit").onclick = () => { if (isBusy()) return toast("กำลังทำแบบทดสอบอยู่ แก้ไขข้อมูลผู้เรียนได้หลังส่งคำตอบ"); editingStudent = true; renderStudent(); $("stName").focus(); };
+    $("scClear").onclick = () => {
+      if (isBusy()) return toast("กำลังทำแบบทดสอบอยู่ เปลี่ยนผู้เรียนได้หลังส่งคำตอบ");
+      if (!confirm("ล้างข้อมูลผู้เรียนออกจากเครื่องนี้ เพื่อให้คนถัดไปกรอกใหม่?\n(ประวัติคะแนนยังเก็บไว้ ลบได้ที่ส่วน \"ประวัติคะแนน\")")) return;
+      try { localStorage.removeItem(LS_STUDENT); } catch {}
+      student = null; editingStudent = true; renderStudent(); renderHistory();
+      toast("ล้างข้อมูลผู้เรียนแล้ว กรุณากรอกข้อมูลผู้เรียนคนใหม่");
+    };
+  } else {
+    const s = student || {};
+    card.innerHTML = `<form class="sc-form" id="scForm" novalidate>
+      <div class="sc-title"><b>👤 ข้อมูลผู้เรียน</b><small>กรอกให้ครบก่อนเริ่มทำแบบทดสอบ · ระบบจะจำไว้ในเบราว์เซอร์นี้สำหรับชุดถัดไป</small></div>
+      <div class="sc-fields">
+        <div class="field f-name"><label for="stName">ชื่อ-นามสกุล *</label><input id="stName" maxlength="80" placeholder="เช่น ด.ญ.ใจดี เรียนเก่ง" autocomplete="name" value="${esc(s.name || "")}"><div class="msg"></div></div>
+        <div class="field"><label for="stNo">เลขที่ *</label><input id="stNo" type="number" min="1" max="99" step="1" inputmode="numeric" placeholder="เช่น 12" value="${s.no || ""}"><div class="msg"></div></div>
+        <div class="field"><label for="stRoom">ห้อง *</label><input id="stRoom" list="roomList" maxlength="20" placeholder="เช่น ม.5/3" value="${esc(s.room || "")}"><datalist id="roomList">${roomOptions()}</datalist><div class="msg"></div></div>
+        <div class="sc-buttons"><button class="btn btn-primary btn-sm" type="submit">บันทึก</button>
+          ${student ? `<button class="btn btn-ghost btn-sm" type="button" id="scCancel">ยกเลิก</button>` : ""}</div>
+      </div></form>`;
+    $("scForm").onsubmit = e => { e.preventDefault(); const v = readStudentForm(); if (v) { saveStudent(v); toast("บันทึกข้อมูลผู้เรียนแล้ว เลือกชุดข้อสอบได้เลย"); } };
+    if (student) $("scCancel").onclick = () => { editingStudent = false; renderStudent(); };
+    card.querySelectorAll("input").forEach(el => el.addEventListener("input", () => el.parentElement.classList.remove("error")));
+  }
+}
+function readStudentForm() {
+  const name = $("stName").value.trim().replace(/\s+/g, " ");
+  const noRaw = $("stNo").value.trim(), no = Number(noRaw);
+  const room = normRoom($("stRoom").value);
+  const checks = [
+    ["stName", !name ? "กรุณากรอกชื่อ-นามสกุล" : name.split(" ").length < 2 ? "กรุณากรอกทั้งชื่อและนามสกุล (เว้นวรรคระหว่างชื่อกับนามสกุล)" : ""],
+    ["stNo", !noRaw ? "กรุณากรอกเลขที่" : !Number.isInteger(no) || no < 1 || no > 99 ? "เลขที่ต้องเป็นตัวเลข 1–99" : ""],
+    ["stRoom", !room ? "กรุณากรอกหรือเลือกห้อง" : ""]
+  ];
+  let first = null;
+  checks.forEach(([id, msg]) => {
+    const f = $(id).parentElement;
+    f.classList.toggle("error", !!msg); f.querySelector(".msg").textContent = msg;
+    if (msg && !first) first = $(id);
+  });
+  if (first) { first.focus(); return null; }
+  return { name, no, room };
+}
+function saveStudent(s) {
+  student = s; editingStudent = false; lsSet(LS_STUDENT, s);
+  renderStudent(); renderHistory();
+}
+/* เรียกก่อนเริ่มทำแบบทดสอบทุกครั้ง */
+function requireStudent() {
+  if (student && !editingStudent) return true;
+  if ($("scForm")) {
+    const v = readStudentForm();
+    if (v) { saveStudent(v); return true; }
+  }
+  toast("กรุณากรอก ชื่อ-นามสกุล เลขที่ และห้อง ให้ครบก่อนเริ่มทำแบบทดสอบ");
+  $("studentCard").scrollIntoView({ behavior: "smooth", block: "center" });
+  return false;
+}
+
+/* =====================================================================
+   บันทึกผลคะแนน / ใบสรุปผล / คัดลอก / พิมพ์
+   ===================================================================== */
+const thaiDate = iso => new Date(iso).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
+const durText = sec => `${Math.floor(sec / 60)} นาที ${sec % 60} วินาที`;
+
+function makeRecord(mode, title, qs, answers, who, startedAt, auto) {
+  return {
+    id: Date.now(), mode, title, name: who.name, no: who.no, room: who.room,
+    score: qs.filter((q, i) => answers[i] === q.a).length, total: qs.length,
+    subj: subjStats(qs, answers), secs: Math.round((Date.now() - startedAt) / 1000),
+    at: new Date().toISOString(), auto: !!auto
+  };
+}
+function saveRecord(rec) {
+  const h = lsGet(LS_HISTORY, []);
+  h.unshift(rec); lsSet(LS_HISTORY, h.slice(0, 200));
+  renderHistory();
+  syncRecord(rec);
+  return rec;
+}
+
+/* ส่งผลคะแนน 1 รายการไปยัง Google Apps Script (ส่งซ้ำได้ ฝั่งชีตกันแถวซ้ำด้วยรหัสรายการ) */
+const syncing = new Set();
+async function syncRecord(rec) {
+  if (!WEBHOOK_ON || syncing.has(rec.id)) return;
+  syncing.add(rec.id);
+  setSync(rec.id, "pending");
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },   // simple request → ไม่มี CORS preflight
+      redirect: "follow",                                        // Apps Script ตอบกลับผ่าน redirect
+      body: JSON.stringify({
+        id: String(rec.id), level: LEVEL, mode: rec.mode, title: rec.title, name: rec.name, no: rec.no, room: rec.room,
+        score: rec.score, total: rec.total, subj: rec.subj, secs: rec.secs, auto: rec.auto, at: rec.at
+      }),
+      signal: ctrl.signal
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || data.status !== "ok") throw new Error((data && data.message) || "HTTP " + res.status);
+    setSync(rec.id, "ok");
+  } catch (err) {
+    console.warn("ส่งผลคะแนนไม่สำเร็จ:", err);
+    setSync(rec.id, "error");
+  } finally {
+    clearTimeout(timer); syncing.delete(rec.id);
+  }
+}
+function setSync(id, state) {
+  const h = lsGet(LS_HISTORY, []), r = h.find(x => x.id === id);
+  if (r) { r.sync = state; lsSet(LS_HISTORY, h); }
+  document.querySelectorAll(`[data-sync-id="${id}"]`).forEach(el => { el.className = "sync no-print " + state; el.innerHTML = syncInner(state, id); });
+  renderHistory();
+}
+const syncState = id => syncing.has(id) ? "pending" : ((lsGet(LS_HISTORY, []).find(x => x.id === id) || {}).sync || "error");
+function syncInner(state, id) {
+  return state === "pending" ? `<span class="spin"></span> กำลังบันทึกคะแนน...`
+    : state === "ok" ? "✅ บันทึกคะแนนเข้าระบบเรียบร้อยแล้ว"
+    : `⚠️ บันทึกไม่สำเร็จ <button class="btn btn-sm btn-ghost" data-retry="${id}">🔁 ลองส่งอีกครั้ง</button>`;
+}
+/* ปุ่ม "ลองส่งอีกครั้ง" ทั้งบนใบสรุปผลและในตารางประวัติ */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-retry]");
+  if (!b) return;
+  const rec = lsGet(LS_HISTORY, []).find(x => String(x.id) === b.dataset.retry);
+  if (rec) syncRecord(rec); else toast("ไม่พบรายการนี้ในประวัติคะแนน (อาจถูกล้างไปแล้ว)");
+});
+/* รายการที่ค้างสถานะ "กำลังส่ง" จากการปิดหน้าเว็บกลางคัน → ถือว่ายังไม่สำเร็จ ให้กดส่งใหม่ได้ */
+(() => { const h = lsGet(LS_HISTORY, []); if (h.some(r => r.sync === "pending")) { h.forEach(r => { if (r.sync === "pending") r.sync = "error"; }); lsSet(LS_HISTORY, h); } })();
+const modeLabel = rec => rec.mode === "mock" ? "Mock Exam" : "ชุดฝึก";
+
+function slipHTML(rec) {
+  return `<div class="slip">
+    <div class="slip-head"><div><b>ใบสรุปผลคะแนน</b><span>OpenTech ม.ปลาย · วิทยาการคำนวณ & การออกแบบและเทคโนโลยี ม.4–6</span></div>
+      <span class="slip-mode">${modeLabel(rec)}</span></div>
+    <div class="slip-grid">
+      <div><span>ชื่อ-นามสกุล</span><b>${esc(rec.name)}</b></div>
+      <div><span>เลขที่</span><b>${rec.no}</b></div>
+      <div><span>ห้อง</span><b>${esc(rec.room)}</b></div>
+      <div class="wide"><span>แบบทดสอบ</span><b>${esc(rec.title)}</b></div>
+      <div><span>วันที่ทำ</span><b>${thaiDate(rec.at)}</b></div>
+      <div style="grid-column:span 2"><span>เวลาที่ใช้</span><b>${durText(rec.secs)}${rec.auto ? " (หมดเวลา ส่งอัตโนมัติ)" : ""}</b></div>
+    </div>
+    <div class="score">${rec.score} / ${rec.total} <small>(${Math.round(rec.score / rec.total * 100)}%)</small></div>
+    <div class="subj-bars">${barsHTML(rec.subj)}</div>
+    ${WEBHOOK_ON ? (st => `<div class="sync no-print ${st}" data-sync-id="${rec.id}">${syncInner(st, rec.id)}</div>`)(syncState(rec.id)) : ""}
+  </div>
+  <div class="result-actions no-print" style="margin-bottom:18px">
+    <button class="btn btn-ghost btn-sm" data-act="copy">📋 คัดลอกสรุปคะแนน</button>
+    <button class="btn btn-ghost btn-sm" data-act="print">🖨️ พิมพ์หน้าสรุปผล</button>
+  </div>`;
+}
+function wireSlip(root, rec) {
+  root.querySelector('[data-act="copy"]').onclick = () => copyText(recordText(rec), "คัดลอกสรุปคะแนนแล้ว วางในแชตหรืออีเมลส่งครูได้เลย");
+  root.querySelector('[data-act="print"]').onclick = () => printEl(root.querySelector(".slip"));
+}
+function recordText(rec) {
+  return [
+    "📄 สรุปผลคะแนน — OpenTech ม.ปลาย (สาระเทคโนโลยี ม.4–6)",
+    `ชื่อ-นามสกุล: ${rec.name}`,
+    `เลขที่: ${rec.no}   ห้อง: ${rec.room}`,
+    `แบบทดสอบ: ${modeLabel(rec)} — ${rec.title}`,
+    `คะแนนรวม: ${rec.score}/${rec.total} (${Math.round(rec.score / rec.total * 100)}%)`,
+    ...["comp", "design"].filter(s => rec.subj[s]).map(s => `  • ${SUBJ[s]}: ${rec.subj[s][0]}/${rec.subj[s][1]}`),
+    `เวลาที่ใช้: ${durText(rec.secs)}${rec.auto ? " (หมดเวลา ส่งอัตโนมัติ)" : ""}`,
+    `วันที่ทำ: ${thaiDate(rec.at)}`
+  ].join("\n");
+}
+async function copyText(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove();
+    if (!ok) { prompt("คัดลอกข้อความนี้ด้วยตัวเอง (Ctrl+C):", text); return; }
+  }
+  toast(okMsg);
+}
+function printEl(el) {
+  el.classList.add("print-target"); document.body.classList.add("printing");
+  const done = () => { el.classList.remove("print-target"); document.body.classList.remove("printing"); removeEventListener("afterprint", done); };
+  addEventListener("afterprint", done);
+  window.print();
+  setTimeout(done, 1000);
+}
+
+/* ประวัติคะแนน */
+function historyRows() {
+  const h = lsGet(LS_HISTORY, []);
+  return $("hOnlyMe").checked && student
+    ? h.filter(r => r.name === student.name && String(r.no) === String(student.no) && r.room === student.room) : h;
+}
+function renderHistory() {
+  const rows = historyRows();
+  $("hOnlyMe").disabled = !student;
+  const cell = (r, s) => r.subj[s] ? `${r.subj[s][0]}/${r.subj[s][1]}` : "–";
+  $("hTable").innerHTML = rows.length ? `<table class="htable">
+    <tr><th>วันที่ทำ</th><th>ชื่อ-นามสกุล</th><th>เลขที่</th><th>ห้อง</th><th>แบบทดสอบ</th><th>คะแนน</th><th>วิทยาการคำนวณ</th><th>ออกแบบฯ</th><th>เวลา</th>${WEBHOOK_ON ? `<th class="no-print">ส่งเข้าระบบ</th>` : ""}<th class="no-print"></th></tr>
+    ${rows.map(r => `<tr><td>${thaiDate(r.at)}</td><td>${esc(r.name)}</td><td class="num">${r.no}</td><td>${esc(r.room)}</td>
+      <td>${modeLabel(r)} · ${esc(r.title.split(" · ")[0])}</td><td class="num"><b>${r.score}/${r.total}</b></td>
+      <td class="num">${cell(r, "comp")}</td><td class="num">${cell(r, "design")}</td><td class="num">${fmt(r.secs)}</td>
+      ${WEBHOOK_ON ? `<td class="no-print">${r.sync === "ok" ? "✅ สำเร็จ" : r.sync === "pending" ? "⏳ กำลังส่ง" : `<button class="copy-row" data-retry="${r.id}" title="ส่งผลคะแนนนี้เข้าระบบอีกครั้ง">⚠️ ส่งใหม่</button>`}</td>` : ""}
+      <td class="no-print"><button class="copy-row" data-id="${r.id}" title="คัดลอกสรุปคะแนนรายการนี้">📋</button></td></tr>`).join("")}
+  </table>` : `<div class="h-empty">ยังไม่มีประวัติคะแนน${student && $("hOnlyMe").checked ? "ของผู้เรียนคนนี้" : ""} — ทำชุดฝึกหรือ Mock Exam ให้จบ แล้วผลจะถูกบันทึกที่นี่</div>`;
+  $("hTable").querySelectorAll(".copy-row").forEach(b => b.onclick = () => {
+    const r = rows.find(x => String(x.id) === b.dataset.id);
+    copyText(recordText(r), "คัดลอกสรุปคะแนนแล้ว");
+  });
+}
+$("hOnlyMe").onchange = renderHistory;
+$("hCopy").onclick = () => {
+  const rows = historyRows();
+  if (!rows.length) return toast("ยังไม่มีประวัติคะแนนให้คัดลอก");
+  const head = ["วันที่ทำ", "ชื่อ-นามสกุล", "เลขที่", "ห้อง", "โหมด", "แบบทดสอบ", "คะแนน", "เต็ม", "วิทยาการคำนวณ", "การออกแบบและเทคโนโลยี", "เวลาที่ใช้"];
+  const lines = rows.map(r => [thaiDate(r.at), r.name, r.no, r.room, modeLabel(r), r.title, r.score, r.total,
+    r.subj.comp ? `${r.subj.comp[0]}/${r.subj.comp[1]}` : "", r.subj.design ? `${r.subj.design[0]}/${r.subj.design[1]}` : "", fmt(r.secs)].join("\t"));
+  copyText([head.join("\t"), ...lines].join("\n"), `คัดลอก ${rows.length} รายการแล้ว วางใน Google Sheets / Excel ได้ทันที`);
+};
+$("hPrint").onclick = () => historyRows().length ? printEl($("historyBox")) : toast("ยังไม่มีประวัติคะแนนให้พิมพ์");
+$("hClear").onclick = () => {
+  if (!lsGet(LS_HISTORY, []).length) return toast("ยังไม่มีประวัติคะแนน");
+  if (!confirm("ลบประวัติคะแนนทั้งหมดที่บันทึกในเบราว์เซอร์เครื่องนี้? (กู้คืนไม่ได้)")) return;
+  try { localStorage.removeItem(LS_HISTORY); } catch {}
+  renderHistory(); toast("ล้างประวัติคะแนนแล้ว");
+};
+const animateBars = root => requestAnimationFrame(() => root.querySelectorAll("[data-w]").forEach(b => b.style.width = b.dataset.w));
+const feedbackMsg = pct => pct >= .8 ? "ยอดเยี่ยม! พร้อมสอบแล้ว ลองทำ Mock Exam เพื่อจับเวลาจริง"
+  : pct >= .5 ? "ดีมาก! ทบทวนบทที่ยังพลาด แล้วลองใหม่อีกครั้ง"
+  : "ไม่เป็นไร! กลับไปอ่านสรุปเนื้อหาในหัวข้อที่ผิด แล้วลองทำใหม่";
+const getBest = id => { try { return localStorage.getItem("opentech-hs-best-" + id); } catch { return null; } };
+const setBest = (id, v) => { try { const b = +getBest(id) || 0; if (v > b) localStorage.setItem("opentech-hs-best-" + id, v); } catch {} };
+
+/* =====================================================================
+   โหมดที่ 1: ชุดฝึก (เฉลยทันที)
+   ===================================================================== */
+let P = null;
+function renderSetList() {
+  $("setList").innerHTML = SETS.map((set, i) => {
+    const comp = set.qs.filter(q => q.s === "comp").length, best = getBest(set.id);
+    return `<div class="set-card"><span class="tag">${set.tag}</span><h3>${set.name}</h3><p>${set.desc}</p>
+      <div class="set-meta"><span>📝 ${set.qs.length} ข้อ</span><span>💻 ${comp} · 🛠️ ${set.qs.length - comp}</span>
+      ${best !== null ? `<span class="best">🏆 สูงสุด ${best}/${set.qs.length}</span>` : ""}</div>
+      <button class="btn btn-primary" data-set="${i}">เริ่มทำ${set.name}</button></div>`;
+  }).join("");
+  $("setList").querySelectorAll("[data-set]").forEach(b => b.onclick = () => startPractice(+b.dataset.set));
+}
+function startPractice(i) {
+  if (!requireStudent()) return;
+  P = { set: SETS[i], i: 0, answers: [], start: Date.now(), student: { ...student }, rec: null };
+  $("setList").hidden = true; $("practiceRunner").hidden = false;
+  renderPractice();
+  $("exam").scrollIntoView({ behavior: "smooth" });
+}
+function exitPractice() { P = null; $("practiceRunner").hidden = true; $("setList").hidden = false; renderSetList(); }
+
+function renderPractice() {
+  const { set, i, answers } = P, q = set.qs[i], ans = answers[i], n = set.qs.length;
+  const score = answers.filter((a, k) => a === set.qs[k].a).length;
+  $("practiceRunner").innerHTML = `<div class="runner">
+    <div class="runner-top"><span><b>${set.name}</b> <span class="muted">· ${set.tag}<br>👤 ${esc(P.student.name)} · เลขที่ ${P.student.no} · ${esc(P.student.room)}</span></span>
+      <span>ข้อ ${i + 1}/${n} · ถูก <b>${score}</b> · <button class="btn btn-ghost btn-sm" id="pExit">✕ ออก</button></span></div>
+    <div class="progress"><div style="width:${(answers.filter(a => a != null).length) / n * 100}%"></div></div>
+    <div class="q-body">${questionHead(q)}
+      <div class="options">${q.o.map((o, k) => {
+        let cls = ""; if (ans != null) { if (k === q.a) cls = "correct"; else if (k === ans) cls = "wrong"; }
+        return `<button class="opt ${cls}" data-k="${k}" ${ans != null ? "disabled" : ""}><span class="letter">${L[k]}</span>${esc(o)}</button>`;
+      }).join("")}</div>
+      ${ans != null ? explainHTML(q, ans) : ""}
+    </div>
+    <div class="runner-foot">
+      <button class="btn btn-ghost" id="pPrev" ${i === 0 ? "disabled" : ""}>← ข้อก่อนหน้า</button>
+      <button class="btn btn-primary" id="pNext" ${ans == null ? "disabled" : ""}>${i === n - 1 ? "ดูผลคะแนน" : "ข้อถัดไป →"}</button>
+    </div></div>`;
+  $("practiceRunner").querySelectorAll(".opt").forEach(b => b.onclick = () => { P.answers[P.i] = +b.dataset.k; renderPractice(); });
+  $("pPrev").onclick = () => { P.i--; renderPractice(); };
+  $("pNext").onclick = () => { if (P.i < n - 1) { P.i++; renderPractice(); } else practiceResult(); };
+  $("pExit").onclick = exitPractice;
+}
+function practiceResult() {
+  const { set, answers } = P, n = set.qs.length;
+  const score = answers.filter((a, k) => a === set.qs[k].a).length;
+  setBest(set.id, score);
+  if (!P.rec) P.rec = saveRecord(makeRecord("practice", `${set.name} (${LEVEL}) · ${set.tag}`, set.qs, answers, P.student, P.start));
+  const wrong = set.qs.map((q, k) => answers[k] !== q.a ? k + 1 : 0).filter(Boolean);
+  $("practiceRunner").innerHTML = `<div class="runner"><div class="result">
+    ${slipHTML(P.rec)}
+    <p class="msg">${feedbackMsg(score / n)}</p>
+    ${wrong.length ? `<p class="msg">ข้อที่ควรทบทวน: ${wrong.map(k => `<button class="btn btn-ghost btn-sm" data-go="${k - 1}" style="margin:2px">ข้อ ${k}</button>`).join("")}</p>` : ""}
+    <div class="result-actions"><button class="btn btn-ghost" id="pList">เลือกชุดอื่น</button>
+      <button class="btn btn-primary" id="pAgain">ทำชุดนี้อีกครั้ง</button></div></div></div>`;
+  animateBars($("practiceRunner"));
+  wireSlip($("practiceRunner"), P.rec);
+  $("practiceRunner").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { P.i = +b.dataset.go; renderPractice(); });
+  $("pList").onclick = exitPractice;
+  $("pAgain").onclick = () => startPractice(SETS.indexOf(set));
+}
+renderSetList();
+
+/* =====================================================================
+   โหมดที่ 2: Mock Exam (จับเวลา ไม่เฉลยระหว่างทำ)
+   ===================================================================== */
+let M = null;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = sec => `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;
+
+function mockIntro() {
+  $("mockArea").innerHTML = `<div class="mock-intro">
+    <h3>⏱️ แบบทดสอบจำลองสนามสอบจริง</h3>
+    <p style="color:var(--muted)">สุ่มข้อสอบจากคลัง ${ALL_QS.length} ข้อ ทุกครั้งที่เริ่มจะได้ชุดใหม่</p>
+    <div class="rules">
+      <div><strong>${MOCK_COMP + MOCK_DESIGN}</strong><span>ข้อ</span></div>
+      <div><strong>${MOCK_MINUTES}</strong><span>นาที</span></div>
+      <div><strong>${MOCK_COMP} · ${MOCK_DESIGN}</strong><span>วิทยาการคำนวณ · ออกแบบฯ</span></div>
+    </div>
+    <ul>
+      <li>ระหว่างทำ <b>จะไม่แสดงเฉลย</b> เปลี่ยนคำตอบได้จนกว่าจะส่ง</li>
+      <li>ต้อง<b>ตอบให้ครบทุกข้อ</b> จึงจะกดส่งกระดาษคำตอบได้</li>
+      <li>เมื่อหมดเวลา ระบบจะส่งกระดาษคำตอบให้อัตโนมัติ (ข้อที่ไม่ได้ตอบนับเป็นผิด)</li>
+      <li>หลังส่งจะเห็นใบสรุปผล (ชื่อ เลขที่ ห้อง) คะแนนรวม คะแนนแยกรายวิชา และเฉลยละเอียดทุกข้อ</li>
+      <li>ต้องกรอกข้อมูลผู้เรียนด้านบนให้ครบก่อนเริ่มทำ</li>
+    </ul>
+    <button class="btn btn-primary" id="mStart">เริ่มทำข้อสอบ</button></div>`;
+  $("mStart").onclick = startMock;
+}
+
+function startMock() {
+  if (!requireStudent()) return;
+  const comp = shuffle(ALL_QS.filter(q => q.s === "comp")).slice(0, MOCK_COMP);
+  const design = shuffle(ALL_QS.filter(q => q.s === "design")).slice(0, MOCK_DESIGN);
+  M = { qs: shuffle(comp.concat(design)), answers: [], start: Date.now(), end: Date.now() + MOCK_MINUTES * 60e3, done: false, student: { ...student } };
+  const n = M.qs.length;
+  $("mockArea").innerHTML = `
+    <div class="mock-bar"><div><div class="info">เวลาที่เหลือ</div><div class="mock-timer" id="mTimer">${fmt(MOCK_MINUTES * 60)}</div></div>
+      <div class="info">👤 ${esc(M.student.name)} · เลขที่ ${M.student.no} · ${esc(M.student.room)}<br><span id="mCount">ตอบแล้ว 0/${n} ข้อ</span></div>
+      <button class="btn btn-primary" id="mSubmit" style="opacity:.6">ส่งกระดาษคำตอบ</button></div>
+    <div class="navigator" id="mNav">${M.qs.map((_, i) => `<button data-nav="${i}">${i + 1}</button>`).join("")}</div>
+    <div class="mock-list">${M.qs.map((q, i) => `<div class="mock-q" id="mq-${i}">${questionHead(q, i + 1)}
+      <div class="options">${q.o.map((o, k) => `<button class="opt" data-q="${i}" data-k="${k}"><span class="letter">${L[k]}</span>${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>
+    <div style="text-align:center;margin-top:24px"><button class="btn btn-primary" id="mSubmit2">ส่งกระดาษคำตอบ</button></div>`;
+  $("mockArea").querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const qi = +b.dataset.q;
+    M.answers[qi] = +b.dataset.k;
+    $("mq-" + qi).querySelectorAll(".opt").forEach(o => o.classList.toggle("selected", o === b));
+    $("mNav").children[qi].classList.add("done");
+    updateMockCount();
+  });
+  $("mNav").querySelectorAll("[data-nav]").forEach(b => b.onclick = () => $("mq-" + b.dataset.nav).scrollIntoView({ behavior: "smooth", block: "center" }));
+  $("mSubmit").onclick = $("mSubmit2").onclick = () => trySubmit();
+  M.timer = setInterval(mockTick, 1000);
+  $("exam").scrollIntoView({ behavior: "smooth" });
+}
+function answeredCount() { return M.answers.filter(a => a != null).length; }
+function updateMockCount() {
+  const c = answeredCount(), n = M.qs.length;
+  $("mCount").textContent = `ตอบแล้ว ${c}/${n} ข้อ`;
+  $("mSubmit").style.opacity = c === n ? 1 : .6;
+}
+function mockTick() {
+  const left = Math.max(0, Math.round((M.end - Date.now()) / 1000));
+  const t = $("mTimer"); t.textContent = fmt(left); t.classList.toggle("low", left <= 300);
+  if (left === 0) { toast("⏰ หมดเวลา! ระบบส่งกระดาษคำตอบให้อัตโนมัติ"); submitMock(true); }
+}
+function trySubmit() {
+  const n = M.qs.length, missing = M.qs.map((_, i) => i).filter(i => M.answers[i] == null);
+  if (missing.length) {
+    toast(`ยังไม่ได้ตอบ ${missing.length} ข้อ (ข้อ ${missing.map(i => i + 1).join(", ")}) กรุณาตอบให้ครบก่อนส่ง`);
+    const el = $("mq-" + missing[0]); el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    return;
+  }
+  if (confirm(`ยืนยันส่งกระดาษคำตอบ? ตอบครบ ${n} ข้อแล้ว เมื่อส่งแล้วจะแก้ไขไม่ได้`)) submitMock();
+}
+function submitMock(auto) {
+  clearInterval(M.timer); M.done = true;
+  const { qs, answers } = M, n = qs.length;
+  const rec = makeRecord("mock", `Mock Exam ${LEVEL} ${n} ข้อ · ${MOCK_MINUTES} นาที (สุ่มจากคลัง)`, qs, answers, M.student, M.start, auto);
+  rec.secs = Math.min(MOCK_MINUTES * 60, rec.secs);
+  saveRecord(rec);
+  $("mockArea").innerHTML = `
+    <div class="runner" style="margin-bottom:26px"><div class="result">
+      ${slipHTML(rec)}
+      <p class="msg">${feedbackMsg(rec.score / n)}</p>
+      <div class="result-actions"><a href="#mock-review" class="btn btn-ghost">ดูเฉลยละเอียด ↓</a>
+        <button class="btn btn-primary" id="mAgain">ทำชุดใหม่ (สุ่มใหม่)</button></div></div></div>
+    <h3 id="mock-review" style="margin-bottom:12px">📋 เฉลยละเอียดทุกข้อ</h3>
+    <div class="navigator">${qs.map((q, i) => `<button class="${answers[i] === q.a ? "right" : "miss"}" data-nav="${i}">${i + 1}</button>`).join("")}</div>
+    <div class="mock-list">${qs.map((q, i) => `<div class="mock-q" id="mq-${i}">${questionHead(q, i + 1)}
+      <div class="options">${q.o.map((o, k) => {
+        const cls = k === q.a ? "correct" : k === answers[i] ? "wrong" : "";
+        return `<button class="opt ${cls}" disabled><span class="letter">${L[k]}</span>${esc(o)}</button>`;
+      }).join("")}</div>${explainHTML(q, answers[i])}
+      <p style="font-size:.82rem;color:var(--muted);margin-top:8px">ที่มา: ${q.src}</p></div>`).join("")}</div>`;
+  animateBars($("mockArea"));
+  wireSlip($("mockArea"), rec);
+  $("mockArea").querySelectorAll("[data-nav]").forEach(b => b.onclick = () => $("mq-" + b.dataset.nav).scrollIntoView({ behavior: "smooth", block: "center" }));
+  $("mAgain").onclick = () => { M = null; startMock(); };
+  $("mockArea").scrollIntoView({ behavior: "smooth" });
+}
+addEventListener("beforeunload", e => { if ((M && !M.done) || syncing.size) { e.preventDefault(); e.returnValue = ""; } });
+/* ข้อความแจ้งเรื่องข้อมูลส่วนบุคคล ให้ตรงกับการตั้งค่า RESULT_WEBHOOK จริง */
+const PRIVACY_TEXT = WEBHOOK_ON
+  ? "เมื่อทำแบบทดสอบจบ ระบบจะส่ง ชื่อ-นามสกุล เลขที่ ห้อง และคะแนน ไปบันทึกในระบบเก็บคะแนนของครู (Google Sheet ของโรงเรียน) และเก็บสำเนาไว้ในเบราว์เซอร์เครื่องนี้"
+  : "ข้อมูลผู้เรียนและคะแนนเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ ไม่ได้ส่งไปที่ใด";
+$("privacyNote").textContent = PRIVACY_TEXT + " · ต้องการส่งผลเองให้กด \"คัดลอก\" แล้ววางในแชต/อีเมล (ตารางวางลง Google Sheets หรือ Excel ได้ทันที) หรือกด \"พิมพ์\" เพื่อบันทึกเป็น PDF";
+document.querySelectorAll(".privacy-faq").forEach(el => el.textContent = PRIVACY_TEXT);
+
+mockIntro();
+renderStudent();
+renderHistory();
+
+observeReveal(document);
+$("year").textContent = "พ.ศ. " + (new Date().getFullYear() + 543);
+</script>
+</body>
+</html>

@@ -18,6 +18,7 @@
     --radius:18px; --shadow:0 10px 30px rgba(19,34,56,.08); --max:1160px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth;scroll-padding-top:80px}
   body{font-family:"Sarabun",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px}
   body.locked{overflow:hidden}
@@ -318,6 +319,10 @@
   .foot-org{color:#e2e8f0;font-size:.92rem;line-height:1.6}
   .foot-org small{display:block;color:#7dd3c7;font-family:"Prompt";font-weight:600;font-size:.78rem;letter-spacing:.3px}
   .foot-org span{white-space:nowrap}
+  .level-switch{display:inline-flex;align-items:center;gap:6px;font-family:"Prompt";font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:10px;border:2px solid var(--primary);color:var(--primary)!important;background:#fff;white-space:nowrap;transition:.2s}
+  .level-switch:hover{background:var(--primary);color:#fff!important}
+  .foot-switch{align-self:flex-start;background:transparent;border-color:#7dd3c7;color:#7dd3c7!important}
+  .foot-switch:hover{background:#7dd3c7;color:#0f1f33!important}
   .to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;border:0;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:40}
   .to-top.show{opacity:1;pointer-events:auto}
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
@@ -332,6 +337,7 @@
     body.printing{background:#fff}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
+  @media (min-width:901px) and (max-width:1180px){.nav-links{gap:14px}.nav-links a{font-size:.93rem}.nav-links .btn,.level-switch{padding:8px 12px}.logo small{display:none}}
   @media (max-width:900px){
     .sc-fields{grid-template-columns:1fr 1fr}
     .sc-fields .f-name{grid-column:1/-1}
@@ -370,6 +376,7 @@
       <li><a href="#exam">คลังข้อสอบ</a></li>
       <li><a href="#plan">แผนการอ่าน</a></li>
       <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+      <li><a href="./highschool.html" class="level-switch" title="ไปหน้าติวระดับ ม.ปลาย">🔁 ไปหน้า ม.ปลาย</a></li>
       <li><a href="#exam" class="btn btn-primary">ฝึกทำข้อสอบ</a></li>
     </ul>
   </nav>
@@ -487,7 +494,7 @@ total = <span class="n">0</span>
             <button class="btn btn-ghost btn-sm" id="hClear">🗑️ ล้างประวัติ</button>
           </div>
         </div>
-        <p class="h-note no-print">ข้อมูลผู้เรียนและคะแนนเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ ไม่ได้ส่งไปที่ใด หากต้องการส่งให้ครู ให้กด "คัดลอก" แล้ววางในแชต/อีเมล (ตารางวางลง Google Sheets หรือ Excel ได้ทันที) หรือกด "พิมพ์" เพื่อบันทึกเป็น PDF</p>
+        <p class="h-note no-print" id="privacyNote"></p>
         <div class="table-wrap" id="hTable"></div>
       </div>
     </div>
@@ -517,7 +524,7 @@ total = <span class="n">0</span>
         <h2>คำถามที่พบบ่อย</h2>
       </div>
       <div class="faq-list">
-        <div class="faq reveal"><button>เรียนฟรีจริงไหม ต้องสมัครสมาชิกหรือเปล่า?<span class="plus">+</span></button><div class="ans"><p>ฟรีจริงทั้งหมด ไม่ต้องสมัคร ไม่ต้องล็อกอิน แค่กรอกชื่อ-นามสกุล เลขที่ และห้องก่อนทำแบบทดสอบ ข้อมูลผู้เรียนและประวัติคะแนนเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น ไม่ได้ส่งไปที่ใด หากต้องการส่งผลให้ครู ใช้ปุ่ม "คัดลอกสรุปคะแนน" หรือ "พิมพ์หน้าสรุปผล"</p></div></div>
+        <div class="faq reveal"><button>เรียนฟรีจริงไหม ต้องสมัครสมาชิกหรือเปล่า?<span class="plus">+</span></button><div class="ans"><p>ฟรีจริงทั้งหมด ไม่ต้องสมัคร ไม่ต้องล็อกอิน แค่กรอกชื่อ-นามสกุล เลขที่ และห้องก่อนทำแบบทดสอบ <span class="privacy-faq"></span> และส่งผลเองได้ด้วยปุ่ม "คัดลอกสรุปคะแนน" หรือ "พิมพ์หน้าสรุปผล"</p></div></div>
         <div class="faq reveal"><button>เนื้อหาเทคโนโลยีอยู่ในข้อสอบ O-NET ส่วนไหน?<span class="plus">+</span></button><div class="ans"><p>วิทยาการคำนวณและการออกแบบและเทคโนโลยีอยู่ในสาระที่ 4 เทคโนโลยี ของกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี จึงออกสอบรวมอยู่ในวิชาวิทยาศาสตร์ ควรตรวจสอบโครงสร้างข้อสอบล่าสุดจากประกาศของ สทศ. ในปีที่สอบ</p></div></div>
         <div class="faq reveal"><button>ข้อสอบในเว็บเป็นข้อสอบจริงของ สทศ. หรือไม่?<span class="plus">+</span></button><div class="ans"><p>ไม่ใช่ ข้อสอบทุกข้อเขียนขึ้นใหม่ตามแนวและตัวชี้วัดที่เคยออกสอบในปี 2560–2567 เพื่อให้ฝึกรูปแบบโจทย์ได้ใกล้เคียงของจริง หากต้องการข้อสอบต้นฉบับ ให้ดูจากเว็บไซต์ทางการของ สทศ.</p></div></div>
         <div class="faq reveal"><button>ไม่เคยเขียนโปรแกรมมาก่อน อ่านเข้าใจไหม?<span class="plus">+</span></button><div class="ans"><p>เข้าใจได้ บทสรุปเริ่มจากพื้นฐาน และเน้นการอ่านและไล่โค้ดซึ่งเป็นสิ่งที่ข้อสอบวัดจริง ไม่จำเป็นต้องมีประสบการณ์มาก่อน</p></div></div>
@@ -532,6 +539,7 @@ total = <span class="n">0</span>
     <div class="foot-brand">
       <div class="logo"><div class="logo-mark">&lt;/&gt;</div>OpenTech ม.ต้น</div>
       <div class="foot-org"><small>จัดทำโดย</small><span>กลุ่มงานคอมพิวเตอร์</span> <span>โรงเรียนนวมินทราชินูทิศ</span> <span>สวนกุหลาบวิทยาลัย ปทุมธานี</span></div>
+      <a href="./highschool.html" class="level-switch foot-switch">🔁 ไปหน้าติว ม.ปลาย</a>
     </div>
     <p>สื่อการเรียนรู้ฟรีเพื่อการศึกษา · เนื้อหาเรียบเรียงตามตัวชี้วัดสาระเทคโนโลยี หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน (ฉบับปรับปรุง พ.ศ. 2560) · ข้อสอบเขียนขึ้นตามแนว ไม่ใช่ข้อสอบต้นฉบับของ สทศ. · <span id="year"></span></p>
   </div>
@@ -1782,6 +1790,13 @@ function submitMock(auto) {
   $("mockArea").scrollIntoView({ behavior: "smooth" });
 }
 addEventListener("beforeunload", e => { if ((M && !M.done) || syncing.size) { e.preventDefault(); e.returnValue = ""; } });
+/* ข้อความแจ้งเรื่องข้อมูลส่วนบุคคล ให้ตรงกับการตั้งค่า RESULT_WEBHOOK จริง */
+const PRIVACY_TEXT = WEBHOOK_ON
+  ? "เมื่อทำแบบทดสอบจบ ระบบจะส่ง ชื่อ-นามสกุล เลขที่ ห้อง และคะแนน ไปบันทึกในระบบเก็บคะแนนของครู (Google Sheet ของโรงเรียน) และเก็บสำเนาไว้ในเบราว์เซอร์เครื่องนี้"
+  : "ข้อมูลผู้เรียนและคะแนนเก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ ไม่ได้ส่งไปที่ใด";
+$("privacyNote").textContent = PRIVACY_TEXT + " · ต้องการส่งผลเองให้กด \"คัดลอก\" แล้ววางในแชต/อีเมล (ตารางวางลง Google Sheets หรือ Excel ได้ทันที) หรือกด \"พิมพ์\" เพื่อบันทึกเป็น PDF";
+document.querySelectorAll(".privacy-faq").forEach(el => el.textContent = PRIVACY_TEXT);
+
 mockIntro();
 renderStudent();
 renderHistory();
