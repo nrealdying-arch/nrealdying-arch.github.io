@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenTech ม.ต้น | ติว O-NET วิทยาการคำนวณ & การออกแบบและเทคโนโลยี เรียนฟรี 100%</title>
+<meta name="description" content="สื่อการเรียนรู้ฟรีสำหรับเตรียมสอบ O-NET ม.3 สาระเทคโนโลยี สรุปเนื้อหาวิทยาการคำนวณ การออกแบบและเทคโนโลยี ชุดฝึกพร้อมเฉลยละเอียด และแบบทดสอบจำลองจับเวลา">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f8fb; --surface:#fff; --ink:#132238; --muted:#566377; --line:#e1e7ef;
+    --primary:#0f766e; --primary-dark:#115e59; --primary-soft:#e6f4f2;
+    --accent:#f59e0b; --sky:#0284c7; --sky-soft:#e0f2fe;
+    --ok:#16a34a; --ok-soft:#ecfdf3; --bad:#dc2626; --bad-soft:#fef2f2;
+    --violet:#7c3aed; --violet-soft:#f3e8ff;
+    --radius:18px; --shadow:0 10px 30px rgba(19,34,56,.08); --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:"Sarabun",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px}
+  body.locked{overflow:hidden}
+  h1,h2,h3,h4,.btn,.logo,.tab,.mode-tab{font-family:"Prompt",sans-serif;line-height:1.35}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  .container{width:min(var(--max),92%);margin-inline:auto}
+  section{padding:88px 0}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 44px}
+  .eyebrow{display:inline-block;font-family:"Prompt";font-size:.85rem;font-weight:600;color:var(--primary);background:var(--primary-soft);padding:6px 14px;border-radius:99px;margin-bottom:14px}
+  .section-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:12px}
+  .section-head p{color:var(--muted)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;border:2px solid transparent;cursor:pointer;transition:.2s;font-size:1rem;background:none}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-ghost{border-color:var(--line);background:#fff}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn-sm{padding:9px 16px;font-size:.92rem;border-radius:10px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:60;background:rgba(246,248,251,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:.3s}
+  header.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(0,0,0,.04)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:10px}
+  .logo-mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--sky));display:grid;place-items:center;color:#fff;font-size:.95rem}
+  .logo small{display:block;font-family:"Sarabun";font-weight:500;font-size:.75rem;color:var(--muted);margin-top:-4px}
+  .nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+  .nav-links a{font-weight:500;color:var(--muted);transition:.2s}
+  .nav-links a:hover{color:var(--primary)}
+  .nav-links .btn{color:#fff;padding:9px 18px}
+  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+
+  /* Hero */
+  .hero{padding:64px 0 84px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:540px;height:540px;right:-150px;top:-140px;background:radial-gradient(circle,rgba(15,118,110,.16),transparent 70%);z-index:-1}
+  .hero::after{content:"";position:absolute;width:420px;height:420px;left:-160px;bottom:-170px;background:radial-gradient(circle,rgba(2,132,199,.14),transparent 70%);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:.92rem;color:var(--muted);margin-bottom:20px}
+  .badge b{color:var(--ok)}
+  .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:18px}
+  .hl{background:linear-gradient(120deg,var(--primary),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.13rem;color:var(--muted);margin-bottom:28px;max-width:570px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+  .stats{display:flex;gap:34px;flex-wrap:wrap}
+  .stat strong{display:block;font-family:"Prompt";font-size:1.8rem;color:var(--primary)}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .code-card{background:#0f1f33;color:#dbeafe;border-radius:var(--radius);padding:22px 24px;box-shadow:0 25px 50px rgba(15,31,51,.32);font-family:Consolas,"Courier New",monospace;font-size:.95rem;transform:rotate(1.2deg)}
+  .code-card .dots{display:flex;gap:6px;margin-bottom:16px}
+  .code-card .dots i{width:11px;height:11px;border-radius:50%;background:#f87171}
+  .code-card .dots i:nth-child(2){background:#fbbf24}.code-card .dots i:nth-child(3){background:#34d399}
+  .code-card pre{white-space:pre-wrap;line-height:1.8}
+  .k{color:#c4b5fd}.s{color:#86efac}.n{color:#fcd34d}.c{color:#94a3b8}
+  .float-chip{position:absolute;background:#fff;color:var(--ink);font-family:"Prompt";font-size:.85rem;font-weight:600;padding:10px 14px;border-radius:12px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+  .chip-1{left:-26px;bottom:-22px}.chip-2{right:-16px;top:-20px;animation-delay:1.5s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* Countdown */
+  .countdown-bar{background:linear-gradient(120deg,var(--primary),#0e7490 60%,var(--sky));color:#fff;padding:28px 0}
+  .countdown-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .countdown-inner h3{font-size:1.2rem}
+  .countdown-inner p{opacity:.88;font-size:.94rem}
+  .timer{display:flex;gap:12px}
+  .timer div{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:12px;min-width:72px;text-align:center;padding:8px 10px}
+  .timer strong{display:block;font-family:"Prompt";font-size:1.6rem;line-height:1.25}
+  .timer span{font-size:.8rem;opacity:.88}
+
+  /* Tabs & topic cards */
+  .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:32px;flex-wrap:wrap}
+  .tab{padding:12px 22px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--muted);transition:.2s}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .topic-panel{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .topic-panel.active{display:grid;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s;text-align:left;cursor:pointer;display:flex;flex-direction:column;width:100%}
+  .card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--primary);outline:none}
+  .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px;background:var(--primary-soft)}
+  .card.design .icon{background:#fff4dc}
+  .card h3{font-size:1.12rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.96rem;flex:1}
+  .card .keys{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+  .card .keys span{font-size:.78rem;background:var(--bg);border:1px solid var(--line);padding:2px 10px;border-radius:99px;color:var(--muted)}
+  .card .more{font-family:"Prompt";font-weight:600;color:var(--primary);font-size:.95rem}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.55);animation:fadeIn .25s}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal-box{position:relative;background:#fff;border-radius:22px;width:min(880px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.25);animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+  .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 28px;border-bottom:1px solid var(--line)}
+  .m-cat{font-family:"Prompt";font-size:.8rem;font-weight:600;color:var(--primary)}
+  .modal-head h3{font-size:1.4rem}
+  .m-close{border:0;background:var(--bg);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;flex:0 0 40px}
+  .m-close:hover{background:var(--line)}
+  .modal-body{padding:24px 28px;overflow-y:auto}
+  .modal-foot{display:flex;justify-content:space-between;gap:10px;padding:16px 28px;border-top:1px solid var(--line);flex-wrap:wrap}
+
+  /* Document content */
+  .doc h4{font-size:1.12rem;margin:26px 0 10px;color:var(--primary-dark)}
+  .doc h4:first-child{margin-top:0}
+  .doc p{margin-bottom:10px}
+  .doc ul,.doc ol{padding-left:22px;margin-bottom:12px}
+  .doc li{margin-bottom:4px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:.95rem}
+  .doc th,.doc td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  .doc th{background:var(--bg);font-family:"Prompt";font-weight:600}
+  .table-wrap{overflow-x:auto}
+  .codeblock{background:#0f1f33;color:#dbeafe;font-family:Consolas,"Courier New",monospace;padding:16px 18px;border-radius:12px;margin:8px 0 16px;white-space:pre;overflow-x:auto;font-size:.92rem;line-height:1.7}
+  code{font-family:Consolas,monospace;background:var(--bg);border:1px solid var(--line);padding:0 6px;border-radius:6px;font-size:.92em}
+  .tip{background:var(--sky-soft);border-left:4px solid var(--sky);padding:12px 16px;border-radius:10px;margin:14px 0}
+  .warn{background:#fff7e6;border-left:4px solid var(--accent);padding:12px 16px;border-radius:10px;margin:14px 0}
+  .diagram{display:block;width:100%;max-width:420px;margin:10px auto 18px}
+  .diagram text{font-family:"Sarabun",sans-serif;font-size:14px;fill:var(--ink)}
+  .sysflow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:10px 0 6px}
+  .sysflow div{flex:1;min-width:150px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-size:.93rem}
+  .sysflow b{display:block;font-family:"Prompt";color:var(--primary-dark)}
+  .sysflow .arr{flex:0 0 auto;min-width:0;border:0;background:none;align-self:center;font-size:1.4rem;padding:0}
+  .feedback-bar{border:2px dashed var(--accent);border-radius:12px;padding:8px 12px;text-align:center;font-size:.93rem;margin-bottom:14px}
+  .steps{list-style:none;padding:0!important;counter-reset:st;display:grid;gap:10px}
+  .steps li{counter-increment:st;display:flex;gap:14px;background:var(--bg);border-radius:12px;padding:12px 14px;margin:0}
+  .steps li::before{content:counter(st);flex:0 0 34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-family:"Prompt";font-weight:700}
+  .steps b{font-family:"Prompt";font-weight:600}
+
+  /* Exam section */
+  .exam{background:#fff}
+  .notice{max-width:860px;margin:-14px auto 30px;background:#fff7e6;border:1px solid #fde3b0;border-radius:12px;padding:12px 18px;font-size:.93rem;color:#7a4b00;text-align:center}
+  .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:0 auto 34px}
+  .mode-tab{border:2px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;cursor:pointer;text-align:left;transition:.2s}
+  .mode-tab small{display:block;font-family:"Sarabun";color:var(--muted);font-weight:400;font-size:.9rem;margin-top:4px}
+  .mode-tab .mt-title{font-weight:600;font-size:1.05rem}
+  .mode-tab.active{border-color:var(--primary);background:var(--primary-soft)}
+  .mode-panel{display:none}
+  .mode-panel.active{display:block;animation:fade .35s}
+  .set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .set-card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--bg);display:flex;flex-direction:column}
+  .set-card .tag{font-family:"Prompt";font-size:.8rem;font-weight:600;color:var(--sky)}
+  .set-card h3{font-size:1.25rem;margin:2px 0 6px}
+  .set-card p{color:var(--muted);font-size:.95rem;flex:1}
+  .set-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin:14px 0}
+  .set-meta span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+  .set-meta .best{color:var(--ok);border-color:#bbf7d0}
+
+  .runner{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .runner-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 24px;border-bottom:1px solid var(--line);font-family:"Prompt";font-size:.95rem;flex-wrap:wrap}
+  .runner-top .muted{color:var(--muted)}
+  .progress{height:6px;background:var(--line)}
+  .progress div{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--sky));transition:width .4s}
+  .q-body{padding:28px 24px}
+  .q-tag{display:inline-block;font-size:.8rem;font-family:"Prompt";font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:10px}
+  .q-tag.comp{background:var(--primary-soft);color:var(--primary-dark)}
+  .q-tag.design{background:#fff4dc;color:#92400e}
+  .q-text{font-family:"Prompt";font-size:1.12rem;font-weight:500;margin-bottom:16px}
+  .q-code{background:#0f1f33;color:#dbeafe;font-family:Consolas,monospace;padding:14px 18px;border-radius:12px;margin-bottom:16px;white-space:pre;overflow-x:auto;font-size:.95rem;line-height:1.7}
+  .options{display:grid;gap:10px}
+  .opt{text-align:left;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:.15s;display:flex;gap:12px;align-items:center}
+  .opt:hover:not(:disabled){border-color:var(--primary);background:#f7fcfb}
+  .opt .letter{flex:0 0 30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-family:"Prompt";font-weight:600}
+  .opt.selected{border-color:var(--sky);background:var(--sky-soft)}
+  .opt.selected .letter{background:var(--sky);color:#fff}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.correct .letter{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .letter{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:18px;padding:16px 18px;border-radius:14px;background:#f8fafc;border:1px solid var(--line);font-size:.96rem;animation:fade .3s}
+  .ex-verdict{font-family:"Prompt";font-weight:600;margin-bottom:6px}
+  .ex-verdict.ok{color:var(--ok)}.ex-verdict.bad{color:var(--bad)}
+  .ex-why{background:var(--ok-soft);border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin:8px 0 10px}
+  .ex-list{list-style:none;display:grid;gap:6px}
+  .ex-list li{background:#fff;border-left:4px solid #fca5a5;padding:8px 12px;border-radius:8px}
+  .ex-list b{font-family:"Prompt";font-weight:600}
+  .runner-foot{display:flex;justify-content:space-between;gap:10px;padding:0 24px 24px}
+  .result{text-align:center;padding:40px 24px}
+  .result .score{font-family:"Prompt";font-size:3rem;font-weight:700;color:var(--primary)}
+  .result .msg{color:var(--muted);margin:6px 0 22px}
+  .subj-bars{max-width:520px;margin:0 auto 26px;text-align:left;display:grid;gap:14px}
+  .bar-row .bar-label{display:flex;justify-content:space-between;font-family:"Prompt";font-size:.93rem;margin-bottom:4px}
+  .bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar div{height:100%;border-radius:99px;background:var(--primary);transition:width .8s}
+  .bar.design div{background:var(--accent)}
+  .result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* Mock */
+  .mock-intro{max-width:760px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:32px}
+  .mock-intro h3{font-size:1.35rem;margin-bottom:8px}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .rules div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+  .rules strong{display:block;font-family:"Prompt";font-size:1.5rem;color:var(--primary)}
+  .rules span{font-size:.88rem;color:var(--muted)}
+  .mock-intro ul{padding-left:20px;color:var(--muted);margin-bottom:22px}
+  .mock-bar{position:sticky;top:72px;z-index:30;background:#0f1f33;color:#fff;border-radius:16px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;box-shadow:var(--shadow)}
+  .mock-timer{font-family:"Prompt";font-size:1.5rem;font-weight:700;letter-spacing:1px}
+  .mock-timer.low{color:#fca5a5;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.55}}
+  .mock-bar .info{font-size:.92rem;opacity:.85}
+  .navigator{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+  .navigator button{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;font-family:"Prompt";font-weight:600;font-size:.9rem}
+  .navigator button.done{background:var(--sky);border-color:var(--sky);color:#fff}
+  .navigator button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+  .navigator button.miss{background:var(--bad);border-color:var(--bad);color:#fff}
+  .mock-list{display:grid;gap:18px}
+  .mock-q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .mock-q.flash{animation:flash 1.2s}
+  @keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px rgba(220,38,38,.35)}}
+  .mock-q .qn{font-family:"Prompt";font-weight:700;color:var(--muted);margin-right:6px}
+  .your{font-size:.92rem;margin-top:12px;font-family:"Prompt"}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:120;font-size:.95rem;max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* Plan / FAQ */
+  .timeline{max-width:820px;margin:0 auto;position:relative}
+  .timeline::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .tl-item{display:flex;gap:22px;margin-bottom:22px;position:relative}
+  .tl-dot{flex:0 0 48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--primary);display:grid;place-items:center;font-family:"Prompt";font-weight:700;color:var(--primary);z-index:1}
+  .tl-content{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;flex:1}
+  .tl-content small{color:var(--primary);font-family:"Prompt";font-weight:600}
+  .tl-content p{color:var(--muted);font-size:.95rem}
+  .faq-list{max-width:780px;margin:0 auto}
+  .faq{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .faq button{width:100%;text-align:left;background:none;border:0;font:600 1.02rem "Prompt";padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq .plus{transition:.3s;font-size:1.4rem;color:var(--primary)}
+  .faq.open .plus{transform:rotate(45deg)}
+  .faq .ans{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted)}
+  .faq .ans p{padding:0 22px 18px}
+
+  footer{background:#0f1f33;color:#a9b6c8;padding:40px 0;font-size:.92rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer .logo{color:#fff;font-size:1.1rem}
+  footer p{max-width:620px}
+  .to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;border:0;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+  .to-top.show{opacity:1;pointer-events:auto}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .code-card{transform:none;margin:20px 10px 0}
+    .menu-toggle{display:block}
+    .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#fff;padding:20px;gap:16px;border-bottom:1px solid var(--line);display:none}
+    .nav-links.open{display:flex}
+    section{padding:64px 0}
+    .mode-tabs{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .timer div{min-width:58px}.timer strong{font-size:1.3rem}
+    .chip-1{left:0}.chip-2{right:0}
+    .modal{padding:0}.modal-box{border-radius:0;max-height:100vh;height:100%}
+    .modal-head,.modal-body,.modal-foot{padding-left:18px;padding-right:18px}
+    .q-body{padding:22px 16px}.runner-foot{padding:0 16px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav class="container nav">
+    <a href="#top" class="logo"><div class="logo-mark">&lt;/&gt;</div><div>OpenTech ม.ต้น<small>คลังติว O-NET สาระเทคโนโลยี · เรียนฟรี</small></div></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#lessons">สรุปเนื้อหา</a></li>
+      <li><a href="#exam">คลังข้อสอบ</a></li>
+      <li><a href="#plan">แผนการอ่าน</a></li>
+      <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+      <li><a href="#exam" class="btn btn-primary">ฝึกทำข้อสอบ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="badge">🎓 <b>เรียนฟรี 100%</b> ไม่ต้องสมัคร ไม่มีค่าใช้จ่าย</div>
+        <h1>ติว O-NET ม.3 ฟรี<br><span class="hl">วิทยาการคำนวณ<br>& การออกแบบและเทคโนโลยี</span></h1>
+        <p class="lead">สรุปเนื้อหาครบทุกเรื่องตามตัวชี้วัด อ่านได้ทันทีบนหน้าเว็บ พร้อมชุดฝึกที่มีเฉลยละเอียดทุกตัวเลือก และแบบทดสอบจำลองสนามสอบจริงแบบจับเวลา</p>
+        <div class="hero-cta">
+          <a href="#lessons" class="btn btn-primary">📖 เริ่มอ่านเนื้อหา</a>
+          <a href="#exam" class="btn btn-ghost">✍️ ฝึกทำข้อสอบ</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>100%</strong><span>ฟรีทุกบท</span></div>
+          <div class="stat"><strong id="statTopics" data-count="0">0</strong><span>บทสรุปเนื้อหา</span></div>
+          <div class="stat"><strong id="statQs" data-count="0">0</strong><span>ข้อสอบพร้อมเฉลย</span></div>
+          <div class="stat"><strong id="statSets" data-count="0">0</strong><span>ชุดฝึก + Mock Exam</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="position:relative">
+        <div class="code-card">
+          <div class="dots"><i></i><i></i><i></i></div>
+<pre><span class="c"># หาผลรวมคะแนนที่ผ่านเกณฑ์</span>
+scores = [<span class="n">45</span>, <span class="n">72</span>, <span class="n">88</span>, <span class="n">51</span>]
+total = <span class="n">0</span>
+<span class="k">for</span> s <span class="k">in</span> scores:
+    <span class="k">if</span> s >= <span class="n">50</span>:
+        total += s
+<span class="k">print</span>(<span class="s">"รวม ="</span>, total)
+<span class="c"># ผลลัพธ์: รวม = 211</span></pre>
+        </div>
+        <div class="float-chip chip-1">✅ เฉลยละเอียดทุกตัวเลือก</div>
+        <div class="float-chip chip-2">⏱️ Mock Exam จับเวลา</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-bar">
+    <div class="container countdown-inner">
+      <div>
+        <h3>⏰ นับถอยหลังสู่วันสอบ O-NET ม.3</h3>
+        <p id="examLabel"></p>
+      </div>
+      <div class="timer" id="timer">
+        <div><strong id="d">--</strong><span>วัน</span></div>
+        <div><strong id="h">--</strong><span>ชั่วโมง</span></div>
+        <div><strong id="m">--</strong><span>นาที</span></div>
+        <div><strong id="s">--</strong><span>วินาที</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSONS -->
+  <section id="lessons">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">อ่านฟรีบนหน้าเว็บ</span>
+        <h2>สรุปเนื้อหาครบทุกเรื่อง</h2>
+        <p>เลือกหมวด แล้วคลิกหัวข้อที่ต้องการเพื่อเปิดอ่านสรุป พร้อมตัวอย่างโค้ด ผังงาน แผนภาพ และเทคนิคทำข้อสอบ</p>
+      </div>
+      <div class="tabs reveal" role="tablist">
+        <button class="tab active" data-tab="panel-comp" role="tab">💻 วิทยาการคำนวณ</button>
+        <button class="tab" data-tab="panel-design" role="tab">🛠️ การออกแบบและเทคโนโลยี</button>
+      </div>
+      <div class="topic-panel active" id="panel-comp"></div>
+      <div class="topic-panel" id="panel-design"></div>
+    </div>
+  </section>
+
+  <!-- EXAM BANK -->
+  <section id="exam" class="exam">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">คลังข้อสอบ</span>
+        <h2>ฝึกทำข้อสอบแนว O-NET ม.3</h2>
+        <p>เลือกได้ 2 โหมด ฝึกทีละข้อพร้อมเฉลยทันที หรือจำลองสนามสอบจริงแบบจับเวลา</p>
+      </div>
+      <p class="notice reveal">📌 ข้อสอบทุกข้อในคลังนี้<b>เขียนขึ้นใหม่</b>ตามแนวและตัวชี้วัดที่ออกสอบ O-NET ม.3 ปี 2560–2567 เพื่อใช้ฝึกฝน ไม่ใช่ข้อสอบต้นฉบับของ สทศ.</p>
+
+      <div class="mode-tabs reveal">
+        <button class="mode-tab active" data-mode="practice"><span class="mt-title">📘 โหมดที่ 1: ชุดฝึกทำข้อสอบ (พร้อมเฉลยละเอียด)</span><small>ตอบแล้วเห็นเฉลยทันที อธิบายว่าทำไมข้อนี้ถูกและข้ออื่นผิด</small></button>
+        <button class="mode-tab" data-mode="mock"><span class="mt-title">⏱️ โหมดที่ 2: แบบทดสอบจำลองสนามสอบจริง (Mock Exam)</span><small>จับเวลาถอยหลัง ไม่เฉลยระหว่างทำ สรุปคะแนนรายวิชาหลังส่ง</small></button>
+      </div>
+
+      <div class="mode-panel active" id="mode-practice">
+        <div id="setList" class="set-grid"></div>
+        <div id="practiceRunner" hidden></div>
+      </div>
+
+      <div class="mode-panel" id="mode-mock">
+        <div id="mockArea"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">แผนการอ่านด้วยตัวเอง</span>
+        <h2>อ่านจบใน 4 สัปดาห์ วันละ 30–45 นาที</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal"><div class="tl-dot">1</div><div class="tl-content"><small>สัปดาห์ที่ 1</small><h4>แนวคิดเชิงคำนวณ · อัลกอริทึมและผังงาน · Python พื้นฐาน</h4><p>อ่านสรุป 3 บทแรก ฝึกเขียนผังงานจากปัญหาในชีวิตประจำวัน และลองรันโค้ดตัวอย่าง</p></div></div>
+        <div class="tl-item reveal"><div class="tl-dot">2</div><div class="tl-content"><small>สัปดาห์ที่ 2</small><h4>เงื่อนไขและการวนซ้ำ · ข้อมูลและเลขฐานสอง · ความปลอดภัย</h4><p>ฝึกไล่โค้ดด้วยตารางติดตามค่าตัวแปร แล้วทำชุดฝึกที่ 1</p></div></div>
+        <div class="tl-item reveal"><div class="tl-dot">3</div><div class="tl-content"><small>สัปดาห์ที่ 3</small><h4>ระบบทางเทคโนโลยี · กระบวนการออกแบบฯ · วัสดุ กลไก ไฟฟ้า</h4><p>จำ 6 ขั้นตอนการออกแบบเชิงวิศวกรรม ฝึกคำนวณคาน เฟือง และกฎของโอห์ม แล้วทำชุดฝึกที่ 2</p></div></div>
+        <div class="tl-item reveal"><div class="tl-dot">4</div><div class="tl-content"><small>สัปดาห์ที่ 4</small><h4>ตะลุยโจทย์ + Mock Exam</h4><p>ทำชุดฝึกที่ 3 แล้วทำ Mock Exam อย่างน้อย 2 รอบ ทบทวนบทที่ได้คะแนนต่ำ</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>คำถามที่พบบ่อย</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq reveal"><button>เรียนฟรีจริงไหม ต้องสมัครสมาชิกหรือเปล่า?<span class="plus">+</span></button><div class="ans"><p>ฟรีจริงทั้งหมด ไม่ต้องสมัคร ไม่ต้องล็อกอิน เปิดอ่านและทำข้อสอบได้ทันที คะแนนสูงสุดของชุดฝึกจะบันทึกไว้ในเบราว์เซอร์ของคุณเท่านั้น</p></div></div>
+        <div class="faq reveal"><button>เนื้อหาเทคโนโลยีอยู่ในข้อสอบ O-NET ส่วนไหน?<span class="plus">+</span></button><div class="ans"><p>วิทยาการคำนวณและการออกแบบและเทคโนโลยีอยู่ในสาระที่ 4 เทคโนโลยี ของกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี จึงออกสอบรวมอยู่ในวิชาวิทยาศาสตร์ ควรตรวจสอบโครงสร้างข้อสอบล่าสุดจากประกาศของ สทศ. ในปีที่สอบ</p></div></div>
+        <div class="faq reveal"><button>ข้อสอบในเว็บเป็นข้อสอบจริงของ สทศ. หรือไม่?<span class="plus">+</span></button><div class="ans"><p>ไม่ใช่ ข้อสอบทุกข้อเขียนขึ้นใหม่ตามแนวและตัวชี้วัดที่เคยออกสอบในปี 2560–2567 เพื่อให้ฝึกรูปแบบโจทย์ได้ใกล้เคียงของจริง หากต้องการข้อสอบต้นฉบับ ให้ดูจากเว็บไซต์ทางการของ สทศ.</p></div></div>
+        <div class="faq reveal"><button>ไม่เคยเขียนโปรแกรมมาก่อน อ่านเข้าใจไหม?<span class="plus">+</span></button><div class="ans"><p>เข้าใจได้ บทสรุปเริ่มจากพื้นฐาน และเน้นการอ่านและไล่โค้ดซึ่งเป็นสิ่งที่ข้อสอบวัดจริง ไม่จำเป็นต้องมีประสบการณ์มาก่อน</p></div></div>
+        <div class="faq reveal"><button>Mock Exam สุ่มข้อสอบอย่างไร?<span class="plus">+</span></button><div class="ans"><p>ระบบสุ่มข้อสอบจากคลังทั้งหมด โดยแบ่งเป็นวิทยาการคำนวณ 12 ข้อ และการออกแบบและเทคโนโลยี 8 ข้อ ทุกครั้งที่เริ่มทำจะได้ชุดข้อสอบใหม่</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <div class="logo"><div class="logo-mark">&lt;/&gt;</div>OpenTech ม.ต้น</div>
+    <p>สื่อการเรียนรู้ฟรีเพื่อการศึกษา · เนื้อหาเรียบเรียงตามตัวชี้วัดสาระเทคโนโลยี หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน (ฉบับปรับปรุง พ.ศ. 2560) · ข้อสอบเขียนขึ้นตามแนว ไม่ใช่ข้อสอบต้นฉบับของ สทศ. · <span id="year"></span></p>
+  </div>
+</footer>
+
+<!-- Lesson modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-head">
+      <div><span class="m-cat" id="mCat"></span><h3 id="mTitle"></h3></div>
+      <button class="m-close" data-close aria-label="ปิด">✕</button>
+    </div>
+    <div class="modal-body doc" id="mBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-sm" id="mPrev">← เรื่องก่อนหน้า</button>
+      <a href="#exam" class="btn btn-primary btn-sm" id="mPractice">✍️ ไปฝึกทำข้อสอบ</a>
+      <button class="btn btn-ghost btn-sm" id="mNext">เรื่องถัดไป →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="to-top" id="toTop" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<script>
+/* ===== ตั้งค่า: วันสอบ O-NET ม.3 (โปรดตรวจสอบกับประกาศ สทศ. แล้วแก้ไขที่นี่) ===== */
+const EXAM_DATE = new Date("2027-02-06T09:00:00+07:00");
+const MOCK_COMP = 12, MOCK_DESIGN = 8, MOCK_MINUTES = 30;
+
+const SUBJ = { comp: "วิทยาการคำนวณ", design: "การออกแบบและเทคโนโลยี" };
+const L = "กขคง";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* =====================================================================
+   สรุปเนื้อหา (TOPICS)
+   ===================================================================== */
+const TOPICS = [
+{ cat: "comp", icon: "🧩", title: "แนวคิดเชิงคำนวณ (Computational Thinking)",
+  desc: "กระบวนการคิดแก้ปัญหาอย่างเป็นระบบ 4 องค์ประกอบ ออกสอบทุกปี",
+  keys: ["แยกย่อยปัญหา", "หารูปแบบ", "นามธรรม", "อัลกอริทึม"],
+  html: `
+<h4>แนวคิดเชิงคำนวณคืออะไร</h4>
+<p>เป็นกระบวนการคิดแก้ปัญหาอย่างเป็นขั้นตอน เพื่อให้ได้วิธีแก้ปัญหาที่ชัดเจน นำไปใช้ได้ทั้งกับคนและคอมพิวเตอร์ ประกอบด้วย 4 องค์ประกอบ</p>
+<div class="table-wrap"><table>
+<tr><th>องค์ประกอบ</th><th>ความหมาย</th><th>ตัวอย่าง: จัดทัศนศึกษา</th></tr>
+<tr><td><b>1. การแยกย่อยปัญหา</b><br>(Decomposition)</td><td>แบ่งปัญหาใหญ่เป็นปัญหาย่อยที่แก้ได้ง่ายขึ้น</td><td>แบ่งงานเป็น ฝ่ายรถ ฝ่ายอาหาร ฝ่ายสถานที่ ฝ่ายงบประมาณ</td></tr>
+<tr><td><b>2. การหารูปแบบ</b><br>(Pattern Recognition)</td><td>หาความเหมือน ความซ้ำ หรือแนวโน้ม เพื่อใช้แก้ปัญหาที่คล้ายกัน</td><td>สังเกตว่าทุกปีนักเรียนลงชื่อไปราว 80% จึงจองรถตามสัดส่วนเดิม</td></tr>
+<tr><td><b>3. การคิดเชิงนามธรรม</b><br>(Abstraction)</td><td>เลือกเฉพาะข้อมูลสำคัญ ตัดรายละเอียดที่ไม่จำเป็นออก</td><td>จองรถสนใจแค่ "จำนวนคน" ไม่ต้องสนใจสีเสื้อหรือส่วนสูงของนักเรียน</td></tr>
+<tr><td><b>4. การออกแบบอัลกอริทึม</b><br>(Algorithm Design)</td><td>เขียนขั้นตอนแก้ปัญหาเป็นลำดับที่ชัดเจน</td><td>1) รับรายชื่อ 2) นับจำนวน 3) หารด้วยที่นั่งต่อคัน 4) ปัดเศษขึ้น = จำนวนรถ</td></tr>
+</table></div>
+<div class="tip">💡 <b>เทคนิคจำ:</b> "<b>แยก–หา–ตัด–เขียน</b>" แยกปัญหา → หารูปแบบ → ตัดสิ่งไม่จำเป็น → เขียนขั้นตอน</div>
+<h4>จุดที่ข้อสอบชอบหลอก</h4>
+<ul>
+<li>"สังเกตสิ่งที่เกิดซ้ำ / มีลักษณะร่วมกัน" → <b>การหารูปแบบ</b></li>
+<li>"ไม่สนใจรายละเอียด / เลือกเฉพาะที่สำคัญ / แผนที่ย่อ" → <b>การคิดเชิงนามธรรม</b></li>
+<li>"แบ่งงาน / แบ่งเป็นส่วน ๆ" → <b>การแยกย่อยปัญหา</b></li>
+<li>"เรียงลำดับขั้นตอน" → <b>การออกแบบอัลกอริทึม</b></li>
+</ul>` },
+
+{ cat: "comp", icon: "🔀", title: "อัลกอริทึมและผังงาน (Flowchart)",
+  desc: "วิธีเขียนขั้นตอน สัญลักษณ์ผังงาน และโครงสร้าง 3 แบบ",
+  keys: ["สัญลักษณ์ผังงาน", "ลำดับ", "ทางเลือก", "วนซ้ำ"],
+  html: `
+<h4>อัลกอริทึม (Algorithm)</h4>
+<p>ขั้นตอนวิธีแก้ปัญหาที่ <b>ชัดเจน ไม่กำกวม เรียงลำดับ และมีจุดสิ้นสุด</b> เขียนได้ 3 แบบ คือ ข้อความ (บรรยาย), รหัสลำลอง (Pseudocode) และผังงาน (Flowchart)</p>
+<h4>สัญลักษณ์ผังงานที่ต้องรู้</h4>
+<div class="table-wrap"><table>
+<tr><th>รูปร่าง</th><th>ชื่อ / ความหมาย</th></tr>
+<tr><td><svg width="70" height="30"><rect x="2" y="4" width="66" height="22" rx="11" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/></svg></td><td><b>วงรี / สี่เหลี่ยมมุมมน</b> — จุดเริ่มต้น และจุดสิ้นสุด</td></tr>
+<tr><td><svg width="70" height="30"><polygon points="14,4 68,4 56,26 2,26" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/></svg></td><td><b>สี่เหลี่ยมด้านขนาน</b> — รับข้อมูลเข้า หรือแสดงผลข้อมูล</td></tr>
+<tr><td><svg width="70" height="30"><rect x="2" y="4" width="66" height="22" fill="#fff4dc" stroke="#d97706" stroke-width="2"/></svg></td><td><b>สี่เหลี่ยมผืนผ้า</b> — การประมวลผล / คำนวณ / กำหนดค่า</td></tr>
+<tr><td><svg width="70" height="34"><polygon points="35,2 68,17 35,32 2,17" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/></svg></td><td><b>สี่เหลี่ยมขนมเปียกปูน</b> — การตัดสินใจ (มีทางออก ใช่ / ไม่ใช่)</td></tr>
+<tr><td>→</td><td><b>ลูกศร</b> — ทิศทางการทำงาน</td></tr>
+</table></div>
+<h4>ตัวอย่างผังงาน: ตรวจว่าสอบผ่านหรือไม่</h4>
+<svg class="diagram" viewBox="0 0 360 425" role="img" aria-label="ผังงานตรวจสอบคะแนนผ่านเกณฑ์">
+<defs><marker id="arrF" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#566377"/></marker></defs>
+<g stroke="#566377" stroke-width="2" fill="none">
+<line x1="180" y1="48" x2="180" y2="68" marker-end="url(#arrF)"/>
+<line x1="180" y1="110" x2="180" y2="148" marker-end="url(#arrF)"/>
+<polyline points="100,195 75,195 75,288" marker-end="url(#arrF)"/>
+<polyline points="260,195 285,195 285,288" marker-end="url(#arrF)"/>
+<polyline points="75,330 75,355 180,355"/>
+<polyline points="285,330 285,355 180,355"/>
+<line x1="180" y1="355" x2="180" y2="375" marker-end="url(#arrF)"/>
+</g>
+<ellipse cx="180" cy="30" rx="52" ry="18" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/><text x="180" y="35" text-anchor="middle">เริ่ม</text>
+<polygon points="110,70 272,70 250,110 88,110" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="180" y="95" text-anchor="middle">รับค่า score</text>
+<polygon points="180,150 260,195 180,240 100,195" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="180" y="200" text-anchor="middle">score ≥ 50 ?</text>
+<text x="80" y="185">ใช่</text><text x="262" y="185">ไม่ใช่</text>
+<polygon points="30,290 140,290 120,330 10,330" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="75" y="315" text-anchor="middle">แสดง "ผ่าน"</text>
+<polygon points="240,290 350,290 330,330 220,330" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="285" y="315" text-anchor="middle">แสดง "ไม่ผ่าน"</text>
+<ellipse cx="180" cy="395" rx="52" ry="18" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/><text x="180" y="400" text-anchor="middle">จบ</text>
+</svg>
+<h4>โครงสร้างการทำงาน 3 แบบ</h4>
+<ul>
+<li><b>แบบลำดับ (Sequence)</b> — ทำทีละขั้นจากบนลงล่าง</li>
+<li><b>แบบทางเลือก (Selection)</b> — มีการตัดสินใจ เช่น ถ้า...แล้ว... (<code>if</code>)</li>
+<li><b>แบบวนซ้ำ (Iteration / Loop)</b> — ทำซ้ำจนกว่าเงื่อนไขจะเป็นเท็จ (<code>for</code>, <code>while</code>)</li>
+</ul>
+<h4>รหัสลำลองของผังงานข้างบน</h4>
+<div class="codeblock">เริ่มต้น
+  รับค่า score
+  ถ้า score ≥ 50 แล้ว
+      แสดง "ผ่าน"
+  มิฉะนั้น
+      แสดง "ไม่ผ่าน"
+จบ</div>
+<div class="tip">💡 โจทย์ไล่ผังงาน ให้จดค่าตัวแปรทุกครั้งที่ผ่านกล่องสี่เหลี่ยมผืนผ้า และดูให้ดีว่าลูกศรวนกลับไปที่ใด</div>` },
+
+{ cat: "comp", icon: "🐍", title: "ภาษา Python เบื้องต้น",
+  desc: "ตัวแปร ชนิดข้อมูล ตัวดำเนินการ การรับและแสดงผล ลิสต์",
+  keys: ["ตัวแปร", "// และ %", "input()", "list"],
+  html: `
+<h4>ตัวแปรและชนิดข้อมูล</h4>
+<div class="table-wrap"><table>
+<tr><th>ชนิด</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr>
+<tr><td><code>int</code></td><td>จำนวนเต็ม</td><td><code>age = 15</code></td></tr>
+<tr><td><code>float</code></td><td>ทศนิยม</td><td><code>gpa = 3.75</code></td></tr>
+<tr><td><code>str</code></td><td>ข้อความ (อยู่ในเครื่องหมายคำพูด)</td><td><code>name = "ใจดี"</code></td></tr>
+<tr><td><code>bool</code></td><td>ค่าความจริง</td><td><code>passed = True</code></td></tr>
+<tr><td><code>list</code></td><td>รายการข้อมูล ตำแหน่งเริ่มที่ 0</td><td><code>a = [10, 20, 30]</code> → <code>a[0]</code> = 10</td></tr>
+</table></div>
+<h4>ตัวดำเนินการทางคณิตศาสตร์ (ออกสอบบ่อย!)</h4>
+<div class="table-wrap"><table>
+<tr><th>เครื่องหมาย</th><th>ความหมาย</th><th>ตัวอย่าง</th><th>ผลลัพธ์</th></tr>
+<tr><td><code>+ - *</code></td><td>บวก ลบ คูณ</td><td><code>4 * 3</code></td><td>12</td></tr>
+<tr><td><code>/</code></td><td>หาร (ได้ทศนิยม)</td><td><code>7 / 2</code></td><td>3.5</td></tr>
+<tr><td><code>//</code></td><td>หารเอาส่วน (ปัดเศษทิ้ง)</td><td><code>7 // 2</code></td><td>3</td></tr>
+<tr><td><code>%</code></td><td>หารเอาเศษ (Modulo)</td><td><code>7 % 2</code></td><td>1</td></tr>
+<tr><td><code>**</code></td><td>ยกกำลัง</td><td><code>2 ** 3</code></td><td>8</td></tr>
+</table></div>
+<p><b>ตัวดำเนินการเปรียบเทียบ:</b> <code>==</code> (เท่ากับ) <code>!=</code> (ไม่เท่ากับ) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> ให้ผลเป็น True / False<br>
+<b>ตัวดำเนินการตรรกะ:</b> <code>and</code> (จริงทั้งคู่จึงจริง) <code>or</code> (จริงอย่างน้อยหนึ่งก็จริง) <code>not</code> (กลับค่า)</p>
+<h4>ตัวอย่างโปรแกรม: คำนวณพื้นที่สี่เหลี่ยม</h4>
+<div class="codeblock">width = int(input("กว้าง: "))     # input() ได้ค่าเป็นข้อความ ต้องแปลงด้วย int()
+height = int(input("ยาว: "))
+area = width * height
+print("พื้นที่ =", area)
+
+# ถ้ากรอก 5 และ 3  →  พื้นที่ = 15</div>
+<h4>ข้อผิดพลาดที่พบบ่อย</h4>
+<ul>
+<li><code>=</code> คือ <b>กำหนดค่า</b> ส่วน <code>==</code> คือ <b>เปรียบเทียบ</b></li>
+<li>Python ใช้ <b>การย่อหน้า (Indentation)</b> แบ่งบล็อกคำสั่ง ย่อหน้าผิดจะเกิด Error</li>
+<li><code>"5" + "3"</code> ได้ <code>"53"</code> (ต่อข้อความ) แต่ <code>5 + 3</code> ได้ <code>8</code></li>
+<li><code>"Hi" * 3</code> ได้ <code>"HiHiHi"</code></li>
+</ul>
+<div class="tip">💡 ลำดับการคำนวณ: วงเล็บ → <code>**</code> → <code>* / // %</code> → <code>+ -</code> เช่น <code>2 + 3 * 4</code> = 14 ไม่ใช่ 20</div>` },
+
+{ cat: "comp", icon: "🔁", title: "คำสั่งเงื่อนไขและการวนซ้ำ",
+  desc: "if–elif–else, for กับ range(), while และการไล่โค้ดด้วยตาราง",
+  keys: ["if-elif-else", "range()", "while", "ตารางไล่โค้ด"],
+  html: `
+<h4>คำสั่งเงื่อนไข if – elif – else</h4>
+<div class="codeblock">score = 72
+if score >= 80:
+    print("เกรด 4")
+elif score >= 70:
+    print("เกรด 3")
+elif score >= 60:
+    print("เกรด 2")
+else:
+    print("ต้องปรับปรุง")
+
+# ผลลัพธ์: เกรด 3   (ตรวจจากบนลงล่าง เจอเงื่อนไขจริงข้อแรกแล้วหยุด)</div>
+<h4>การวนซ้ำด้วย for และ range()</h4>
+<p><code>range(เริ่ม, หยุด, เพิ่มทีละ)</code> — <b>ไม่รวมค่าหยุด</b> เสมอ</p>
+<div class="table-wrap"><table>
+<tr><th>คำสั่ง</th><th>ค่าที่ได้</th></tr>
+<tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td></tr>
+<tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td></tr>
+<tr><td><code>range(2, 11, 2)</code></td><td>2, 4, 6, 8, 10</td></tr>
+<tr><td><code>range(10, 0, -3)</code></td><td>10, 7, 4, 1</td></tr>
+</table></div>
+<h4>การวนซ้ำด้วย while + ตารางไล่โค้ด</h4>
+<div class="codeblock">total = 0
+i = 1
+while i &lt;= 4:
+    total = total + i
+    i = i + 1
+print(total)      # 10</div>
+<div class="table-wrap"><table>
+<tr><th>รอบ</th><th>i (ก่อน)</th><th>i &lt;= 4 ?</th><th>total (หลัง)</th><th>i (หลัง)</th></tr>
+<tr><td>1</td><td>1</td><td>จริง</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>2</td><td>จริง</td><td>3</td><td>3</td></tr>
+<tr><td>3</td><td>3</td><td>จริง</td><td>6</td><td>4</td></tr>
+<tr><td>4</td><td>4</td><td>จริง</td><td>10</td><td>5</td></tr>
+<tr><td>–</td><td>5</td><td>เท็จ → ออกจากลูป</td><td>10</td><td>–</td></tr>
+</table></div>
+<div class="warn">⚠️ ถ้าลืมเพิ่มค่า <code>i</code> ในลูป while เงื่อนไขจะเป็นจริงตลอด เกิด <b>ลูปไม่รู้จบ (Infinite Loop)</b></div>
+<h4>ฟังก์ชัน (def)</h4>
+<div class="codeblock">def area(w, h):
+    return w * h
+
+print(area(3, 4) + 1)    # 13</div>` },
+
+{ cat: "comp", icon: "📊", title: "ข้อมูล สารสนเทศ และเลขฐานสอง",
+  desc: "ความแตกต่างข้อมูลกับสารสนเทศ หน่วยข้อมูล การแปลงเลขฐาน",
+  keys: ["ข้อมูล vs สารสนเทศ", "bit/byte", "ฐานสอง ↔ ฐานสิบ"],
+  html: `
+<h4>ข้อมูล (Data) กับ สารสนเทศ (Information)</h4>
+<ul>
+<li><b>ข้อมูล</b> — ข้อเท็จจริงดิบที่ยังไม่ผ่านการประมวลผล เช่น คะแนนสอบของนักเรียนแต่ละคน</li>
+<li><b>สารสนเทศ</b> — ข้อมูลที่ผ่านการประมวลผลแล้ว นำไปใช้ประโยชน์ได้ เช่น คะแนนเฉลี่ยของห้อง กราฟเปรียบเทียบ</li>
+</ul>
+<p><b>ขั้นตอนการประมวลผลข้อมูล:</b> เก็บรวบรวม → ตรวจสอบความถูกต้อง → ประมวลผล (จัดกลุ่ม เรียงลำดับ คำนวณ สรุป) → นำเสนอ / จัดเก็บ</p>
+<h4>หน่วยข้อมูลในคอมพิวเตอร์</h4>
+<div class="table-wrap"><table>
+<tr><th>หน่วย</th><th>ขนาด</th></tr>
+<tr><td>1 บิต (bit)</td><td>เลข 0 หรือ 1 หน่วยเล็กที่สุด</td></tr>
+<tr><td>1 ไบต์ (Byte)</td><td>8 บิต (แทนตัวอักษร 1 ตัวในรหัส ASCII)</td></tr>
+<tr><td>1 KB</td><td>1,024 ไบต์</td></tr>
+<tr><td>1 MB</td><td>1,024 KB</td></tr>
+<tr><td>1 GB</td><td>1,024 MB</td></tr>
+</table></div>
+<h4>แปลงเลขฐานสอง → ฐานสิบ</h4>
+<p>คูณแต่ละหลักด้วยค่าประจำหลัก (ยกกำลังของ 2) แล้วบวกกัน</p>
+<div class="table-wrap"><table>
+<tr><th>ค่าประจำหลัก</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+<tr><th>1011₂</th><td></td><td></td><td></td><td></td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+</table></div>
+<p>1011₂ = 8 + 0 + 2 + 1 = <b>11</b></p>
+<h4>แปลงฐานสิบ → ฐานสอง (วิธีลบค่าประจำหลัก)</h4>
+<p>25 = 16 + 8 + 1 → หลัก 16, 8, 4, 2, 1 = 1, 1, 0, 0, 1 → <b>11001₂</b></p>
+<div class="tip">💡 ตรวจคำตอบเร็ว: เลขฐานสองที่ลงท้ายด้วย 1 จะเป็น <b>เลขคี่</b> เสมอ ลงท้ายด้วย 0 เป็น <b>เลขคู่</b></div>` },
+
+{ cat: "comp", icon: "🛡️", title: "ความปลอดภัยและการรู้เท่าทันสื่อดิจิทัล",
+  desc: "รหัสผ่าน ฟิชชิง ลิขสิทธิ์ Creative Commons ข่าวปลอม",
+  keys: ["รหัสผ่าน/2FA", "ฟิชชิง", "CC", "ข่าวปลอม"],
+  html: `
+<h4>ใช้งานอย่างปลอดภัย</h4>
+<ul>
+<li><b>รหัสผ่านที่ดี</b> — ยาว 8–12 ตัวขึ้นไป ผสมตัวพิมพ์ใหญ่–เล็ก ตัวเลข สัญลักษณ์ ไม่ใช้ข้อมูลส่วนตัว และไม่ใช้ซ้ำหลายบัญชี</li>
+<li><b>การยืนยันตัวตนสองชั้น (2FA)</b> — ใช้รหัสผ่าน + อีกปัจจัย เช่น รหัส OTP ที่ส่งเข้าโทรศัพท์</li>
+<li><b>ฟิชชิง (Phishing)</b> — ข้อความ/อีเมลหลอกให้คลิกลิงก์และกรอกข้อมูล มักเร่งรีบ ข่มขู่ หรือเสนอรางวัล → ไม่คลิก ติดต่อหน่วยงานผ่านช่องทางทางการ</li>
+<li>อัปเดตระบบปฏิบัติการและโปรแกรม ติดตั้งแอปจากแหล่งที่เชื่อถือได้ ระวัง Wi-Fi สาธารณะ</li>
+<li>ข้อมูลส่วนบุคคลได้รับความคุ้มครองตาม <b>พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</b></li>
+</ul>
+<h4>ลิขสิทธิ์และสัญญาอนุญาต Creative Commons</h4>
+<div class="table-wrap"><table>
+<tr><th>สัญลักษณ์</th><th>ความหมาย</th></tr>
+<tr><td><b>BY</b></td><td>ต้องระบุชื่อเจ้าของผลงาน (ที่มา)</td></tr>
+<tr><td><b>NC</b></td><td>ห้ามใช้เพื่อการค้า (NonCommercial)</td></tr>
+<tr><td><b>ND</b></td><td>ห้ามดัดแปลง (NoDerivatives)</td></tr>
+<tr><td><b>SA</b></td><td>ถ้าดัดแปลง ต้องเผยแพร่ด้วยสัญญาอนุญาตแบบเดียวกัน (ShareAlike)</td></tr>
+</table></div>
+<p>เช่น <b>CC BY-NC</b> = นำไปใช้/ดัดแปลงได้ ต้องอ้างอิงที่มา และห้ามใช้เพื่อการค้า</p>
+<h4>ประเมินความน่าเชื่อถือของข้อมูล / ข่าวปลอม</h4>
+<ol>
+<li>ตรวจสอบ <b>แหล่งที่มา</b> และผู้เขียน — เป็นหน่วยงานหรือผู้เชี่ยวชาญจริงหรือไม่</li>
+<li>ดู <b>วันที่เผยแพร่</b> — ข้อมูลยังเป็นปัจจุบันหรือไม่</li>
+<li><b>เปรียบเทียบหลายแหล่ง</b> — แหล่งที่เชื่อถือได้รายงานตรงกันหรือไม่</li>
+<li>ระวังหัวข้อเร้าอารมณ์ ภาพตัดต่อ และข้อความ "แชร์ด่วน!"</li>
+</ol>
+<div class="tip">💡 <b>ร่องรอยดิจิทัล (Digital Footprint)</b> สิ่งที่โพสต์ลงออนไลน์อาจถูกเก็บไว้ถาวร คิดก่อนโพสต์และไม่กลั่นแกล้งผู้อื่นทางออนไลน์ (Cyberbullying)</div>` },
+
+{ cat: "design", icon: "⚙️", title: "ระบบทางเทคโนโลยี",
+  desc: "ตัวป้อนเข้า กระบวนการ ผลผลิต และข้อมูลย้อนกลับ",
+  keys: ["Input", "Process", "Output", "Feedback"],
+  html: `
+<h4>องค์ประกอบของระบบทางเทคโนโลยี</h4>
+<div class="sysflow">
+<div><b>ตัวป้อนเข้า</b>Input<br>สิ่งที่ใส่เข้าไป</div><div class="arr">→</div>
+<div><b>กระบวนการ</b>Process<br>การเปลี่ยนแปลง/ทำงาน</div><div class="arr">→</div>
+<div><b>ผลผลิต</b>Output<br>ผลที่ได้ออกมา</div>
+</div>
+<div class="feedback-bar">↺ <b>ข้อมูลย้อนกลับ (Feedback)</b> — นำผลที่ได้มาตรวจสอบ เพื่อควบคุม/ปรับการทำงานให้ได้ผลตามต้องการ</div>
+<h4>ตัวอย่าง: หม้อหุงข้าวไฟฟ้า</h4>
+<div class="table-wrap"><table>
+<tr><th>ตัวป้อนเข้า</th><td>ข้าวสาร น้ำ พลังงานไฟฟ้า</td></tr>
+<tr><th>กระบวนการ</th><td>แผ่นความร้อนเปลี่ยนพลังงานไฟฟ้าเป็นความร้อน ทำให้ข้าวสุก</td></tr>
+<tr><th>ผลผลิต</th><td>ข้าวสุก</td></tr>
+<tr><th>ข้อมูลย้อนกลับ</th><td>เทอร์โมสตัทตรวจอุณหภูมิ เมื่อน้ำแห้งอุณหภูมิสูงขึ้น จะตัดไปโหมดอุ่น</td></tr>
+</table></div>
+<h4>ตัวอย่างอื่นที่ออกสอบบ่อย</h4>
+<ul>
+<li><b>เครื่องปรับอากาศ</b> — เซนเซอร์วัดอุณหภูมิห้องแล้วสั่งคอมเพรสเซอร์ทำงาน/หยุด = ข้อมูลย้อนกลับ</li>
+<li><b>ระบบรดน้ำอัตโนมัติ</b> — เซนเซอร์ความชื้นในดินส่งค่ากลับมา ถ้าดินแห้งจึงเปิดปั๊ม = ข้อมูลย้อนกลับ</li>
+<li><b>เตารีด</b> — ตัวควบคุมอุณหภูมิตัดไฟเมื่อร้อนถึงระดับที่ตั้งไว้</li>
+</ul>
+<div class="tip">💡 <b>ระบบย่อย (Subsystem):</b> ระบบใหญ่อาจประกอบด้วยหลายระบบย่อยที่ทำงานสัมพันธ์กัน เช่น จักรยาน มีระบบขับเคลื่อน (บันได–โซ่–เฟือง) ระบบเบรก และระบบบังคับเลี้ยว</div>
+<div class="warn">⚠️ จุดหลอก: "การทำงานของมอเตอร์ / การหมุนของถังซัก" = <b>กระบวนการ</b> ไม่ใช่ผลผลิต</div>` },
+
+{ cat: "design", icon: "📐", title: "กระบวนการออกแบบเชิงวิศวกรรม",
+  desc: "6 ขั้นตอนแก้ปัญหาอย่างเป็นระบบ พร้อมตัวอย่างโครงงาน",
+  keys: ["6 ขั้นตอน", "ต้นแบบ", "ทดสอบ-ปรับปรุง"],
+  html: `
+<h4>6 ขั้นตอนของกระบวนการออกแบบเชิงวิศวกรรม</h4>
+<ol class="steps">
+<li><div><b>ระบุปัญหา</b> (Problem Identification)<br>ทำความเข้าใจปัญหาและกำหนดขอบเขต อาจใช้ 5W1H — ใคร ทำอะไร ที่ไหน เมื่อไร ทำไม อย่างไร</div></li>
+<li><div><b>รวบรวมข้อมูลและแนวคิดที่เกี่ยวข้องกับปัญหา</b> (Related Information Search)<br>ค้นคว้า สัมภาษณ์ ศึกษาวิธีแก้ปัญหาที่ผู้อื่นเคยทำ</div></li>
+<li><div><b>ออกแบบวิธีการแก้ปัญหา</b> (Solution Design)<br>เสนอแนวทางหลายแบบ ประเมินแล้วเลือกที่ดีที่สุด สื่อสารด้วยภาพร่าง</div></li>
+<li><div><b>วางแผนและดำเนินการแก้ปัญหา</b> (Planning and Development)<br>กำหนดขั้นตอน เวลา วัสดุ แล้วลงมือสร้างชิ้นงาน/ต้นแบบ</div></li>
+<li><div><b>ทดสอบ ประเมินผล และปรับปรุงแก้ไขวิธีการแก้ปัญหาหรือชิ้นงาน</b> (Testing, Evaluation and Design Improvement)<br>ทดลองใช้ หาข้อบกพร่อง แล้วปรับปรุง</div></li>
+<li><div><b>นำเสนอวิธีการแก้ปัญหา ผลการแก้ปัญหาหรือชิ้นงาน</b> (Presentation)<br>สื่อสารให้ผู้อื่นเข้าใจ เช่น โปสเตอร์ วิดีโอ การสาธิต</div></li>
+</ol>
+<h4>ตัวอย่างโครงงาน: ผักในแปลงเหี่ยวช่วงวันหยุด</h4>
+<div class="table-wrap"><table>
+<tr><th>ขั้นที่</th><th>สิ่งที่ทำ</th></tr>
+<tr><td>1</td><td>ผักเหี่ยวเพราะไม่มีคนรดน้ำวันเสาร์–อาทิตย์</td></tr>
+<tr><td>2</td><td>ศึกษาความต้องการน้ำของผัก ค้นหาระบบน้ำหยดและขวดรดน้ำ สัมภาษณ์ภารโรง</td></tr>
+<tr><td>3</td><td>ร่างแบบ 3 แบบ เลือกระบบน้ำหยดจากถังสูง เพราะราคาถูกและไม่ใช้ไฟฟ้า</td></tr>
+<tr><td>4</td><td>จัดเตรียมถัง สายยาง วาล์ว แล้วประกอบชิ้นงาน</td></tr>
+<tr><td>5</td><td>ทดลองพบว่าน้ำไหลแรงเกินไป จึงปรับวาล์วและเจาะรูให้เล็กลง</td></tr>
+<tr><td>6</td><td>ทำโปสเตอร์และสาธิตการทำงานหน้าเสาธง</td></tr>
+</table></div>
+<div class="tip">💡 กระบวนการนี้ <b>ย้อนกลับไปขั้นก่อนหน้าได้</b> เช่น ทดสอบแล้วไม่ผ่าน อาจกลับไปออกแบบใหม่</div>
+<div class="warn">⚠️ จุดหลอก: "ค้นหาข้อมูล / สัมภาษณ์" = ขั้นที่ 2 · "เลือกแนวทางที่ดีที่สุด / ร่างแบบ" = ขั้นที่ 3 · "ทดลองแล้วปรับ" = ขั้นที่ 5</div>` },
+
+{ cat: "design", icon: "🪵", title: "วัสดุ อุปกรณ์ และเครื่องมือ",
+  desc: "สมบัติของวัสดุ การเลือกใช้ให้เหมาะสม และความปลอดภัย",
+  keys: ["ไม้", "โลหะ", "พลาสติก", "เซรามิก"],
+  html: `
+<h4>วัสดุประเภทต่าง ๆ</h4>
+<div class="table-wrap"><table>
+<tr><th>วัสดุ</th><th>สมบัติเด่น</th><th>ตัวอย่างการใช้งาน</th></tr>
+<tr><td><b>ไม้</b><br>ไม้จริง / ไม้ประกอบ (ไม้อัด ปาร์ติเคิลบอร์ด)</td><td>แปรรูปง่าย น้ำหนักเบา เป็นฉนวนไฟฟ้า แต่ไม่ทนความชื้นและปลวก</td><td>เฟอร์นิเจอร์ โครงสร้าง</td></tr>
+<tr><td><b>โลหะ</b><br>เหล็ก อะลูมิเนียม ทองแดง</td><td>แข็งแรง นำไฟฟ้าและความร้อนได้ดี เหล็กเป็นสนิม อะลูมิเนียมเบาไม่เป็นสนิม ทองแดงนำไฟฟ้าดีมาก</td><td>โครงสร้าง กระป๋อง สายไฟ หม้อ</td></tr>
+<tr><td><b>เทอร์โมพลาสติก</b><br>PE, PP, PVC, PET</td><td>อ่อนตัวเมื่อได้รับความร้อน <b>หลอมขึ้นรูปใหม่ได้</b> รีไซเคิลได้</td><td>ขวดน้ำ ถุง ท่อ PVC</td></tr>
+<tr><td><b>พลาสติกเทอร์โมเซต</b><br>เมลามีน เบกาไลต์</td><td>แข็ง <b>ทนความร้อน</b> ไม่อ่อนตัว หลอมใหม่ไม่ได้ เป็นฉนวน</td><td>ด้ามจับกระทะ จานเมลามีน ปลั๊กไฟ</td></tr>
+<tr><td><b>เซรามิก</b></td><td>แข็ง ทนความร้อนสูง ทนการกัดกร่อน แต่เปราะ แตกง่าย</td><td>จาน กระเบื้อง ลูกถ้วยไฟฟ้า</td></tr>
+<tr><td><b>วัสดุผสม (คอมโพสิต)</b></td><td>รวมข้อดีของวัสดุหลายชนิด</td><td>ไฟเบอร์กลาส คอนกรีตเสริมเหล็ก</td></tr>
+</table></div>
+<h4>สมบัติที่ใช้พิจารณาเลือกวัสดุ</h4>
+<ul>
+<li>ความแข็ง ความเหนียว ความยืดหยุ่น</li>
+<li>การนำไฟฟ้า / การนำความร้อน (ตัวนำ หรือ ฉนวน)</li>
+<li>ความหนาแน่น (น้ำหนัก) ความทนทานต่อสภาพแวดล้อม ราคา และผลกระทบต่อสิ่งแวดล้อม</li>
+</ul>
+<h4>เครื่องมือพื้นฐานและความปลอดภัย</h4>
+<ul>
+<li><b>เครื่องมือวัด/ร่างแบบ:</b> ตลับเมตร ฉากเหล็ก ดินสอ</li>
+<li><b>เครื่องมือตัด:</b> เลื่อยลันดา (ตัดไม้) เลื่อยตัดเหล็ก กรรไกรตัดสังกะสี คัตเตอร์</li>
+<li><b>เครื่องมือเจาะ/ยึด:</b> สว่าน ไขควง ค้อน คีม ปืนกาวร้อน</li>
+<li><b>ตกแต่ง:</b> ตะไบ กระดาษทราย</li>
+</ul>
+<div class="warn">⚠️ สวมแว่นตานิรภัยและถุงมือเมื่อตัด/เจาะ จับชิ้นงานให้มั่นคงด้วยปากกาจับชิ้นงาน ถอดปลั๊กเครื่องมือไฟฟ้าเมื่อไม่ใช้งาน</div>` },
+
+{ cat: "design", icon: "🔧", title: "กลไก: คาน รอก ล้อและเพลา เฟือง",
+  desc: "หลักการผ่อนแรง ชนิดของคาน การคำนวณคานและเฟือง",
+  keys: ["คาน 3 อันดับ", "รอก", "เฟือง", "สูตรคำนวณ"],
+  html: `
+<h4>คาน (Lever)</h4>
+<svg class="diagram" viewBox="0 0 360 175" role="img" aria-label="ภาพคานพร้อมจุดหมุน แรงพยายาม และน้ำหนัก">
+<defs><marker id="arrL" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="dim" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#566377"/></marker>
+<marker id="dimS" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#566377"/></marker></defs>
+<line x1="30" y1="70" x2="330" y2="70" stroke="#132238" stroke-width="7" stroke-linecap="round"/>
+<polygon points="180,74 160,112 200,112" fill="#0f766e"/>
+<text x="180" y="130" text-anchor="middle">จุดหมุน (F)</text>
+<line x1="50" y1="14" x2="50" y2="58" stroke="#dc2626" stroke-width="3" marker-end="url(#arrL)"/>
+<text x="62" y="28">แรงพยายาม (E)</text>
+<rect x="270" y="36" width="44" height="30" rx="4" fill="#f59e0b"/>
+<text x="292" y="57" text-anchor="middle" style="fill:#fff;font-weight:700">W</text>
+<text x="292" y="28" text-anchor="middle">น้ำหนัก</text>
+<line x1="52" y1="155" x2="176" y2="155" stroke="#566377" stroke-width="1.5" marker-start="url(#dimS)" marker-end="url(#dim)"/>
+<text x="115" y="150" text-anchor="middle" style="font-size:12px">ระยะแรงพยายาม</text>
+<line x1="184" y1="155" x2="290" y2="155" stroke="#566377" stroke-width="1.5" marker-start="url(#dimS)" marker-end="url(#dim)"/>
+<text x="237" y="150" text-anchor="middle" style="font-size:12px">ระยะน้ำหนัก</text>
+</svg>
+<p style="text-align:center"><b>หลักการของคาน (สมดุล):</b> แรงพยายาม × ระยะแรงพยายาม = น้ำหนัก × ระยะน้ำหนัก</p>
+<div class="table-wrap"><table>
+<tr><th>ชนิด</th><th>ตำแหน่งที่อยู่ตรงกลาง</th><th>ตัวอย่าง</th></tr>
+<tr><td><b>คานอันดับ 1</b></td><td>จุดหมุน (F) อยู่กลาง</td><td>ไม้กระดก กรรไกร คีมตัดลวด ชะแลงงัดตะปู</td></tr>
+<tr><td><b>คานอันดับ 2</b></td><td>น้ำหนัก (W) อยู่กลาง — ผ่อนแรงเสมอ</td><td>รถเข็นดิน ที่เปิดขวด ที่ตัดกระดาษ ที่บีบมะนาว</td></tr>
+<tr><td><b>คานอันดับ 3</b></td><td>แรงพยายาม (E) อยู่กลาง — ไม่ผ่อนแรง แต่สะดวก/คล่องตัว</td><td>ตะเกียบ แหนบ คีมคีบน้ำแข็ง ไม้กวาด คันเบ็ด</td></tr>
+</table></div>
+<div class="tip">💡 จำง่าย <b>"1-จุดหมุน, 2-น้ำหนัก, 3-แรง"</b> ดูว่าอะไรอยู่ตรงกลาง<br>ตัวอย่าง: เด็ก 30 kg นั่งห่างจุดหมุน 2 m ต้องให้เด็ก 40 kg นั่งห่าง d → 30 × 2 = 40 × d → <b>d = 1.5 m</b></div>
+<h4>รอก (Pulley)</h4>
+<ul>
+<li><b>รอกเดี่ยวตายตัว</b> — ช่วย<b>เปลี่ยนทิศทางแรง</b> แต่ไม่ผ่อนแรง (แรงที่ใช้ = น้ำหนัก) เช่น รอกชักธง</li>
+<li><b>รอกเดี่ยวเคลื่อนที่</b> — ผ่อนแรงได้ครึ่งหนึ่ง (กรณีอุดมคติ แรง = น้ำหนัก ÷ 2) แต่ต้องดึงเชือกยาวเป็น 2 เท่า</li>
+<li><b>รอกพวง</b> — รวมหลายรอก ผ่อนแรงได้มากขึ้น เช่น ปั้นจั่น</li>
+</ul>
+<h4>ล้อและเพลา · เฟือง · สกรู · ลิ่ม</h4>
+<ul>
+<li><b>ล้อและเพลา</b> — ล้อใหญ่หมุนเพลาเล็ก ผ่อนแรง เช่น พวงมาลัยรถ ลูกบิดประตู ไขควง</li>
+<li><b>เฟือง</b> — ส่งกำลังการหมุน เฟืองที่ขบกันหมุน<b>สวนทาง</b>กัน<br>
+สูตร: <b>จำนวนฟันเฟืองขับ × รอบเฟืองขับ = จำนวนฟันเฟืองตาม × รอบเฟืองตาม</b><br>
+เช่น เฟืองขับ 20 ฟัน หมุน 60 รอบ/นาที ขับเฟือง 40 ฟัน → 20 × 60 = 40 × n → n = 30 รอบ/นาที</li>
+<li><b>สกรู</b> — พื้นเอียงพันรอบแกน เช่น ตะปูเกลียว แม่แรงยกรถ</li>
+<li><b>ลิ่ม</b> — ใช้ผ่า/ตัด เช่น ขวาน มีด สิ่ว</li>
+</ul>` },
+
+{ cat: "design", icon: "🔌", title: "ไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น",
+  desc: "กฎของโอห์ม วงจรอนุกรม–ขนาน และอุปกรณ์อิเล็กทรอนิกส์",
+  keys: ["V = IR", "อนุกรม/ขนาน", "LED", "ตัวต้านทาน"],
+  html: `
+<h4>กฎของโอห์ม</h4>
+<p style="font-size:1.25rem;text-align:center;font-family:Prompt"><b>V = I × R</b></p>
+<p style="text-align:center">V = ความต่างศักย์ (โวลต์, V) · I = กระแสไฟฟ้า (แอมแปร์, A) · R = ความต้านทาน (โอห์ม, Ω)</p>
+<div class="tip">💡 ตัวอย่าง: แบตเตอรี่ 9 V ต่อกับตัวต้านทาน 3 Ω → I = V ÷ R = 9 ÷ 3 = <b>3 A</b></div>
+<h4>วงจรอนุกรม vs วงจรขนาน</h4>
+<div class="table-wrap"><table>
+<tr><th></th><th>วงจรอนุกรม</th><th>วงจรขนาน</th></tr>
+<tr><th>การต่อ</th><td>ต่อเรียงกันเป็นทางเดียว</td><td>ต่อคร่อมแยกเป็นหลายทาง</td></tr>
+<tr><th>กระแสไฟฟ้า</th><td>เท่ากันทุกจุด</td><td>แยกไหลแต่ละทาง (รวมกันเท่ากระแสทั้งหมด)</td></tr>
+<tr><th>ความต่างศักย์</th><td>แบ่งกันตามความต้านทาน</td><td>เท่ากันทุกสาขา</td></tr>
+<tr><th>ความต้านทานรวม</th><td>R = R₁ + R₂ + ...</td><td>1/R = 1/R₁ + 1/R₂ + ...</td></tr>
+<tr><th>ถ้าหลอดหนึ่งขาด</th><td>หลอดอื่น<b>ดับหมด</b></td><td>หลอดอื่น<b>ยังติด</b> (ไฟในบ้านต่อแบบนี้)</td></tr>
+</table></div>
+<p><b>ตัวอย่าง:</b> ตัวต้านทาน 2 Ω และ 4 Ω ต่ออนุกรม กับแหล่งจ่าย 12 V → R = 6 Ω, I = 12 ÷ 6 = 2 A<br>
+ตัวต้านทาน 6 Ω และ 3 Ω ต่อขนาน → R = (6 × 3) ÷ (6 + 3) = <b>2 Ω</b> (สูตรลัด ผลคูณ ÷ ผลบวก ใช้กับ 2 ตัว)</p>
+<h4>อุปกรณ์อิเล็กทรอนิกส์ที่ควรรู้จัก</h4>
+<div class="table-wrap"><table>
+<tr><th>อุปกรณ์</th><th>หน้าที่</th></tr>
+<tr><td>ตัวต้านทาน (Resistor)</td><td>จำกัดปริมาณกระแสไฟฟ้า</td></tr>
+<tr><td>LED (ไดโอดเปล่งแสง)</td><td>ให้แสงสว่าง มีขั้ว: <b>ขายาว = ขั้วบวก (แอโนด)</b> ต้องต่อตัวต้านทานอนุกรมเพื่อจำกัดกระแส</td></tr>
+<tr><td>ไดโอด (Diode)</td><td>ให้กระแสไหลทางเดียว</td></tr>
+<tr><td>ตัวเก็บประจุ (Capacitor)</td><td>เก็บและคายประจุไฟฟ้า</td></tr>
+<tr><td>ทรานซิสเตอร์ (Transistor)</td><td>ทำหน้าที่เป็นสวิตช์ หรือขยายสัญญาณ</td></tr>
+<tr><td>LDR (ตัวต้านทานไวแสง)</td><td>ความต้านทาน<b>ลดลง</b>เมื่อได้รับแสงมาก ใช้ในไฟเปิด–ปิดอัตโนมัติ</td></tr>
+</table></div>
+<div class="warn">⚠️ ห้ามจับอุปกรณ์ไฟฟ้าขณะมือเปียก ใช้ปลั๊กและสายไฟที่ได้มาตรฐาน มอก. และไม่เสียบปลั๊กพ่วงเกินกำลัง</div>` },
+
+{ cat: "design", icon: "🌱", title: "เทคโนโลยีกับสังคม และการสื่อสารแนวคิด",
+  desc: "การเปลี่ยนแปลงของเทคโนโลยี ผลกระทบ ภาพร่าง ภาพฉาย",
+  keys: ["ผลกระทบ", "ภาพร่าง", "ภาพฉาย", "ไอโซเมตริก"],
+  html: `
+<h4>ปัจจัยที่ทำให้เทคโนโลยีเปลี่ยนแปลง</h4>
+<ul>
+<li>ปัญหาและความต้องการของมนุษย์</li>
+<li>ความก้าวหน้าของศาสตร์ต่าง ๆ (วิทยาศาสตร์ คณิตศาสตร์)</li>
+<li>เศรษฐกิจ สังคม วัฒนธรรม และสิ่งแวดล้อม</li>
+</ul>
+<p>ตัวอย่าง: โทรศัพท์บ้าน → โทรศัพท์มือถือ → สมาร์ตโฟน, หลอดไส้ → หลอดฟลูออเรสเซนต์ → หลอด LED (ประหยัดพลังงานกว่า)</p>
+<h4>ผลกระทบของเทคโนโลยี</h4>
+<div class="table-wrap"><table>
+<tr><th>ด้านบวก</th><th>ด้านลบ</th></tr>
+<tr><td>ชีวิตสะดวกสบาย สื่อสารรวดเร็ว การแพทย์ก้าวหน้า</td><td>ขยะอิเล็กทรอนิกส์ มลพิษ การใช้พลังงานมาก</td></tr>
+<tr><td>เพิ่มผลผลิต ลดเวลาการทำงาน</td><td>ปัญหาสุขภาพ การติดหน้าจอ ภัยออนไลน์</td></tr>
+</table></div>
+<div class="tip">💡 การเลือกใช้เทคโนโลยีควรคำนึงถึงสิ่งแวดล้อม ใช้หลัก <b>3R</b>: Reduce (ลดใช้) Reuse (ใช้ซ้ำ) Recycle (นำกลับมาผลิตใหม่)</div>
+<h4>การสื่อสารแนวคิดการออกแบบ</h4>
+<div class="table-wrap"><table>
+<tr><th>วิธี</th><th>ลักษณะ</th></tr>
+<tr><td><b>ภาพร่าง (Sketch)</b></td><td>วาดด้วยมืออย่างรวดเร็ว เพื่อถ่ายทอดความคิดเบื้องต้น ทั้ง 2 มิติ และ 3 มิติ</td></tr>
+<tr><td><b>ภาพฉาย (Orthographic)</b></td><td>แสดงด้านหน้า ด้านบน ด้านข้าง แยกกันทีละด้าน บอกขนาดจริงได้ชัดเจน ใช้ในการสร้างชิ้นงาน</td></tr>
+<tr><td><b>ภาพไอโซเมตริก</b></td><td>ภาพ 3 มิติ แกนกว้างและยาวทำมุม 30° กับแนวนอน เห็นด้านหน้า ด้านข้าง ด้านบนพร้อมกัน</td></tr>
+<tr><td><b>ภาพแยกชิ้นส่วน</b></td><td>แสดงชิ้นส่วนแยกออกจากกัน เพื่ออธิบายการประกอบ</td></tr>
+<tr><td><b>แผนภาพ / ผังงาน</b></td><td>อธิบายลำดับการทำงานของระบบหรือขั้นตอน</td></tr>
+</table></div>` }
+];
+
+/* =====================================================================
+   คลังข้อสอบ  (s = หมวด, a = index คำตอบ, ex = เหตุผลข้อถูก, w = เหตุผลที่ตัวเลือกอื่นผิด)
+   ===================================================================== */
+const SETS = [
+{ id: "set1", name: "ชุดที่ 1", tag: "แนวข้อสอบ O-NET ปี 2560–2563",
+  desc: "เน้นพื้นฐานแนวคิดเชิงคำนวณ ผังงาน Python เบื้องต้น ระบบทางเทคโนโลยี คาน และวัสดุ",
+  qs: [
+{ s: "comp", t: "แนวคิดเชิงคำนวณ",
+  q: "ร้านขายข้าวมันไก่สังเกตว่า ทุกวันจันทร์มีลูกค้ามากกว่าวันอื่นประมาณ 30% จึงเตรียมไก่เพิ่มทุกวันจันทร์ ร้านนี้ใช้แนวคิดเชิงคำนวณข้อใด",
+  o: ["การแยกย่อยปัญหา", "การหารูปแบบ", "การคิดเชิงนามธรรม", "การออกแบบอัลกอริทึม"], a: 1,
+  ex: "ร้านค้าสังเกตเห็น <b>สิ่งที่เกิดขึ้นซ้ำ ๆ</b> (ทุกวันจันทร์ลูกค้ามาก) แล้วนำแนวโน้มนั้นมาวางแผน ซึ่งคือการหารูปแบบ (Pattern Recognition)",
+  w: ["การแยกย่อยปัญหาคือการแบ่งปัญหาใหญ่เป็นส่วนย่อย แต่โจทย์ไม่ได้แบ่งงานใด ๆ", null, "การคิดเชิงนามธรรมคือการตัดรายละเอียดที่ไม่จำเป็น โจทย์ไม่ได้พูดถึงการเลือกหรือตัดข้อมูล", "การออกแบบอัลกอริทึมคือการเขียนขั้นตอนแก้ปัญหาเป็นลำดับ โจทย์ไม่ได้เรียงลำดับขั้นตอน"] },
+{ s: "comp", t: "แนวคิดเชิงคำนวณ",
+  q: "นักเรียนต้องจัดผังที่นั่งสอบในห้องเรียน ข้อมูลใด <b>ไม่จำเป็น</b> ต่อการแก้ปัญหานี้ (ใช้หลักการคิดเชิงนามธรรม)",
+  o: ["รายชื่อนักเรียนที่เข้าสอบ", "จำนวนโต๊ะในห้องสอบ", "สีรองเท้าของนักเรียน", "เลขที่นั่งสอบของแต่ละคน"], a: 2,
+  ex: "การคิดเชิงนามธรรมคือการเลือกเฉพาะข้อมูลที่จำเป็น <b>สีรองเท้าไม่มีผลต่อการจัดที่นั่งสอบ</b> จึงควรตัดออก",
+  w: ["รายชื่อนักเรียนจำเป็น เพราะต้องรู้ว่าจะจัดที่นั่งให้ใคร", "จำนวนโต๊ะจำเป็น เพราะใช้กำหนดว่าห้องรองรับได้กี่คนและจัดอย่างไร", null, "เลขที่นั่งสอบจำเป็น เพราะเป็นข้อมูลหลักที่ใช้วางผัง"] },
+{ s: "comp", t: "อัลกอริทึมและผังงาน",
+  q: "สัญลักษณ์ผังงานรูป <b>สี่เหลี่ยมขนมเปียกปูน</b> ใช้แทนการทำงานใด",
+  o: ["จุดเริ่มต้นและจุดสิ้นสุด", "การประมวลผลหรือคำนวณ", "การตัดสินใจหรือเปรียบเทียบเงื่อนไข", "การรับข้อมูลเข้าและแสดงผล"], a: 2,
+  ex: "สี่เหลี่ยมขนมเปียกปูนแทน <b>การตัดสินใจ</b> มีทางออก 2 ทาง คือ ใช่/จริง และ ไม่ใช่/เท็จ",
+  w: ["จุดเริ่มต้นและสิ้นสุดใช้รูปวงรีหรือสี่เหลี่ยมมุมมน", "การประมวลผลใช้รูปสี่เหลี่ยมผืนผ้า", null, "การรับข้อมูลและแสดงผลใช้รูปสี่เหลี่ยมด้านขนาน"] },
+{ s: "comp", t: "อัลกอริทึมและผังงาน",
+  q: "ขั้นตอนการต้มบะหมี่กึ่งสำเร็จรูปมีดังนี้ (ก) ใส่เส้นบะหมี่ลงในหม้อ (ข) ต้มน้ำให้เดือด (ค) เทใส่ชามพร้อมเครื่องปรุง (ง) รอประมาณ 3 นาที ลำดับใดถูกต้อง",
+  o: ["ข → ก → ง → ค", "ก → ข → ง → ค", "ข → ง → ก → ค", "ข → ก → ค → ง"], a: 0,
+  ex: "ต้องต้มน้ำให้เดือดก่อน (ข) จึงใส่เส้น (ก) รอให้สุก (ง) แล้วจึงเทใส่ชาม (ค) อัลกอริทึมที่ดีต้อง<b>เรียงลำดับถูกต้อง</b>",
+  w: [null, "ใส่เส้นก่อนน้ำเดือด เส้นจะแช่น้ำเย็นนานจนเละ ลำดับไม่ถูกต้อง", "รอ 3 นาทีก่อนใส่เส้น เป็นการรอโดยไม่มีอะไรต้มอยู่ ไม่สมเหตุสมผล", "เทใส่ชามทันทีหลังใส่เส้น เส้นยังไม่สุก แล้วการรอหลังจากนั้นไม่มีประโยชน์"] },
+{ s: "comp", t: "Python เบื้องต้น",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด", code: "a = 7\nb = 2\nprint(a // b, a % b)",
+  o: ["3.5 1", "3 1", "3 1.5", "1 3"], a: 1,
+  ex: "<code>//</code> คือหารเอาส่วน: 7 // 2 = <b>3</b> และ <code>%</code> คือหารเอาเศษ: 7 % 2 = <b>1</b> ผลลัพธ์จึงเป็น 3 1",
+  w: ["3.5 คือผลของ 7 / 2 (หารปกติ) ไม่ใช่ //", null, "เศษจากการหาร 7 ด้วย 2 คือ 1 ไม่ใช่ 1.5", "สลับลำดับ: print แสดง a // b ก่อน แล้วจึงแสดง a % b"] },
+{ s: "comp", t: "คำสั่งเงื่อนไข",
+  q: "เมื่อรันโปรแกรมนี้ จะแสดงผลข้อใด", code: "score = 65\nif score >= 80:\n    print(\"A\")\nelif score >= 60:\n    print(\"B\")\nelse:\n    print(\"C\")",
+  o: ["A", "B", "C", "B และ C"], a: 1,
+  ex: "65 >= 80 เป็นเท็จ จึงตรวจ elif: 65 >= 60 เป็น<b>จริง</b> แสดง B แล้วออกจากโครงสร้าง if ทันที",
+  w: ["A จะแสดงเมื่อ score ≥ 80 แต่ 65 ไม่ถึง", null, "else ทำงานเมื่อเงื่อนไขก่อนหน้าเป็นเท็จทั้งหมด แต่ elif เป็นจริงแล้ว", "if–elif–else ทำงาน<b>เพียงบล็อกเดียว</b>เสมอ ไม่มีทางแสดงสองค่า"] },
+{ s: "comp", t: "การวนซ้ำ",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด", code: "for i in range(2, 10, 3):\n    print(i, end=\" \")",
+  o: ["2 5 8", "2 5 8 11", "3 6 9", "2 4 6 8"], a: 0,
+  ex: "range(2, 10, 3) เริ่มที่ 2 เพิ่มทีละ 3 และต้องน้อยกว่า 10 ได้ <b>2, 5, 8</b> (ค่าถัดไปคือ 11 เกิน 10 จึงหยุด)",
+  w: [null, "11 มากกว่าค่าหยุด (10) จึงไม่ถูกนำมาแสดง", "ค่าเริ่มต้นคือ 2 ไม่ใช่ 3", "ค่าเพิ่ม (step) คือ 3 ไม่ใช่ 2"] },
+{ s: "comp", t: "เลขฐานสอง",
+  q: "เลขฐานสิบ 25 เมื่อแปลงเป็นเลขฐานสองจะได้ข้อใด",
+  o: ["10011₂", "11001₂", "11010₂", "10101₂"], a: 1,
+  ex: "25 = 16 + 8 + 1 → หลัก 16, 8, 4, 2, 1 มีค่า 1, 1, 0, 0, 1 = <b>11001₂</b>",
+  w: ["10011₂ = 16 + 2 + 1 = 19", null, "11010₂ = 16 + 8 + 2 = 26 (และลงท้าย 0 เป็นเลขคู่ แต่ 25 เป็นเลขคี่)", "10101₂ = 16 + 4 + 1 = 21"] },
+{ s: "comp", t: "ความปลอดภัยออนไลน์",
+  q: "สมชายได้รับอีเมลแจ้งว่า \"บัญชีธนาคารของท่านถูกระงับ กรุณาคลิกลิงก์และกรอกรหัสผ่านภายใน 24 ชั่วโมง\" ควรปฏิบัติอย่างไรเหมาะสมที่สุด",
+  o: ["คลิกลิงก์และกรอกข้อมูลทันทีเพื่อไม่ให้บัญชีถูกระงับ", "ส่งต่ออีเมลให้เพื่อนช่วยตรวจสอบ", "ตอบกลับอีเมลเพื่อสอบถามรายละเอียด", "ไม่คลิกลิงก์ และติดต่อธนาคารผ่านช่องทางทางการโดยตรง"], a: 3,
+  ex: "อีเมลลักษณะนี้คือ <b>ฟิชชิง (Phishing)</b> ใช้ความเร่งรีบหลอกให้กรอกข้อมูล วิธีที่ปลอดภัยคือไม่คลิก และตรวจสอบกับธนาคารผ่านเบอร์โทรหรือแอปทางการ",
+  w: ["เป็นการมอบรหัสผ่านให้มิจฉาชีพโดยตรง", "อาจทำให้เพื่อนตกเป็นเหยื่อด้วย", "การตอบกลับเป็นการยืนยันว่าอีเมลนี้มีผู้ใช้งานจริง มิจฉาชีพอาจส่งข้อความหลอกเพิ่ม", null] },
+{ s: "design", t: "ระบบทางเทคโนโลยี",
+  q: "ข้อใดเป็น <b>ผลผลิต (Output)</b> ของระบบเครื่องซักผ้าอัตโนมัติ",
+  o: ["น้ำ ผงซักฟอก และพลังงานไฟฟ้า", "การหมุนของถังซักผ้า", "ผ้าที่สะอาด", "เซนเซอร์ตรวจระดับน้ำแล้วสั่งหยุดเติมน้ำ"], a: 2,
+  ex: "ผลผลิตคือ <b>ผลที่ได้จากระบบ</b> ตรงตามวัตถุประสงค์ ซึ่งก็คือผ้าที่สะอาด",
+  w: ["น้ำ ผงซักฟอก ไฟฟ้า เป็น<b>ตัวป้อนเข้า</b>", "การหมุนของถังเป็น<b>กระบวนการ</b>", null, "เซนเซอร์ตรวจระดับน้ำแล้วปรับการทำงาน เป็น<b>ข้อมูลย้อนกลับ</b>"] },
+{ s: "design", t: "กระบวนการออกแบบเชิงวิศวกรรม",
+  q: "นักเรียนสร้างกระถางรดน้ำอัตโนมัติ เมื่อทดลองใช้พบว่าน้ำไหลออกมากเกินไป จึงปรับให้รูเล็กลง การกระทำนี้อยู่ในขั้นตอนใดของกระบวนการออกแบบเชิงวิศวกรรม",
+  o: ["ระบุปัญหา", "ออกแบบวิธีการแก้ปัญหา", "ทดสอบ ประเมินผล และปรับปรุงแก้ไขชิ้นงาน", "นำเสนอวิธีการแก้ปัญหา"], a: 2,
+  ex: "การ<b>ทดลองใช้ชิ้นงาน พบข้อบกพร่อง แล้วปรับปรุง</b> คือขั้นตอนที่ 5 ทดสอบ ประเมินผล และปรับปรุงแก้ไข",
+  w: ["ระบุปัญหาเป็นขั้นแรกที่ทำความเข้าใจปัญหา ยังไม่มีชิ้นงานให้ทดลอง", "ขั้นออกแบบคือการคิดและเลือกแนวทาง ร่างแบบ ก่อนสร้างชิ้นงาน", null, "ขั้นนำเสนอคือการสื่อสารผลงานให้ผู้อื่น ไม่ได้แก้ไขชิ้นงาน"] },
+{ s: "design", t: "กลไก: คาน",
+  q: "ตะเกียบที่ใช้คีบอาหาร เป็นคานอันดับใด",
+  o: ["คานอันดับ 1", "คานอันดับ 2", "คานอันดับ 3", "ไม่ใช่คาน"], a: 2,
+  ex: "ตะเกียบมีจุดหมุนอยู่ปลายด้านที่มือจับ อาหาร (น้ำหนัก) อยู่ปลายอีกด้าน และ<b>นิ้วออกแรงอยู่ตรงกลาง</b> จึงเป็นคานอันดับ 3",
+  w: ["คานอันดับ 1 ต้องมีจุดหมุนอยู่ตรงกลาง เช่น กรรไกร ไม้กระดก", "คานอันดับ 2 ต้องมีน้ำหนักอยู่ตรงกลาง เช่น รถเข็นดิน ที่เปิดขวด", null, "ตะเกียบเป็นคาน เพราะมีจุดหมุน แรงพยายาม และน้ำหนักครบ"] },
+{ s: "design", t: "กลไก: คาน",
+  q: "เด็กหญิง ก หนัก 30 kg นั่งบนไม้กระดกห่างจุดหมุน 2 m เด็กชาย ข หนัก 40 kg ต้องนั่งห่างจุดหมุนอีกด้านเท่าใด ไม้กระดกจึงจะสมดุล",
+  o: ["1.0 m", "1.5 m", "2.0 m", "2.7 m"], a: 1,
+  ex: "หลักการคาน: 30 × 2 = 40 × d → 60 = 40d → <b>d = 1.5 m</b> คนที่หนักกว่าต้องนั่งใกล้จุดหมุนกว่า",
+  w: ["40 × 1.0 = 40 ไม่เท่ากับ 60 ไม้กระดกจะเอียงไปทางเด็กหญิง ก", null, "40 × 2.0 = 80 มากกว่า 60 ไม้กระดกจะเอียงไปทางเด็กชาย ข", "ได้จากการคำนวณกลับด้าน (40 × 2 ÷ 30) ซึ่งผิดหลัก เพราะคนหนักต้องอยู่ใกล้จุดหมุนกว่า"] },
+{ s: "design", t: "ไฟฟ้า",
+  q: "ต่อแบตเตอรี่ขนาด 9 โวลต์ เข้ากับตัวต้านทาน 3 โอห์ม จะมีกระแสไฟฟ้าไหลผ่านวงจรกี่แอมแปร์",
+  o: ["0.33 A", "3 A", "12 A", "27 A"], a: 1,
+  ex: "จากกฎของโอห์ม I = V ÷ R = 9 ÷ 3 = <b>3 A</b>",
+  w: ["ได้จาก R ÷ V (3 ÷ 9) ซึ่งสลับสูตร", null, "ได้จากการบวก V + R ซึ่งไม่ใช่สูตรใด", "ได้จาก V × R = 27 ซึ่งผิด (V × R ไม่ใช่กระแส)"] },
+{ s: "design", t: "วัสดุ",
+  q: "ด้ามจับกระทะควรเลือกใช้วัสดุใดเหมาะสมที่สุด",
+  o: ["เทอร์โมพลาสติก เช่น พอลิเอทิลีน (PE)", "อะลูมิเนียม", "พลาสติกเทอร์โมเซต เช่น เบกาไลต์", "ทองแดง"], a: 2,
+  ex: "ด้ามจับต้อง<b>ทนความร้อนและไม่นำความร้อน</b> พลาสติกเทอร์โมเซตไม่อ่อนตัวเมื่อโดนความร้อนและเป็นฉนวนความร้อน จึงเหมาะที่สุด",
+  w: ["เทอร์โมพลาสติกอ่อนตัวและหลอมละลายเมื่อได้รับความร้อน ไม่ปลอดภัย", "อะลูมิเนียมนำความร้อนได้ดี มือจะร้อนจนจับไม่ได้", null, "ทองแดงนำความร้อนได้ดีมาก ไม่เหมาะทำด้ามจับ"] }
+]},
+
+{ id: "set2", name: "ชุดที่ 2", tag: "แนวข้อสอบ O-NET ปี 2564–2567",
+  desc: "เน้นการไล่โค้ด ลิสต์ ตรรกะ Boolean การดีบัก ลิขสิทธิ์ เฟือง รอก และวงจรไฟฟ้า",
+  qs: [
+{ s: "comp", t: "แนวคิดเชิงคำนวณ",
+  q: "ครูให้นักเรียนเขียนโปรแกรมคำนวณเกรดของทั้งห้อง นักเรียนแบ่งงานเป็น ส่วนรับคะแนน ส่วนคำนวณเกรด และส่วนแสดงผล แล้วแบ่งกันทำ เป็นการใช้แนวคิดใด",
+  o: ["การหารูปแบบ", "การคิดเชิงนามธรรม", "การแยกย่อยปัญหา", "การประเมินผล"], a: 2,
+  ex: "การ<b>แบ่งปัญหาใหญ่ (โปรแกรมทั้งหมด) เป็นส่วนย่อย</b> ที่จัดการได้ง่าย คือการแยกย่อยปัญหา (Decomposition)",
+  w: ["การหารูปแบบคือการหาสิ่งที่ซ้ำกันหรือคล้ายกัน โจทย์ไม่ได้พูดถึงความซ้ำ", "การคิดเชิงนามธรรมคือการตัดรายละเอียดที่ไม่จำเป็นออก", null, "การประเมินผลไม่ใช่หนึ่งใน 4 องค์ประกอบหลักของแนวคิดเชิงคำนวณ"] },
+{ s: "comp", t: "การวนซ้ำ",
+  q: "เมื่อโปรแกรมทำงานเสร็จ จะแสดงค่าใด", code: "x = 1\nwhile x < 20:\n    x = x * 3\nprint(x)",
+  o: ["9", "20", "27", "81"], a: 2,
+  ex: "ไล่ค่า: x = 1 → 3 → 9 → 27 เมื่อ x = 9 ยังน้อยกว่า 20 จึงคูณ 3 ได้ 27 จากนั้นตรวจ 27 &lt; 20 เป็นเท็จ ออกจากลูป แสดง <b>27</b>",
+  w: ["9 ยังน้อยกว่า 20 ลูปจึงทำงานต่ออีกรอบ", "x มีค่าเป็นผลคูณของ 3 เสมอ ไม่มีทางเท่ากับ 20", null, "ลูปหยุดเมื่อ x = 27 แล้ว ไม่ได้คูณต่อเป็น 81"] },
+{ s: "comp", t: "Python: ลิสต์",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด", code: "fruits = [\"มะม่วง\", \"กล้วย\", \"ส้ม\", \"องุ่น\"]\nprint(fruits[1], len(fruits))",
+  o: ["มะม่วง 4", "กล้วย 4", "กล้วย 3", "มะม่วง 3"], a: 1,
+  ex: "ลิสต์เริ่มนับตำแหน่งจาก <b>0</b> ดังนั้น fruits[1] = \"กล้วย\" และ len() นับจำนวนสมาชิกทั้งหมด = <b>4</b>",
+  w: ["\"มะม่วง\" อยู่ตำแหน่ง 0 ไม่ใช่ 1", null, "len() ให้จำนวนสมาชิก 4 ตัว ไม่ใช่ตำแหน่งสุดท้าย (3)", "ผิดทั้งสมาชิกที่ตำแหน่ง 1 และจำนวนสมาชิก"] },
+{ s: "comp", t: "การดีบักโปรแกรม",
+  q: "ต้องการแสดงเลขคู่ตั้งแต่ 2 ถึง 10 แต่โปรแกรมด้านล่างแสดงไม่ครบ ควรแก้ไขอย่างไร", code: "for i in range(2, 10, 2):\n    print(i)",
+  o: ["เปลี่ยนเป็น range(2, 11, 2)", "เปลี่ยนเป็น range(1, 10, 2)", "เปลี่ยนเป็น range(2, 10, 1)", "เปลี่ยนเป็น range(0, 10, 2)"], a: 0,
+  ex: "range() <b>ไม่รวมค่าหยุด</b> โปรแกรมเดิมได้ 2, 4, 6, 8 ขาด 10 จึงต้องให้ค่าหยุดมากกว่า 10 เช่น range(2, 11, 2) ได้ 2, 4, 6, 8, 10",
+  w: [null, "ได้ 1, 3, 5, 7, 9 ซึ่งเป็นเลขคี่", "ได้ 2 ถึง 9 ทุกจำนวน มีทั้งเลขคู่และคี่ และยังไม่มี 10", "ได้ 0, 2, 4, 6, 8 มี 0 เกินมาและยังไม่มี 10"] },
+{ s: "comp", t: "ตัวดำเนินการตรรกะ",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด", code: "a = 5\nb = 8\nprint(a > 3 and b < 5, a > 3 or b < 5)",
+  o: ["True True", "False True", "False False", "True False"], a: 1,
+  ex: "a > 3 เป็น True, b &lt; 5 เป็น False → <b>and</b> ต้องจริงทั้งคู่ ได้ False ส่วน <b>or</b> จริงอย่างน้อยหนึ่งได้ True ผลคือ False True",
+  w: ["and ให้ True ได้เมื่อทั้งสองเงื่อนไขเป็นจริงเท่านั้น", null, "or ให้ True เพราะ a > 3 เป็นจริง", "สลับความหมายของ and กับ or"] },
+{ s: "comp", t: "อัลกอริทึมและผังงาน",
+  q: "จากรหัสลำลองต่อไปนี้ ค่า S ที่แสดงคือเท่าใด", code: "กำหนด N = 4, S = 0\nขณะที่ N > 0 ให้ทำ\n    S = S + N\n    N = N - 1\nแสดงค่า S",
+  o: ["4", "6", "10", "0"], a: 2,
+  ex: "ไล่ค่า: S = 0+4 = 4 (N=3) → 4+3 = 7 (N=2) → 7+2 = 9 (N=1) → 9+1 = <b>10</b> (N=0) เมื่อ N = 0 เงื่อนไข N > 0 เป็นเท็จ จึงหยุดและแสดง 10",
+  w: ["4 คือค่า S หลังรอบแรกเท่านั้น ลูปยังทำงานต่อ", "6 คือผลรวม 1+2+3 ขาด 4 ไป", null, "ลูปทำงานเพราะ N เริ่มที่ 4 ซึ่งมากกว่า 0 ค่า S จึงเพิ่มขึ้น"] },
+{ s: "comp", t: "ข้อมูลและสารสนเทศ",
+  q: "ข้อใดจัดเป็น <b>สารสนเทศ</b>",
+  o: ["รายชื่อนักเรียนชั้น ม.3", "คะแนนสอบของนักเรียนแต่ละคน", "กราฟเปรียบเทียบคะแนนเฉลี่ยของแต่ละห้อง", "วันเดือนปีเกิดของนักเรียน"], a: 2,
+  ex: "สารสนเทศคือข้อมูลที่<b>ผ่านการประมวลผล</b> (หาค่าเฉลี่ย เปรียบเทียบ นำเสนอเป็นกราฟ) แล้วนำไปใช้ประโยชน์ได้",
+  w: ["รายชื่อเป็นข้อมูลดิบ ยังไม่ได้ประมวลผล", "คะแนนรายบุคคลเป็นข้อมูลดิบ ยังไม่ผ่านการสรุปหรือคำนวณ", null, "วันเกิดเป็นข้อมูลดิบ"] },
+{ s: "comp", t: "หน่วยข้อมูล",
+  q: "แฟลชไดรฟ์ความจุ 1 GB สามารถเก็บไฟล์ภาพขนาดไฟล์ละ 2 MB ได้ประมาณกี่ไฟล์ (กำหนด 1 GB = 1,024 MB)",
+  o: ["500 ไฟล์", "512 ไฟล์", "1,024 ไฟล์", "2,048 ไฟล์"], a: 1,
+  ex: "1 GB = 1,024 MB ÷ 2 MB ต่อไฟล์ = <b>512 ไฟล์</b>",
+  w: ["ได้จากการใช้ 1 GB = 1,000 MB แต่โจทย์กำหนด 1,024 MB", null, "1,024 คือจำนวน MB ทั้งหมด ยังไม่ได้หารด้วยขนาดไฟล์", "ได้จากการคูณ 1,024 × 2 แทนการหาร"] },
+{ s: "comp", t: "ลิขสิทธิ์",
+  q: "ภาพที่มีสัญญาอนุญาต <b>CC BY-NC</b> สามารถนำไปใช้ได้อย่างไร",
+  o: ["ใช้ได้ทุกกรณีโดยไม่ต้องอ้างอิง", "ใช้ได้โดยต้องอ้างอิงที่มา และห้ามใช้เพื่อการค้า", "ใช้เพื่อการค้าได้ แต่ห้ามดัดแปลง", "ห้ามนำไปใช้ทุกกรณี"], a: 1,
+  ex: "<b>BY</b> = ต้องระบุที่มา/ชื่อเจ้าของ และ <b>NC</b> = NonCommercial ห้ามใช้เพื่อการค้า",
+  w: ["BY กำหนดให้ต้องอ้างอิงที่มาเสมอ", null, "การห้ามดัดแปลงคือ ND และ NC ห้ามใช้เพื่อการค้า", "สัญญาอนุญาต CC มีไว้เพื่อ<b>อนุญาต</b>ให้นำไปใช้ภายใต้เงื่อนไข"] },
+{ s: "comp", t: "การรู้เท่าทันสื่อ",
+  q: "นักเรียนพบข่าวในโซเชียลมีเดียว่า \"ดื่มน้ำมะนาวผสมโซดารักษามะเร็งได้ 100%\" วิธีใดเหมาะสมที่สุดในการตรวจสอบความน่าเชื่อถือ",
+  o: ["ดูจำนวนยอดแชร์ ถ้ามีคนแชร์มากแสดงว่าเป็นเรื่องจริง", "เชื่อทันทีเพราะเพื่อนที่ไว้ใจส่งมา", "ตรวจสอบแหล่งที่มา และเปรียบเทียบกับข้อมูลจากหน่วยงานทางการแพทย์ที่น่าเชื่อถือหลายแหล่ง", "แชร์ต่อพร้อมเขียนว่า \"ไม่รู้จริงหรือเปล่า\""], a: 2,
+  ex: "การ<b>ตรวจสอบแหล่งที่มาและเปรียบเทียบหลายแหล่ง</b>ที่น่าเชื่อถือ เป็นหลักการสำคัญในการประเมินข้อมูล โดยเฉพาะข้อมูลสุขภาพ",
+  w: ["ยอดแชร์ไม่ได้บ่งบอกความถูกต้อง ข่าวปลอมมักถูกแชร์มาก", "ความไว้ใจผู้ส่งไม่ได้ยืนยันว่าข้อมูลถูกต้อง", null, "การแชร์ต่อทำให้ข่าวปลอมแพร่กระจาย แม้จะเขียนตั้งข้อสงสัยไว้"] },
+{ s: "design", t: "กลไก: เฟือง",
+  q: "เฟืองขับมี 20 ฟัน หมุนด้วยอัตรา 60 รอบต่อนาที ขบกับเฟืองตามที่มี 40 ฟัน เฟืองตามจะหมุนด้วยอัตรากี่รอบต่อนาที",
+  o: ["120 รอบ/นาที", "60 รอบ/นาที", "30 รอบ/นาที", "15 รอบ/นาที"], a: 2,
+  ex: "ฟันขับ × รอบขับ = ฟันตาม × รอบตาม → 20 × 60 = 40 × n → n = <b>30 รอบ/นาที</b> เฟืองใหญ่กว่าจะหมุนช้ากว่า",
+  w: ["เฟืองตามมีฟันมากกว่า จึงต้องหมุนช้าลง ไม่ใช่เร็วขึ้น", "จะหมุนเท่ากันได้เมื่อจำนวนฟันเท่ากันเท่านั้น", null, "ได้จากการหารซ้ำ 2 ครั้ง ซึ่งไม่ถูกต้องตามสูตร"] },
+{ s: "design", t: "กลไก: รอก",
+  q: "รอกที่ใช้ชักธงขึ้นเสาเป็น <b>รอกเดี่ยวตายตัว</b> ข้อใดกล่าวถูกต้อง",
+  o: ["ช่วยผ่อนแรงได้ครึ่งหนึ่ง", "ช่วยเปลี่ยนทิศทางของแรง แต่ไม่ช่วยผ่อนแรง", "ทำให้ธงเคลื่อนที่เร็วเป็น 2 เท่า", "ต้องใช้แรงมากกว่าน้ำหนักของธง 2 เท่า"], a: 1,
+  ex: "รอกเดี่ยวตายตัวช่วยให้<b>ดึงลงเพื่อยกของขึ้น</b> (เปลี่ยนทิศทางแรง) ทำงานสะดวก แต่แรงที่ใช้เท่ากับน้ำหนักของวัตถุ (กรณีอุดมคติ)",
+  w: ["การผ่อนแรงครึ่งหนึ่งเป็นสมบัติของรอกเดี่ยวเคลื่อนที่", null, "ธงเคลื่อนที่ได้ระยะเท่ากับระยะที่ดึงเชือก ไม่ได้เร็วขึ้น 2 เท่า", "ในกรณีอุดมคติแรงที่ใช้เท่ากับน้ำหนัก ไม่ใช่ 2 เท่า"] },
+{ s: "design", t: "วงจรไฟฟ้า",
+  q: "หลอดไฟในบ้านต่อวงจรแบบใด จึงทำให้เมื่อหลอดหนึ่งขาด หลอดอื่นยังคงสว่างได้",
+  o: ["วงจรอนุกรม", "วงจรขนาน", "วงจรเปิด", "วงจรลัด"], a: 1,
+  ex: "วงจรขนานมี<b>ทางเดินกระแสแยกกันหลายทาง</b> เมื่อทางหนึ่งขาด กระแสยังไหลในทางอื่นได้ และทุกหลอดได้รับแรงดันเท่ากัน",
+  w: ["วงจรอนุกรมมีทางเดินเดียว หลอดหนึ่งขาด วงจรจะเปิด หลอดอื่นดับหมด", null, "วงจรเปิดคือวงจรที่ขาด กระแสไม่ไหล หลอดทุกดวงจะดับ", "วงจรลัด (ไฟฟ้าลัดวงจร) เป็นอันตราย กระแสไหลมากผิดปกติ ไม่ใช่การต่อใช้งาน"] },
+{ s: "design", t: "การสื่อสารแนวคิด",
+  q: "ภาพที่แสดงรายละเอียดของชิ้นงานด้านหน้า ด้านบน และด้านข้างแยกกันทีละด้าน เพื่อบอกขนาดจริงสำหรับการสร้างชิ้นงาน เรียกว่าอะไร",
+  o: ["ภาพร่าง", "ภาพไอโซเมตริก", "ภาพฉาย", "ภาพแยกชิ้นส่วน"], a: 2,
+  ex: "<b>ภาพฉาย (Orthographic)</b> แสดงชิ้นงานทีละด้าน (หน้า บน ข้าง) พร้อมขนาด เหมาะสำหรับใช้สร้างชิ้นงานจริง",
+  w: ["ภาพร่างเป็นภาพวาดคร่าว ๆ ด้วยมือ เพื่อถ่ายทอดความคิดเบื้องต้น", "ภาพไอโซเมตริกเป็นภาพ 3 มิติ ที่เห็นหลายด้านพร้อมกันในภาพเดียว", null, "ภาพแยกชิ้นส่วนแสดงชิ้นส่วนแยกออกเพื่ออธิบายการประกอบ"] },
+{ s: "design", t: "กระบวนการออกแบบเชิงวิศวกรรม",
+  q: "นักเรียนต้องการแก้ปัญหาน้ำท่วมขังหน้าโรงเรียน จึงค้นหาวิธีที่โรงเรียนอื่นเคยใช้ และสัมภาษณ์ภารโรงเรื่องช่วงเวลาที่น้ำท่วม การกระทำนี้อยู่ในขั้นตอนใด",
+  o: ["ระบุปัญหา", "รวบรวมข้อมูลและแนวคิดที่เกี่ยวข้องกับปัญหา", "วางแผนและดำเนินการแก้ปัญหา", "ทดสอบ ประเมินผล และปรับปรุงแก้ไข"], a: 1,
+  ex: "การ<b>ค้นคว้าวิธีที่ผู้อื่นเคยใช้ และสัมภาษณ์</b>ผู้เกี่ยวข้อง คือขั้นที่ 2 รวบรวมข้อมูลและแนวคิดที่เกี่ยวข้องกับปัญหา",
+  w: ["ขั้นระบุปัญหาคือการกำหนดว่าปัญหาคืออะไร ขอบเขตแค่ไหน ยังไม่ได้ค้นหาวิธีแก้", null, "ขั้นวางแผนและดำเนินการคือการกำหนดขั้นตอนและลงมือสร้างชิ้นงาน", "ขั้นทดสอบต้องมีชิ้นงานหรือวิธีแก้ปัญหาแล้วจึงจะทดสอบได้"] }
+]},
+
+{ id: "set3", name: "ชุดที่ 3", tag: "แนวข้อสอบผสม (ฝึกเพิ่มเติม)",
+  desc: "โจทย์ผสมทุกหัวข้อ ฟังก์ชัน ข้อความ เลขฐาน 2FA ข้อมูลย้อนกลับ คาน ตัวต้านทานขนาน และ LED",
+  qs: [
+{ s: "comp", t: "Python: ฟังก์ชัน",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด", code: "def area(w, h):\n    return w * h\n\nprint(area(3, 4) + 1)",
+  o: ["7", "12", "13", "15"], a: 2,
+  ex: "area(3, 4) คืนค่า 3 × 4 = 12 แล้วบวก 1 ได้ <b>13</b>",
+  w: ["ได้จาก 3 + 4 ซึ่งฟังก์ชันใช้การคูณ ไม่ใช่การบวก", "ลืมบวก 1 หลังเรียกฟังก์ชัน", null, "ได้จาก 3 × (4 + 1) ซึ่งเปลี่ยนลำดับการทำงาน"] },
+{ s: "comp", t: "Python: ข้อความ",
+  q: "ผลลัพธ์ของโปรแกรมต่อไปนี้คือข้อใด", code: "word = \"ONET\"\nprint(word * 2)",
+  o: ["ONET2", "ONET ONET", "ONETONET", "เกิดข้อผิดพลาด (Error)"], a: 2,
+  ex: "การคูณข้อความ (str) ด้วยจำนวนเต็ม คือ<b>การต่อข้อความซ้ำ</b>ตามจำนวนครั้ง โดยไม่มีช่องว่างคั่น ได้ ONETONET",
+  w: ["ตัวเลข 2 ไม่ได้ถูกต่อท้ายเป็นข้อความ", "การคูณข้อความไม่เพิ่มช่องว่างระหว่างคำ", null, "Python อนุญาตให้คูณข้อความด้วยจำนวนเต็มได้ จึงไม่เกิด Error"] },
+{ s: "comp", t: "คำสั่งเงื่อนไข",
+  q: "เมื่อรันโปรแกรมนี้ จะแสดงผลข้อใด", code: "x = 10\nif x % 3 == 0:\n    print(\"A\")\nelif x % 2 == 0:\n    print(\"B\")\nelse:\n    print(\"C\")",
+  o: ["A", "B", "C", "A และ B"], a: 1,
+  ex: "10 % 3 = 1 ไม่เท่ากับ 0 (เท็จ) → ตรวจ elif: 10 % 2 = 0 (จริง) จึงแสดง <b>B</b>",
+  w: ["10 หารด้วย 3 ไม่ลงตัว (เหลือเศษ 1) เงื่อนไขแรกจึงเป็นเท็จ", null, "else ทำงานเมื่อทุกเงื่อนไขเป็นเท็จ แต่ elif เป็นจริง", "โครงสร้าง if–elif–else แสดงผลได้เพียงบล็อกเดียว"] },
+{ s: "comp", t: "เลขฐานสอง",
+  q: "ผลบวกของ 1101₂ + 0011₂ เท่ากับข้อใด",
+  o: ["1110₂", "10000₂", "1111₂", "10001₂"], a: 1,
+  ex: "1101₂ = 13 และ 0011₂ = 3 รวมเป็น 16 = <b>10000₂</b> (16 คือค่าประจำหลักที่ 5)",
+  w: ["1110₂ = 14 (ได้จากการบวกโดยไม่ทดเลข)", null, "1111₂ = 15 ขาดไป 1", "10001₂ = 17 เกินไป 1"] },
+{ s: "comp", t: "ความปลอดภัยออนไลน์",
+  q: "ข้อใดเป็นการยืนยันตัวตนแบบสองชั้น (Two-Factor Authentication)",
+  o: ["ตั้งรหัสผ่านให้ยาว 16 ตัวอักษร", "กรอกรหัสผ่าน แล้วกรอกรหัส OTP ที่ส่งเข้าโทรศัพท์มือถือ", "กรอกรหัสผ่านสองครั้งติดต่อกัน", "ใช้รหัสผ่านเดียวกันกับทุกบัญชีเพื่อให้จำง่าย"], a: 1,
+  ex: "2FA ใช้หลักฐาน <b>2 ประเภทที่ต่างกัน</b> คือ สิ่งที่รู้ (รหัสผ่าน) + สิ่งที่มี (โทรศัพท์ที่รับ OTP)",
+  w: ["รหัสผ่านยาวช่วยให้ปลอดภัยขึ้น แต่ยังเป็นการยืนยันชั้นเดียว", null, "กรอกรหัสเดิมสองครั้งยังเป็นหลักฐานประเภทเดียว", "เป็นพฤติกรรมเสี่ยง ถ้ารหัสรั่ว ทุกบัญชีจะถูกเข้าถึง"] },
+{ s: "design", t: "ระบบทางเทคโนโลยี",
+  q: "ระบบรดน้ำผักอัตโนมัติมีเซนเซอร์วัดความชื้นในดิน เมื่อดินแห้งปั๊มจะทำงาน และเมื่อดินชื้นพอปั๊มจะหยุด การทำงานของเซนเซอร์นี้เป็นองค์ประกอบใดของระบบ",
+  o: ["ตัวป้อนเข้า (Input)", "กระบวนการ (Process)", "ผลผลิต (Output)", "ข้อมูลย้อนกลับ (Feedback)"], a: 3,
+  ex: "เซนเซอร์<b>ตรวจผลที่เกิดขึ้น (ความชื้นในดิน) แล้วส่งกลับไปควบคุม</b>การทำงานของปั๊ม คือข้อมูลย้อนกลับ",
+  w: ["ตัวป้อนเข้าคือ น้ำ และพลังงานไฟฟ้า ที่ใส่เข้าสู่ระบบ", "กระบวนการคือการทำงานของปั๊มที่สูบน้ำไปรดผัก", "ผลผลิตคือดินมีความชื้นเหมาะสม/ผักได้รับน้ำ", null] },
+{ s: "design", t: "กลไก: คาน",
+  q: "อุปกรณ์ใดเป็นคานอันดับ 2",
+  o: ["กรรไกรตัดกระดาษ", "รถเข็นดิน", "แหนบ", "ไม้กวาด"], a: 1,
+  ex: "รถเข็นดินมีจุดหมุนที่ล้อ ดิน (น้ำหนัก) อยู่ตรงกลาง และมือยกที่ด้าม เมื่อ<b>น้ำหนักอยู่ระหว่างจุดหมุนกับแรงพยายาม</b> จึงเป็นคานอันดับ 2",
+  w: ["กรรไกรมีจุดหมุน (หมุดยึด) อยู่ตรงกลาง เป็นคานอันดับ 1", null, "แหนบมีแรงพยายาม (นิ้วกด) อยู่ตรงกลาง เป็นคานอันดับ 3", "ไม้กวาดมือล่างออกแรงอยู่ตรงกลาง มือบนเป็นจุดหมุน เป็นคานอันดับ 3"] },
+{ s: "design", t: "วงจรไฟฟ้า",
+  q: "นำตัวต้านทานขนาด 6 โอห์ม และ 3 โอห์ม มาต่อกันแบบขนาน ความต้านทานรวมมีค่าเท่าใด",
+  o: ["9 Ω", "4.5 Ω", "2 Ω", "18 Ω"], a: 2,
+  ex: "วงจรขนาน: 1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 → R = <b>2 Ω</b> (หรือสูตรลัด 6×3 ÷ (6+3) = 18 ÷ 9 = 2)",
+  w: ["9 Ω คือความต้านทานรวมเมื่อต่อแบบอนุกรม", "4.5 Ω คือค่าเฉลี่ยของ 6 กับ 3 ไม่ใช่สูตรวงจรขนาน", null, "18 คือผลคูณ ยังไม่ได้หารด้วยผลบวก"] },
+{ s: "design", t: "อิเล็กทรอนิกส์",
+  q: "ข้อใดเป็นวิธีต่อหลอด LED เข้ากับแบตเตอรี่ได้ถูกต้องและปลอดภัย",
+  o: ["ต่อขาสั้นเข้าขั้วบวก และไม่ต้องใช้ตัวต้านทาน", "ต่อขายาวเข้าขั้วบวก และต่อตัวต้านทานอนุกรมเพื่อจำกัดกระแส", "ต่อขาใดก็ได้ เพราะ LED ไม่มีขั้ว", "ต่อขายาวเข้าขั้วลบ และต่อตัวต้านทานขนานกับ LED"], a: 1,
+  ex: "LED เป็นไดโอดชนิดหนึ่ง <b>มีขั้ว</b> ขายาว = ขั้วบวก (แอโนด) และต้องมี<b>ตัวต้านทานต่ออนุกรม</b>เพื่อจำกัดกระแสไม่ให้ LED เสียหาย",
+  w: ["ขาสั้นคือขั้วลบ ต่อกลับขั้ว LED จะไม่ติด และการไม่มีตัวต้านทานอาจทำให้ LED ไหม้", null, "LED มีขั้ว ต่อกลับด้านกระแสจะไม่ไหล", "ต่อกลับขั้ว และตัวต้านทานที่ต่อขนานไม่ช่วยจำกัดกระแสที่ไหลผ่าน LED"] },
+{ s: "design", t: "เทคโนโลยีกับสังคม",
+  q: "ข้อใดเป็นผลกระทบทางลบของเทคโนโลยีต่อสิ่งแวดล้อม",
+  o: ["การประชุมออนไลน์ช่วยลดการเดินทาง", "หลอด LED ช่วยประหยัดพลังงาน", "ขยะอิเล็กทรอนิกส์จากการเปลี่ยนโทรศัพท์มือถือบ่อยครั้ง", "เซลล์แสงอาทิตย์ผลิตไฟฟ้าจากพลังงานสะอาด"], a: 2,
+  ex: "ขยะอิเล็กทรอนิกส์มี<b>สารพิษ เช่น ตะกั่ว ปรอท</b> หากกำจัดไม่ถูกวิธีจะปนเปื้อนดินและน้ำ จึงเป็นผลกระทบทางลบต่อสิ่งแวดล้อม",
+  w: ["ลดการเดินทาง ลดการใช้เชื้อเพลิง เป็นผลกระทบทางบวก", "ประหยัดพลังงาน เป็นผลกระทบทางบวก", null, "พลังงานสะอาดลดมลพิษ เป็นผลกระทบทางบวก"] }
+]}
+];
+const ALL_QS = SETS.flatMap(set => set.qs.map((q, i) => ({ ...q, src: `${set.name} ข้อ ${i + 1}` })));
+
+/* =====================================================================
+   UI ทั่วไป
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const header = $("header"), toTop = $("toTop");
+addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", scrollY > 10);
+  toTop.classList.toggle("show", scrollY > 600);
+});
+toTop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+const navLinks = $("navLinks");
+$("menuToggle").onclick = () => navLinks.classList.toggle("open");
+navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+let toastTimer;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+/* Reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+}), { threshold: 0.1 });
+const observeReveal = root => root.querySelectorAll(".reveal:not(.visible)").forEach(el => io.observe(el));
+
+/* Stats counters */
+$("statTopics").dataset.count = TOPICS.length;
+$("statQs").dataset.count = ALL_QS.length;
+$("statSets").dataset.count = SETS.length + 1;
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, target = +el.dataset.count, t0 = performance.now();
+  const step = now => {
+    const p = Math.min((now - t0) / 1200, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step); cio.unobserve(el);
+}));
+document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
+
+/* Countdown */
+const pad = n => String(n).padStart(2, "0");
+$("examLabel").textContent = "วันสอบโดยประมาณ: " + EXAM_DATE.toLocaleDateString("th-TH", { dateStyle: "long" }) + " (โปรดตรวจสอบประกาศ สทศ.)";
+function tick() {
+  const diff = EXAM_DATE - new Date();
+  if (diff <= 0) { $("timer").innerHTML = "<div><strong>สู้ ๆ!</strong><span>ถึงวันสอบแล้ว</span></div>"; clearInterval(cdId); return; }
+  $("d").textContent = Math.floor(diff / 864e5);
+  $("h").textContent = pad(Math.floor(diff / 36e5) % 24);
+  $("m").textContent = pad(Math.floor(diff / 6e4) % 60);
+  $("s").textContent = pad(Math.floor(diff / 1e3) % 60);
+}
+const cdId = setInterval(tick, 1000); tick();
+
+/* FAQ */
+document.querySelectorAll(".faq button").forEach(btn => btn.onclick = () => {
+  const item = btn.parentElement, ans = item.querySelector(".ans");
+  ans.style.maxHeight = item.classList.toggle("open") ? ans.scrollHeight + "px" : 0;
+});
+
+/* =====================================================================
+   สรุปเนื้อหา: การ์ด + Modal
+   ===================================================================== */
+TOPICS.forEach((t, i) => {
+  const card = document.createElement("button");
+  card.className = "card " + t.cat;
+  card.innerHTML = `<div class="icon">${t.icon}</div><h3>${t.title}</h3><p>${t.desc}</p>
+    <div class="keys">${t.keys.map(k => `<span>${k}</span>`).join("")}</div><span class="more">อ่านสรุป →</span>`;
+  card.onclick = () => openTopic(i);
+  $("panel-" + t.cat).appendChild(card);
+});
+document.querySelectorAll(".tab").forEach(tab => tab.onclick = () => {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".topic-panel").forEach(p => p.classList.remove("active"));
+  tab.classList.add("active"); $(tab.dataset.tab).classList.add("active");
+});
+
+const modal = $("modal");
+let curTopic = 0, lastFocus = null;
+function openTopic(i) {
+  curTopic = i;
+  const t = TOPICS[i];
+  $("mCat").textContent = (t.cat === "comp" ? "💻 " : "🛠️ ") + SUBJ[t.cat] + ` · บทที่ ${i + 1}/${TOPICS.length}`;
+  $("mTitle").textContent = t.title;
+  $("mBody").innerHTML = t.html;
+  $("mBody").scrollTop = 0;
+  $("mPrev").disabled = i === 0;
+  $("mNext").disabled = i === TOPICS.length - 1;
+  if (!modal.classList.contains("open")) {
+    lastFocus = document.activeElement;
+    modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    modal.querySelector(".m-close").focus();
+  }
+}
+function closeModal() {
+  modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("locked");
+  if (lastFocus) lastFocus.focus();
+}
+modal.querySelectorAll("[data-close]").forEach(el => el.onclick = closeModal);
+$("mPrev").onclick = () => openTopic(curTopic - 1);
+$("mNext").onclick = () => openTopic(curTopic + 1);
+$("mPractice").onclick = closeModal;
+document.addEventListener("keydown", e => {
+  if (!modal.classList.contains("open")) return;
+  if (e.key === "Escape") closeModal();
+  if (e.key === "ArrowRight" && curTopic < TOPICS.length - 1) openTopic(curTopic + 1);
+  if (e.key === "ArrowLeft" && curTopic > 0) openTopic(curTopic - 1);
+});
+
+/* =====================================================================
+   คลังข้อสอบ: ส่วนที่ใช้ร่วมกัน
+   ===================================================================== */
+document.querySelectorAll(".mode-tab").forEach(tab => tab.onclick = () => {
+  if (M && !M.done && tab.dataset.mode !== "mock") { toast("กำลังทำ Mock Exam อยู่ กรุณาส่งกระดาษคำตอบก่อนเปลี่ยนโหมด"); return; }
+  document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".mode-panel").forEach(p => p.classList.remove("active"));
+  tab.classList.add("active"); $("mode-" + tab.dataset.mode).classList.add("active");
+});
+
+function questionHead(q, num) {
+  return `<span class="q-tag ${q.s}">${SUBJ[q.s]} · ${q.t}</span>
+    <div class="q-text">${num ? `<span class="qn">${num}.</span>` : ""}${q.q}</div>
+    ${q.code ? `<div class="q-code">${esc(q.code)}</div>` : ""}`;
+}
+function explainHTML(q, chosen) {
+  const ok = chosen === q.a;
+  const verdict = chosen == null ? `<div class="ex-verdict bad">⚠️ ไม่ได้ตอบข้อนี้</div>`
+    : `<div class="ex-verdict ${ok ? "ok" : "bad"}">${ok ? "✅ ถูกต้อง!" : `❌ ยังไม่ถูก — คุณตอบ ${L[chosen]}`}</div>`;
+  return `<div class="explain">${verdict}
+    <div class="ex-why"><b>เฉลย ${L[q.a]}. ${esc(q.o[q.a])}</b><br>${q.ex}</div>
+    <b style="font-family:Prompt">ทำไมตัวเลือกอื่นผิด</b>
+    <ul class="ex-list">${q.o.map((o, i) => i === q.a ? "" : `<li><b>${L[i]}. ${esc(o)}</b> — ${q.w[i]}</li>`).join("")}</ul></div>`;
+}
+function subjectBars(qs, answers) {
+  return ["comp", "design"].map(s => {
+    const idx = qs.map((q, i) => q.s === s ? i : -1).filter(i => i >= 0);
+    if (!idx.length) return "";
+    const right = idx.filter(i => answers[i] === qs[i].a).length;
+    const pct = Math.round(right / idx.length * 100);
+    return `<div class="bar-row"><div class="bar-label"><span>${SUBJ[s]}</span><span>${right}/${idx.length} ข้อ (${pct}%)</span></div>
+      <div class="bar ${s}"><div style="width:0" data-w="${pct}%"></div></div></div>`;
+  }).join("");
+}
+const animateBars = root => requestAnimationFrame(() => root.querySelectorAll("[data-w]").forEach(b => b.style.width = b.dataset.w));
+const feedbackMsg = pct => pct >= .8 ? "ยอดเยี่ยม! พร้อมสอบแล้ว ลองทำ Mock Exam เพื่อจับเวลาจริง"
+  : pct >= .5 ? "ดีมาก! ทบทวนบทที่ยังพลาด แล้วลองใหม่อีกครั้ง"
+  : "ไม่เป็นไร! กลับไปอ่านสรุปเนื้อหาในหัวข้อที่ผิด แล้วลองทำใหม่";
+const getBest = id => { try { return localStorage.getItem("opentech-best-" + id); } catch { return null; } };
+const setBest = (id, v) => { try { const b = +getBest(id) || 0; if (v > b) localStorage.setItem("opentech-best-" + id, v); } catch {} };
+
+/* =====================================================================
+   โหมดที่ 1: ชุดฝึก (เฉลยทันที)
+   ===================================================================== */
+let P = null;
+function renderSetList() {
+  $("setList").innerHTML = SETS.map((set, i) => {
+    const comp = set.qs.filter(q => q.s === "comp").length, best = getBest(set.id);
+    return `<div class="set-card"><span class="tag">${set.tag}</span><h3>${set.name}</h3><p>${set.desc}</p>
+      <div class="set-meta"><span>📝 ${set.qs.length} ข้อ</span><span>💻 ${comp} · 🛠️ ${set.qs.length - comp}</span>
+      ${best !== null ? `<span class="best">🏆 สูงสุด ${best}/${set.qs.length}</span>` : ""}</div>
+      <button class="btn btn-primary" data-set="${i}">เริ่มทำ${set.name}</button></div>`;
+  }).join("");
+  $("setList").querySelectorAll("[data-set]").forEach(b => b.onclick = () => startPractice(+b.dataset.set));
+}
+function startPractice(i) {
+  P = { set: SETS[i], i: 0, answers: [] };
+  $("setList").hidden = true; $("practiceRunner").hidden = false;
+  renderPractice();
+  $("exam").scrollIntoView({ behavior: "smooth" });
+}
+function exitPractice() { P = null; $("practiceRunner").hidden = true; $("setList").hidden = false; renderSetList(); }
+
+function renderPractice() {
+  const { set, i, answers } = P, q = set.qs[i], ans = answers[i], n = set.qs.length;
+  const score = answers.filter((a, k) => a === set.qs[k].a).length;
+  $("practiceRunner").innerHTML = `<div class="runner">
+    <div class="runner-top"><span><b>${set.name}</b> <span class="muted">· ${set.tag}</span></span>
+      <span>ข้อ ${i + 1}/${n} · ถูก <b>${score}</b> · <button class="btn btn-ghost btn-sm" id="pExit">✕ ออก</button></span></div>
+    <div class="progress"><div style="width:${(answers.filter(a => a != null).length) / n * 100}%"></div></div>
+    <div class="q-body">${questionHead(q)}
+      <div class="options">${q.o.map((o, k) => {
+        let cls = ""; if (ans != null) { if (k === q.a) cls = "correct"; else if (k === ans) cls = "wrong"; }
+        return `<button class="opt ${cls}" data-k="${k}" ${ans != null ? "disabled" : ""}><span class="letter">${L[k]}</span>${esc(o)}</button>`;
+      }).join("")}</div>
+      ${ans != null ? explainHTML(q, ans) : ""}
+    </div>
+    <div class="runner-foot">
+      <button class="btn btn-ghost" id="pPrev" ${i === 0 ? "disabled" : ""}>← ข้อก่อนหน้า</button>
+      <button class="btn btn-primary" id="pNext" ${ans == null ? "disabled" : ""}>${i === n - 1 ? "ดูผลคะแนน" : "ข้อถัดไป →"}</button>
+    </div></div>`;
+  $("practiceRunner").querySelectorAll(".opt").forEach(b => b.onclick = () => { P.answers[P.i] = +b.dataset.k; renderPractice(); });
+  $("pPrev").onclick = () => { P.i--; renderPractice(); };
+  $("pNext").onclick = () => { if (P.i < n - 1) { P.i++; renderPractice(); } else practiceResult(); };
+  $("pExit").onclick = exitPractice;
+}
+function practiceResult() {
+  const { set, answers } = P, n = set.qs.length;
+  const score = answers.filter((a, k) => a === set.qs[k].a).length;
+  setBest(set.id, score);
+  const wrong = set.qs.map((q, k) => answers[k] !== q.a ? k + 1 : 0).filter(Boolean);
+  $("practiceRunner").innerHTML = `<div class="runner"><div class="result">
+    <span class="eyebrow">${set.name} · ${set.tag}</span>
+    <div class="score">${score} / ${n}</div><p class="msg">${feedbackMsg(score / n)}</p>
+    <div class="subj-bars">${subjectBars(set.qs, answers)}</div>
+    ${wrong.length ? `<p class="msg">ข้อที่ควรทบทวน: ${wrong.map(k => `<button class="btn btn-ghost btn-sm" data-go="${k - 1}" style="margin:2px">ข้อ ${k}</button>`).join("")}</p>` : ""}
+    <div class="result-actions"><button class="btn btn-ghost" id="pList">เลือกชุดอื่น</button>
+      <button class="btn btn-primary" id="pAgain">ทำชุดนี้อีกครั้ง</button></div></div></div>`;
+  animateBars($("practiceRunner"));
+  $("practiceRunner").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { P.i = +b.dataset.go; renderPractice(); });
+  $("pList").onclick = exitPractice;
+  $("pAgain").onclick = () => startPractice(SETS.indexOf(set));
+}
+renderSetList();
+
+/* =====================================================================
+   โหมดที่ 2: Mock Exam (จับเวลา ไม่เฉลยระหว่างทำ)
+   ===================================================================== */
+let M = null;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = sec => `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;
+
+function mockIntro() {
+  $("mockArea").innerHTML = `<div class="mock-intro">
+    <h3>⏱️ แบบทดสอบจำลองสนามสอบจริง</h3>
+    <p style="color:var(--muted)">สุ่มข้อสอบจากคลัง ${ALL_QS.length} ข้อ ทุกครั้งที่เริ่มจะได้ชุดใหม่</p>
+    <div class="rules">
+      <div><strong>${MOCK_COMP + MOCK_DESIGN}</strong><span>ข้อ</span></div>
+      <div><strong>${MOCK_MINUTES}</strong><span>นาที</span></div>
+      <div><strong>${MOCK_COMP} · ${MOCK_DESIGN}</strong><span>วิทยาการคำนวณ · ออกแบบฯ</span></div>
+    </div>
+    <ul>
+      <li>ระหว่างทำ <b>จะไม่แสดงเฉลย</b> เปลี่ยนคำตอบได้จนกว่าจะส่ง</li>
+      <li>ต้อง<b>ตอบให้ครบทุกข้อ</b> จึงจะกดส่งกระดาษคำตอบได้</li>
+      <li>เมื่อหมดเวลา ระบบจะส่งกระดาษคำตอบให้อัตโนมัติ (ข้อที่ไม่ได้ตอบนับเป็นผิด)</li>
+      <li>หลังส่งจะเห็นคะแนนรวม คะแนนแยกรายวิชา และเฉลยละเอียดทุกข้อ</li>
+    </ul>
+    <button class="btn btn-primary" id="mStart">เริ่มทำข้อสอบ</button></div>`;
+  $("mStart").onclick = startMock;
+}
+
+function startMock() {
+  const comp = shuffle(ALL_QS.filter(q => q.s === "comp")).slice(0, MOCK_COMP);
+  const design = shuffle(ALL_QS.filter(q => q.s === "design")).slice(0, MOCK_DESIGN);
+  M = { qs: shuffle(comp.concat(design)), answers: [], start: Date.now(), end: Date.now() + MOCK_MINUTES * 60e3, done: false };
+  const n = M.qs.length;
+  $("mockArea").innerHTML = `
+    <div class="mock-bar"><div><div class="info">เวลาที่เหลือ</div><div class="mock-timer" id="mTimer">${fmt(MOCK_MINUTES * 60)}</div></div>
+      <div class="info" id="mCount">ตอบแล้ว 0/${n} ข้อ</div>
+      <button class="btn btn-primary" id="mSubmit" style="opacity:.6">ส่งกระดาษคำตอบ</button></div>
+    <div class="navigator" id="mNav">${M.qs.map((_, i) => `<button data-nav="${i}">${i + 1}</button>`).join("")}</div>
+    <div class="mock-list">${M.qs.map((q, i) => `<div class="mock-q" id="mq-${i}">${questionHead(q, i + 1)}
+      <div class="options">${q.o.map((o, k) => `<button class="opt" data-q="${i}" data-k="${k}"><span class="letter">${L[k]}</span>${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>
+    <div style="text-align:center;margin-top:24px"><button class="btn btn-primary" id="mSubmit2">ส่งกระดาษคำตอบ</button></div>`;
+  $("mockArea").querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const qi = +b.dataset.q;
+    M.answers[qi] = +b.dataset.k;
+    $("mq-" + qi).querySelectorAll(".opt").forEach(o => o.classList.toggle("selected", o === b));
+    $("mNav").children[qi].classList.add("done");
+    updateMockCount();
+  });
+  $("mNav").querySelectorAll("[data-nav]").forEach(b => b.onclick = () => $("mq-" + b.dataset.nav).scrollIntoView({ behavior: "smooth", block: "center" }));
+  $("mSubmit").onclick = $("mSubmit2").onclick = () => trySubmit();
+  M.timer = setInterval(mockTick, 1000);
+  $("exam").scrollIntoView({ behavior: "smooth" });
+}
+function answeredCount() { return M.answers.filter(a => a != null).length; }
+function updateMockCount() {
+  const c = answeredCount(), n = M.qs.length;
+  $("mCount").textContent = `ตอบแล้ว ${c}/${n} ข้อ`;
+  $("mSubmit").style.opacity = c === n ? 1 : .6;
+}
+function mockTick() {
+  const left = Math.max(0, Math.round((M.end - Date.now()) / 1000));
+  const t = $("mTimer"); t.textContent = fmt(left); t.classList.toggle("low", left <= 300);
+  if (left === 0) { toast("⏰ หมดเวลา! ระบบส่งกระดาษคำตอบให้อัตโนมัติ"); submitMock(); }
+}
+function trySubmit() {
+  const n = M.qs.length, missing = M.qs.map((_, i) => i).filter(i => M.answers[i] == null);
+  if (missing.length) {
+    toast(`ยังไม่ได้ตอบ ${missing.length} ข้อ (ข้อ ${missing.map(i => i + 1).join(", ")}) กรุณาตอบให้ครบก่อนส่ง`);
+    const el = $("mq-" + missing[0]); el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    return;
+  }
+  if (confirm(`ยืนยันส่งกระดาษคำตอบ? ตอบครบ ${n} ข้อแล้ว เมื่อส่งแล้วจะแก้ไขไม่ได้`)) submitMock();
+}
+function submitMock() {
+  clearInterval(M.timer); M.done = true;
+  const { qs, answers } = M, n = qs.length;
+  const score = qs.filter((q, i) => answers[i] === q.a).length;
+  const used = Math.min(MOCK_MINUTES * 60, Math.round((Date.now() - M.start) / 1000));
+  $("mockArea").innerHTML = `
+    <div class="runner" style="margin-bottom:26px"><div class="result">
+      <span class="eyebrow">ผลการสอบ Mock Exam</span>
+      <div class="score">${score} / ${n}</div>
+      <p class="msg">คิดเป็น ${Math.round(score / n * 100)}% · ใช้เวลา ${fmt(used)} นาที<br>${feedbackMsg(score / n)}</p>
+      <div class="subj-bars">${subjectBars(qs, answers)}</div>
+      <div class="result-actions"><a href="#mock-review" class="btn btn-ghost">ดูเฉลยละเอียด ↓</a>
+        <button class="btn btn-primary" id="mAgain">ทำชุดใหม่ (สุ่มใหม่)</button></div></div></div>
+    <h3 id="mock-review" style="margin-bottom:12px">📋 เฉลยละเอียดทุกข้อ</h3>
+    <div class="navigator">${qs.map((q, i) => `<button class="${answers[i] === q.a ? "right" : "miss"}" data-nav="${i}">${i + 1}</button>`).join("")}</div>
+    <div class="mock-list">${qs.map((q, i) => `<div class="mock-q" id="mq-${i}">${questionHead(q, i + 1)}
+      <div class="options">${q.o.map((o, k) => {
+        const cls = k === q.a ? "correct" : k === answers[i] ? "wrong" : "";
+        return `<button class="opt ${cls}" disabled><span class="letter">${L[k]}</span>${esc(o)}</button>`;
+      }).join("")}</div>${explainHTML(q, answers[i])}
+      <p style="font-size:.82rem;color:var(--muted);margin-top:8px">ที่มา: ${q.src}</p></div>`).join("")}</div>`;
+  animateBars($("mockArea"));
+  $("mockArea").querySelectorAll("[data-nav]").forEach(b => b.onclick = () => $("mq-" + b.dataset.nav).scrollIntoView({ behavior: "smooth", block: "center" }));
+  $("mAgain").onclick = () => { M = null; startMock(); };
+  $("mockArea").scrollIntoView({ behavior: "smooth" });
+}
+addEventListener("beforeunload", e => { if (M && !M.done) { e.preventDefault(); e.returnValue = ""; } });
+mockIntro();
+
+observeReveal(document);
+$("year").textContent = "พ.ศ. " + (new Date().getFullYear() + 543);
+</script>
+</body>
+</html>
