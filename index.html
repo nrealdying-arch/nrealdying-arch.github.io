@@ -1358,7 +1358,7 @@ const LS_STUDENT = "opentech-student", LS_HISTORY = "opentech-history";
    ใส่ "URL ของเว็บแอป" จาก Google Apps Script (ไฟล์ google-apps-script.gs) ที่ลงท้ายด้วย /exec
    เช่น "https://script.google.com/macros/s/AKfycb.../exec"   เว้นว่าง = ไม่ส่งไปที่ใด เก็บในเครื่องเท่านั้น
    ===================================================================== */
-const RESULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbxvmhXgAvsehL0P5ObsA2WkITdbB3ZIQ-MMEySzRhFEsgcGgn1hepBSwk3UpwP-pUN8/exec";
+const RESULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbye9m0SFJrw68KUpkKv0e0i0EujW1rmOiWhd5rLFkmQAEON5kRugNq-SL0EVZahUmmM/exec";
 const WEBHOOK_URL = RESULT_WEBHOOK.trim();
 const WEBHOOK_ON = /^https:\/\/[^\s"'<>]+$/.test(WEBHOOK_URL);
 if (WEBHOOK_URL && !WEBHOOK_ON) console.warn("RESULT_WEBHOOK ต้องเป็น URL แบบ https:// (เช่น https://script.google.com/macros/s/.../exec) จึงจะส่งคะแนนได้");
